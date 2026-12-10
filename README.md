@@ -1,7 +1,7 @@
 6502-BIOS
 =========
 
-[![CI](https://github.com/acwright/6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/acwright/6502-BIOS/actions/workflows/ci.yml)
+[![CI](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml)
 
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
 > The tutorial half of what this README specifies lives there: [BASIC](https://acwright.github.io/6502-DOCS/basic/)
@@ -9,9 +9,9 @@
 
 ## Overview
 
-BIOS is the firmware ROM for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems. It occupies the upper 32KB of the address space (`$8000–$FFFF`) and provides everything the machine needs to go from power-on to a usable computing environment.
+BIOS is the firmware ROM for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems. It occupies the upper 32KB of the address space (`$8000–$FFFF`) and provides everything the machine needs to go from power-on to a usable computing environment.
 
-This is **BIOS 2.x**: the Kernal, BASIC and Wozmon for a machine whose video card is a [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP). It boots straight to BASIC on a 40×24 Text-mode console with a colour for every cell, hardware scroll and the font the card holds, and BASIC and the Kernal reach the card's modes, palette, layers and sprites. There is no machine-code Monitor and no TMS9918A support; 1.x (branch `v1.x`, tag `v1.6`) is the ROM for a TMS9918A.
+This is **BIOS 2.x**: the Kernal, BASIC and Wozmon for a machine whose video card is a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP). It boots straight to BASIC on a 40×24 Text-mode console with a colour for every cell, hardware scroll and the font the card holds, and BASIC and the Kernal reach the card's modes, palette, layers and sprites. There is no machine-code Monitor and no TMS9918A support; 1.x (branch `v1.x`, tag `v1.6`) is the ROM for a TMS9918A.
 
 The CPU is a **WDC 65C02S**. That is the Rockwell instruction set — including the bit-addressed `RMB`/`SMB`/`BBR`/`BBS` — plus WDC's `WAI` and `STP`. Building the ROM therefore needs cc65's `W65C02` setting, not its narrower `65C02`; `BIOS.asm` asserts this and fails the build with a reason if it is narrowed.
 
@@ -319,7 +319,7 @@ There is no machine-code monitor in 2.x. Machine code is loaded, run and debugge
 
 ### Video
 
-The console is a [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP) in its 40×24 Text mode, 6×8 cells, with a colour for every cell. The Kernal and BASIC need nothing else from the card than `SPEC.md` describes; the section numbers below are that file's.
+The console is a [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) in its 40×24 Text mode, 6×8 cells, with a colour for every cell. The Kernal and BASIC need nothing else from the card than `SPEC.md` describes; the section numbers below are that file's.
 
 **Detection.** The boot probe selects `STAT4` and looks for `$AC`, records `STAT5` (firmware version) in `VDP_FW` and `STAT6` (capabilities) in `VDP_CAPS`, and sets `HW_VID` only if `STAT6` b7 says the card has the built-in font. The ROM carries no character set, so a card without it is not a console. A TMS9918A takes the probe's select as a harmless register 7 write and is left alone.
 
@@ -694,7 +694,7 @@ VblankIrq:
 
 `InitVideo` writes `IRQEN` = 0, so a program installs this after the console is up — after its first `Chrout` — and enables the interrupt again after anything that calls `InitVideo` (`SCREEN 0`, or BASIC going back to text). A handler that writes `VBANK` or `VINC` puts them back before it returns, because both ports share them.
 
-A template project for creating cartridges for the AC6502 is available here: [https://github.com/acwright/6502-CRT](https://github.com/acwright/6502-CRT).
+A template project for creating cartridges for the AC6502 is available here: [https://github.com/AC6502/AC6502-CRT](https://github.com/AC6502/AC6502-CRT).
 
 ---
 
@@ -779,13 +779,13 @@ make clean
 
 ## Related
 
-- [6502-ACE](https://github.com/acwright/6502-ACE) — the hardware, and the index of the whole family
-- [6502-PICOVDP](https://github.com/acwright/6502-PICOVDP) — the video card: `SPEC.md` defines the registers, modes and built-in font this ROM drives
+- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card: `SPEC.md` defines the registers, modes and built-in font this ROM drives
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — runs this ROM on desktop, in a browser, or headless; the regression suite above drives it
-- [6502-PRG](https://github.com/acwright/6502-PRG) / [6502-CRT](https://github.com/acwright/6502-CRT) — templates for programs and cartridges, each shipping an include that tracks the Kernal API documented above
-- [6502-ASM](https://github.com/acwright/6502-ASM) / [6502-BAS](https://github.com/acwright/6502-BAS) — example programs and BASIC listings
-- [cffs](https://github.com/acwright/cffs) — builds CompactFlash images for the filesystem described above
-- [bastok](https://github.com/acwright/bastok) — tokenizes BASIC listings into `.prg` images
+- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges, each shipping an include that tracks the Kernal API documented above
+- [6502-ASM](https://github.com/AC6502/AC6502-ASM) / [6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings
+- [cffs](https://github.com/AC6502/AC6502-CFFS) — builds CompactFlash images for the filesystem described above
+- [bastok](https://github.com/AC6502/AC6502-BASTOK) — tokenizes BASIC listings into `.prg` images
 - [bin2woz](https://github.com/acwright/bin2woz) — converts a binary into a paste-able upload for the Wozmon at `$FF00`
 - [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the guide, the printable reference cards, and the memory-map and character-set references (the character set is the PICOVDP's font `$00`)
 
