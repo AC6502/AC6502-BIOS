@@ -52,10 +52,10 @@ const TOK_SYS = 0xa5
 // Program images
 //
 // A program file is exactly what sits at $0800: msbasic's chain of
-// [link][line number][tokens][$00], ending in a $0000 link. Nothing tokenises
+// [link][line number][tokens][$00], ending in a $0000 link. Nothing tokenizes
 // here beyond the one keyword each fixture needs — a fixture that had to
 // reproduce the crunch table would be a second implementation of it, and the
-// cases assert what these programs *do*, never how they were tokenised.
+// cases assert what these programs *do*, never how they were tokenized.
 
 function programImage(lines, { trailer = [] } = {}) {
   const body = []

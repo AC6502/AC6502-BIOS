@@ -1,7 +1,7 @@
 // README § Video & Display: "`COLOR <fg>[, <bg>[, <border>]]`", and the
 // `VideoSetColor` slot ($A027): "`A`=`(fg<<4)|bg`".
 //
-// On a PICOVDP console the colour is a property of each cell, not of the screen:
+// On a PICOVDP console the color is a property of each cell, not of the screen:
 // `COLOR` sets the pen, the pen is written into the attribute table beside every
 // character printed afterwards, and register 7 — the border — follows the
 // background (VDP-PLAN decision 8). So the evidence is in two places, and both
@@ -11,7 +11,7 @@
 //
 // The character is found by searching the name table for it, which is why it is
 // printed as `CHR$(64)`: an `@` typed literally would also be on screen in the
-// echo of the line, in the colour the line was typed in.
+// echo of the line, in the color the line was typed in.
 
 import { run as runLine } from '../lib/video.mjs'
 import { findCell, vram, NAME_TABLE_SIZE, ATTRIBUTES } from '../lib/cells.mjs'

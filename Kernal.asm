@@ -543,7 +543,7 @@ VdpSelectStat:
 
 ; VideoClear — Fill the screen with spaces in the current pen, cursor home
 ; Fills the 960-byte name table at VRAM $0000 with $20 and the 960 attributes at
-; $0400 with VID_PEN, so COLOR fg,bg : CLS gives a screen of that colour, and
+; $0400 with VID_PEN, so COLOR fg,bg : CLS gives a screen of that color, and
 ; takes the scroll origin back to row 0.
 ; Skips silently if no video card is fitted
 ; Modifies: Flags, A, X, Y
@@ -675,7 +675,7 @@ VideoGetCursorImpl:
   ldy VID_CURSOR_Y
   rts
 
-; VideoPutChar — Write a character at VID_CURSOR_ADDR, coloured with VID_PEN
+; VideoPutChar — Write a character at VID_CURSOR_ADDR, colored with VID_PEN
 ; Input: A = character to write
 ; Modifies: Flags
 VideoPutCharImpl:
@@ -1243,7 +1243,7 @@ InitVideoImpl:
   bne @InitVideoPalette
   lda VID_PEN                   ; Register 7: the pen's foreground, over the
   and #$F0                      ;   border VID_BORDER asks for.  The display is
-  ora VID_BORDER                ;   off here, so the whole screen is that colour
+  ora VID_BORDER                ;   off here, so the whole screen is that color
   ldx #VDP_COLOR                ;   until it comes back on — a caller that is
   jsr VdpSetReg                 ;   about to set a border sets VID_BORDER first
   lda #$40                      ; Display on
@@ -1276,7 +1276,7 @@ InitVideoImpl:
   .byte $80 | VDP_L0SCRX,    $00
   .byte $80 | VDP_L0SCRY,    $00
   .byte $80 | VDP_L0CTRL,    $30  ; 1bpp, per-cell attributes, enabled, index 0 opaque
-  .byte $80 | VDP_L0PAL,     $00  ; Palette row 0, the TMS9918 colours
+  .byte $80 | VDP_L0PAL,     $00  ; Palette row 0, the TMS9918 colors
   .byte $80 | VDP_L1CTRL,    $0C  ; Layer 1 off (its reset value)
   .byte $80 | VDP_SPRCTRL,   $26  ; Sprites off
 @InitVideoRegsEnd:
@@ -1786,7 +1786,7 @@ VideoSetPen:
 
 ; VideoSetColor — Set the pen for later output, and the border
 ; Input: A = fg<<4 | bg.  VID_PEN = A, and register 7 = A, so the border follows
-; the background.  Characters already on screen keep their colours.
+; the background.  Characters already on screen keep their colors.
 ; Skips silently if no video card is fitted
 ; Modifies: Flags, A
 VideoSetColorImpl:
@@ -2115,7 +2115,7 @@ RtcWriteNVRAMImpl:
 ;     of RTC_RAM_DATA advances the address latch — an IRQ handler touching NVRAM
 ;     mid-copy would corrupt the save.  A user NMI handler must not touch NVRAM.
 ;   * BME is clear on exit, so RtcReadNVRAM / RtcWriteNVRAM keep their
-;     single-byte behaviour.
+;     single-byte behavior.
 ;   * While BME is set, RTC_RAM_DATA is only ever touched with plain absolute
 ;     addressing: one instruction, one bus access, one step of the latch.
 
@@ -2455,7 +2455,7 @@ ProbeRAM:
 ProbeVideo:
   stz VDP_FW                    ; No card until one answers
   stz VDP_CAPS
-  lda VC_STATUS                 ; Resynchronise the command flip-flop (and, on
+  lda VC_STATUS                 ; Resynchronize the command flip-flop (and, on
                                 ;   a TMS9918A, clear the flags that could
                                 ;   otherwise read as $AC)
   lda #$04
@@ -2718,7 +2718,7 @@ StWaitDrq:
 ; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
 ; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
 ;
-; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
+; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 ; drives the bus there, so a read returns the last byte on it, the address's
 ; high byte: $8C at ST_STATUS ($8C07) and $8F at ST_STATUS_TOP ($8F07).  A
 ; Storage Card repeats its registers across the window, so a card fitted gives

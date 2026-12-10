@@ -143,7 +143,7 @@ Current file: BIOS.asm
 000000r 2               BAS_CURLIN          := $0369             ; $0369-$036A - Currently executing line ($FFFF=direct mode)
 000000r 2               BAS_OLDLIN          := $036B             ; $036B-$036C - Saved line for CONT
 000000r 2               BAS_OLDTEXT         := $036D             ; $036D-$036E - Saved text ptr for CONT
-000000r 2               BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialised)
+000000r 2               BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialized)
 000000r 2               BAS_POSX            := $0370             ; PRINT column counter (0-39 video / 0-79 serial)
 000000r 2               BAS_INPSAV          := $0371             ; $0371-$0372 - Saved TXTPTR across INPUT REDO retry
 000000r 2               BAS_FNPTR           := $0373             ; $0373-$0374 - FN variable slot addr held across FnCall's expression evaluations (out of ZP so FrmEvl/Garbag cannot touch it)
@@ -183,7 +183,7 @@ Current file: BIOS.asm
 000000r 2               VID_BORDER          := $039C             ; The border the console shows, register 7's low nibble ($0F from
 000000r 2                                                        ;   KernalInit, matching VID_PEN's background).  Set before the console
 000000r 2                                                        ;   is brought up, so InitVideo's border write is the one that was asked
-000000r 2                                                        ;   for and COLOR fg,bg,border never shows another colour on the way
+000000r 2                                                        ;   for and COLOR fg,bg,border never shows another color on the way
 000000r 2               
 000000r 2               FS_SECTOR_BUF       := $0600             ; $0600-$07FF - 512-byte sector buffer (overlaps BAS_TOKBUF/BAS_STRBUF)
 000000r 2               
@@ -1005,7 +1005,7 @@ Current file: BIOS.asm
 0002B8r 2               
 0002B8r 2               ; VideoClear — Fill the screen with spaces in the current pen, cursor home
 0002B8r 2               ; Fills the 960-byte name table at VRAM $0000 with $20 and the 960 attributes at
-0002B8r 2               ; $0400 with VID_PEN, so COLOR fg,bg : CLS gives a screen of that colour, and
+0002B8r 2               ; $0400 with VID_PEN, so COLOR fg,bg : CLS gives a screen of that color, and
 0002B8r 2               ; takes the scroll origin back to row 0.
 0002B8r 2               ; Skips silently if no video card is fitted
 0002B8r 2               ; Modifies: Flags, A, X, Y
@@ -1137,7 +1137,7 @@ Current file: BIOS.asm
 00036Dr 2  AC 08 03       ldy VID_CURSOR_Y
 000370r 2  60             rts
 000371r 2               
-000371r 2               ; VideoPutChar — Write a character at VID_CURSOR_ADDR, coloured with VID_PEN
+000371r 2               ; VideoPutChar — Write a character at VID_CURSOR_ADDR, colored with VID_PEN
 000371r 2               ; Input: A = character to write
 000371r 2               ; Modifies: Flags
 000371r 2               VideoPutCharImpl:
@@ -1705,7 +1705,7 @@ Current file: BIOS.asm
 0006B0r 2  D0 F5          bne @InitVideoPalette
 0006B2r 2  AD 91 03       lda VID_PEN                   ; Register 7: the pen's foreground, over the
 0006B5r 2  29 F0          and #$F0                      ;   border VID_BORDER asks for.  The display is
-0006B7r 2  0D 9C 03       ora VID_BORDER                ;   off here, so the whole screen is that colour
+0006B7r 2  0D 9C 03       ora VID_BORDER                ;   off here, so the whole screen is that color
 0006BAr 2  A2 07          ldx #VDP_COLOR                ;   until it comes back on — a caller that is
 0006BCr 2  20 rr rr       jsr VdpSetReg                 ;   about to set a border sets VID_BORDER first
 0006BFr 2  A9 40          lda #$40                      ; Display on
@@ -1738,7 +1738,7 @@ Current file: BIOS.asm
 0006F8r 2  93 00          .byte $80 | VDP_L0SCRX,    $00
 0006FAr 2  94 00          .byte $80 | VDP_L0SCRY,    $00
 0006FCr 2  95 30          .byte $80 | VDP_L0CTRL,    $30  ; 1bpp, per-cell attributes, enabled, index 0 opaque
-0006FEr 2  96 00          .byte $80 | VDP_L0PAL,     $00  ; Palette row 0, the TMS9918 colours
+0006FEr 2  96 00          .byte $80 | VDP_L0PAL,     $00  ; Palette row 0, the TMS9918 colors
 000700r 2  9D 0C          .byte $80 | VDP_L1CTRL,    $0C  ; Layer 1 off (its reset value)
 000702r 2  A3 26          .byte $80 | VDP_SPRCTRL,   $26  ; Sprites off
 000704r 2               @InitVideoRegsEnd:
@@ -2252,7 +2252,7 @@ Current file: BIOS.asm
 000927r 2               
 000927r 2               ; VideoSetColor — Set the pen for later output, and the border
 000927r 2               ; Input: A = fg<<4 | bg.  VID_PEN = A, and register 7 = A, so the border follows
-000927r 2               ; the background.  Characters already on screen keep their colours.
+000927r 2               ; the background.  Characters already on screen keep their colors.
 000927r 2               ; Skips silently if no video card is fitted
 000927r 2               ; Modifies: Flags, A
 000927r 2               VideoSetColorImpl:
@@ -2581,7 +2581,7 @@ Current file: BIOS.asm
 000A75r 2               ;     of RTC_RAM_DATA advances the address latch — an IRQ handler touching NVRAM
 000A75r 2               ;     mid-copy would corrupt the save.  A user NMI handler must not touch NVRAM.
 000A75r 2               ;   * BME is clear on exit, so RtcReadNVRAM / RtcWriteNVRAM keep their
-000A75r 2               ;     single-byte behaviour.
+000A75r 2               ;     single-byte behavior.
 000A75r 2               ;   * While BME is set, RTC_RAM_DATA is only ever touched with plain absolute
 000A75r 2               ;     addressing: one instruction, one bus access, one step of the latch.
 000A75r 2               
@@ -2921,7 +2921,7 @@ Current file: BIOS.asm
 000C50r 2               ProbeVideo:
 000C50r 2  9C 94 03       stz VDP_FW                    ; No card until one answers
 000C53r 2  9C 95 03       stz VDP_CAPS
-000C56r 2  AD 01 9C       lda VC_STATUS                 ; Resynchronise the command flip-flop (and, on
+000C56r 2  AD 01 9C       lda VC_STATUS                 ; Resynchronize the command flip-flop (and, on
 000C59r 2                                               ;   a TMS9918A, clear the flags that could
 000C59r 2                                               ;   otherwise read as $AC)
 000C59r 2  A9 04          lda #$04
@@ -3184,7 +3184,7 @@ Current file: BIOS.asm
 000D94r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
 000D94r 2               ; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
 000D94r 2               ;
-000D94r 2               ; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
+000D94r 2               ; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 000D94r 2               ; drives the bus there, so a read returns the last byte on it, the address's
 000D94r 2               ; high byte: $8C at ST_STATUS ($8C07) and $8F at ST_STATUS_TOP ($8F07).  A
 000D94r 2               ; Storage Card repeats its registers across the window, so a card fitted gives
@@ -5015,7 +5015,7 @@ Current file: BIOS.asm
 000000r 2               
 000000r 2               ; Fin parses these as numeric-prefix tokens.  Final token assignments are
 000000r 2               ; wired up when the expression evaluator goes live; until then $00 is fine
-000000r 2               ; (will not appear in tokenised input).
+000000r 2               ; (will not appear in tokenized input).
 000000r 2               TOKEN_PLUS      = $00
 000000r 2               TOKEN_MINUS     = $00
 000000r 2               
@@ -5267,7 +5267,7 @@ Current file: BIOS.asm
 00004Er 2               ; =============================================================================
 00004Er 2               ;   B a s C o l d I n i t
 00004Er 2               ; =============================================================================
-00004Er 2               ; Initialise BASIC runtime variables.  Called once on first entry.
+00004Er 2               ; Initialize BASIC runtime variables.  Called once on first entry.
 00004Er 2               ; =============================================================================
 00004Er 2               BasColdInit:
 00004Er 2                       ; ---------------------------------------------------------------------
@@ -5278,7 +5278,7 @@ Current file: BIOS.asm
 00004Er 2                       ; paths and assumed already 0 otherwise.  A random value in any of them
 00004Er 2                       ; corrupts results; this is what produced the bogus "84405.0911 BYTES
 00004Er 2                       ; FREE" banner on real hardware.  Clearing the whole region up front
-00004Er 2                       ; eliminates this entire class of uninitialised-read bugs.  The two
+00004Er 2                       ; eliminates this entire class of uninitialized-read bugs.  The two
 00004Er 2                       ; ranges are the BASIC primary workspace ($04-$23) and the FP / var /
 00004Er 2                       ; array / string spill ($3A-$85); $24-$39 is Kernal-reserved and left
 00004Er 2                       ; untouched.  Specific non-zero values (CURLIN, TEMPPT, RND seed, etc.)
@@ -5355,7 +5355,7 @@ Current file: BIOS.asm
 0000C9r 2  A9 6E                lda     #BAS_TEMPST
 0000CBr 2  85 6B                sta     BAS_TEMPPT
 0000CDr 2               
-0000CDr 2                       ; Initialise Rnd seed from the embedded constant.
+0000CDr 2                       ; Initialize Rnd seed from the embedded constant.
 0000CDr 2  A2 04                ldx     #4
 0000CFr 2               @SeedCopy:
 0000CFr 2  BD rr rr             lda     RndSeedInit,x
@@ -5454,14 +5454,14 @@ Current file: BIOS.asm
 000172r 2               ; =============================================================================
 000172r 2               ;   B a s L o g o
 000172r 2               ; =============================================================================
-000172r 2               ; The colour "AC6502" above the header, on a video console only: four rows of
-000172r 2               ; half-block letters and digits, 23 columns centred in 40, each row in its own
-000172r 2               ; colour from palette row 0 on the pen's background, then a blank line.  The
+000172r 2               ; The color "AC6502" above the header, on a video console only: four rows of
+000172r 2               ; half-block letters and digits, 23 columns centered in 40, each row in its own
+000172r 2               ; color from palette row 0 on the pen's background, then a blank line.  The
 000172r 2               ; pen is put back afterwards.
 000172r 2               ;
-000172r 2               ; LogoRle, a row at a time: a foreground colour (1-15), then runs of
+000172r 2               ; LogoRle, a row at a time: a foreground color (1-15), then runs of
 000172r 2               ; (character index << 6) | count (count 1-63), then $00 to end the row.  A
-000172r 2               ; colour of $00 ends the table.  The indices are LogoChars'.
+000172r 2               ; color of $00 ends the table.  The indices are LogoChars'.
 000172r 2               BasLogo:
 000172r 2  AD 06 03             lda     IO_MODE
 000175r 2  4A                   lsr     a                       ; bit 0: 1 = serial
@@ -5475,7 +5475,7 @@ Current file: BIOS.asm
 000183r 2  BD rr rr             lda     LogoRle,x
 000186r 2  F0 33                beq     @end
 000188r 2  E8                   inx
-000189r 2  0A                   asl     a                       ; the band's colour as foreground
+000189r 2  0A                   asl     a                       ; the band's color as foreground
 00018Ar 2  0A                   asl     a
 00018Br 2  0A                   asl     a
 00018Cr 2  0A                   asl     a
@@ -8734,7 +8734,7 @@ Current file: BIOS.asm
 001216r 2  D0 07                bne     LblDF63
 001218r 2                       ; x = 0 repeats the last value, which is what the README documents and
 001218r 2                       ; what Applesoft does.  msbasic builds a value out of a free-running
-001218r 2                       ; entropy source here instead -- the Commodore behaviour -- and that
+001218r 2                       ; entropy source here instead -- the Commodore behavior -- and that
 001218r 2                       ; was what this did: RND(0) returned neither the previous result nor
 001218r 2                       ; anything that varied, since nothing in this machine keeps ENTROPY
 001218r 2                       ; moving.  Every path below ends by storing the result at RNDSEED, so
@@ -9519,7 +9519,7 @@ Current file: BIOS.asm
 00163Dr 2  86 1F                stx     STRNG2+1
 00163Fr 2                       ; If the source isn't on the input line, descriptor points in place;
 00163Fr 2                       ; otherwise copy to heap.  We always copy (no INPUTBUFFER ZP
-00163Fr 2                       ; optimisation).
+00163Fr 2                       ; optimization).
 00163Fr 2  98                   tya
 001640r 2  20 rr rr             jsr     StrIni
 001643r 2  A6 1C                ldx     STRNG1
@@ -11908,7 +11908,7 @@ Current file: BIOS.asm
 00223Fr 2               ; ---------------------------------------------------------------------------
 00223Fr 2               BasCmdGosub:
 00223Fr 2                       ; Refuse to nest deeper than page 1 can hold.  msbasic guards every
-00223Fr 2                       ; stack-frame push with GETSTK; this is that check specialised to
+00223Fr 2                       ; stack-frame push with GETSTK; this is that check specialized to
 00223Fr 2                       ; GOSUB's fixed frame (msbasic's `LDA #3 : JSR GETSTK`, i.e. 3*2
 00223Fr 2                       ; bytes of frame plus GETSTK's $3E-byte margin for the interpreter's
 00223Fr 2                       ; own JSR nesting inside the subroutine).  Without it the frames run
@@ -12022,7 +12022,7 @@ Current file: BIOS.asm
 0022C8r 2               
 0022C8r 2               ; ---------------------------------------------------------------------------
 0022C8r 2               ; BasRemn -- scan TXTPTR forward to next ':' or end-of-line.
-0022C8r 2               ; Sets Y to byte offset of terminator from current TXTPTR.  Honours quotes.
+0022C8r 2               ; Sets Y to byte offset of terminator from current TXTPTR.  Honors quotes.
 0022C8r 2               ; ---------------------------------------------------------------------------
 0022C8r 2               BasDatan:
 0022C8r 2  A2 3A                ldx     #':'
@@ -13405,7 +13405,7 @@ Current file: BIOS.asm
 0029F3r 2               ;   in, and so would the console's first use, which blanks the screen to
 0029F3r 2               ;   VID_BORDER while it comes up.
 0029F3r 2               BasCmdColor:
-0029F3r 2  A9 10                lda     #16                     ; colours 0-15
+0029F3r 2  A9 10                lda     #16                     ; colors 0-15
 0029F5r 2  20 rr rr             jsr     GetByteLim              ; X = fg
 0029F8r 2  8A                   txa
 0029F9r 2  0A                   asl     a

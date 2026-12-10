@@ -15,7 +15,7 @@
 // fault that is not there.
 //
 // Left aligned, and anchored to the line start: a terminal's width is the
-// user's, so there is no column to centre on.
+// user's, so there is no column to center on.
 //
 // The companion cases: the-header-renders-on-video for the screen, and
 // version-agrees-with-the-header for the string in the ROM.

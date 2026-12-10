@@ -40,7 +40,7 @@ const RTC = '2026-01-01T00:00:00'
 // Every profile names the PICOVDP, because emulator 3.x fits a TMS9918A unless
 // told otherwise and this ROM drives nothing else. A serial console leaves the
 // video slot empty whichever card is named, so on those the flag only keeps
-// every machine the same. Every profile also has the console honour RTS
+// every machine the same. Every profile also has the console honor RTS
 // (`--peer-rts honour`, which 3.3.0 renamed from `--flow-control`), so serial
 // input waits while the ROM raises RTS, as a terminal doing RTS/CTS would: a
 // paste at 19,200 baud outruns BASIC's crunch otherwise. The video profiles
@@ -416,8 +416,8 @@ async function runCase(pool, testCase) {
 // ---------------------------------------------------------------------------
 // Reporting
 
-const colour = process.stdout.isTTY && !process.env.NO_COLOR
-const paint = (code, text) => (colour ? `\x1b[${code}m${text}\x1b[0m` : text)
+const color = process.stdout.isTTY && !process.env.NO_COLOR
+const paint = (code, text) => (color ? `\x1b[${code}m${text}\x1b[0m` : text)
 const green = (t) => paint('32', t)
 const red = (t) => paint('31', t)
 const yellow = (t) => paint('33', t)
@@ -462,7 +462,7 @@ function indent(text) {
   return String(text).split('\n').map((line) => '      ' + line).join('\n')
 }
 
-function summarise(records) {
+function summarize(records) {
   const count = (kind) => records.filter((r) => r.kind === kind).length
   const passed = count('pass')
   const failed = count('fail')
@@ -542,7 +542,7 @@ async function main() {
   }
 
   console.log()
-  console.log(`${summarise(records)} ${dim(`in ${((Date.now() - started) / 1000).toFixed(1)}s`)}`)
+  console.log(`${summarize(records)} ${dim(`in ${((Date.now() - started) / 1000).toFixed(1)}s`)}`)
 
   return records.some((r) => BAD.has(r.kind)) ? 1 : 0
 }

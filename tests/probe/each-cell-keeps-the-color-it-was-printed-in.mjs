@@ -1,16 +1,16 @@
-// VDP-PLAN §4.3, per-cell colour: two pens on one line, and a cell nobody
+// VDP-PLAN §4.3, per-cell color: two pens on one line, and a cell nobody
 // printed in, each keep their own attribute.
 //
-// On 1.x `COLOR` recoloured the whole screen, because the TMS9918's text mode has
-// one colour register and nothing per cell. The 2.0 console writes the pen into
+// On 1.x `COLOR` recolored the whole screen, because the TMS9918's text mode has
+// one color register and nothing per cell. The 2.0 console writes the pen into
 // the attribute table beside each character, so changing it changes only what
-// comes next — which is exactly what a whole-screen colour register would fail:
+// comes next — which is exactly what a whole-screen color register would fail:
 // the first character would read back in the second pen.
 
 import { run as runLine } from '../lib/video.mjs'
 import { findCell, vram, NAME_TABLE_SIZE, ATTRIBUTES } from '../lib/cells.mjs'
 
-export const name = 'each cell keeps the colour it was printed in'
+export const name = 'each cell keeps the color it was printed in'
 export const profile = 'video'
 
 export async function run(m) {

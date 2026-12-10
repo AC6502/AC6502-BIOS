@@ -29,7 +29,7 @@ export async function run(m) {
   // shows up as a wrong number rather than as an accidental match.
   await m.joystick(PORT[1], ['up', 'b'])
   m.assertByte(await joyValue(m, 1), held('up', 'b'), 'JOY(1) with up and B held')
-  m.assertByte(await joyValue(m, 2), 0xFF, 'JOY(2) while only its neighbour is held')
+  m.assertByte(await joyValue(m, 2), 0xFF, 'JOY(2) while only its neighbor is held')
 
   // Every line at once: catches a mask that is right in one nibble only.
   await m.joystick(PORT[1], [])

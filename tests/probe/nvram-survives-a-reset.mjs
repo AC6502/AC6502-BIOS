@@ -3,7 +3,7 @@
 // README § Real-Time Clock: "256 bytes of battery-backed NVRAM". Battery-backed
 // means it outlives the power, so it certainly has to outlive a reset — and
 // nothing else in this machine does. Every other byte a program can write is
-// cleared, re-probed or re-initialised by `KernalInit`, so this is the one
+// cleared, re-probed or re-initialized by `KernalInit`, so this is the one
 // place a program can leave something for its next run.
 //
 // A reset also runs the RTC probe, which reads NVRAM back to decide whether the
@@ -24,7 +24,7 @@ export const name = 'NVRAM and a save slot survive a reset, and the probe that r
 const SLOT = 9
 const OWNER = 0x6d
 
-// Chosen to look nothing like the values a probe or an uninitialised card would
+// Chosen to look nothing like the values a probe or an uninitialized card would
 // leave: not 0, not $FF, not the address.
 const PATTERN = [
   [0x00, 0xa5],

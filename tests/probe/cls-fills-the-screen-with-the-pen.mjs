@@ -1,8 +1,8 @@
 // VDP-PLAN §4.3: `CLS` fills all 960 attributes with the pen, so that
-// `COLOR 1,15:CLS` gives a whole screen of that colour, as it did on 1.x.
+// `COLOR 1,15:CLS` gives a whole screen of that color, as it did on 1.x.
 //
-// Without it a per-cell console would clear to blanks in whatever colours the
-// cells last had, and a coloured background would only ever reach the cells
+// Without it a per-cell console would clear to blanks in whatever colors the
+// cells last had, and a colored background would only ever reach the cells
 // something had been printed in.
 
 import { run as runLine } from '../lib/video.mjs'

@@ -1,17 +1,17 @@
 // VDP-PLAN decision 6: on a video console the header starts with an "AC6502"
 // wordmark in half-block characters, four rows, each row a band of its own
-// colour from palette row 0 — dark red, medium red, dark yellow, medium green —
-// on the pen's background, centred, with a blank line under it. The pen is
+// color from palette row 0 — dark red, medium red, dark yellow, medium green —
+// on the pen's background, centered, with a blank line under it. The pen is
 // the default again for the text that follows.
 //
 // Asserted from VRAM, names and attributes, because `screen.text` has no way to
-// say what colour a cell is and no promise about how it renders $DB-$DF. The
+// say what color a cell is and no promise about how it renders $DB-$DF. The
 // table below is the picture; the serial header case proves it is absent there.
 
 import { hardwareLine } from '../lib/boot.mjs'
 import { VID_PEN, VID_TOP, ATTRIBUTES } from '../lib/cells.mjs'
 
-export const name = 'the header logo draws in colour on a video console, and the pen is put back'
+export const name = 'the header logo draws in color on a video console, and the pen is put back'
 export const profile = 'video'
 
 const HW_PRESENT = 0x030d
@@ -19,7 +19,7 @@ const COLOR = 0x07
 const PEN = 0x1f // KernalInit's pen: black on white
 
 const ROWS = [
-  // first row 1, starting at column 8: 23 columns, centred in 40
+  // first row 1, starting at column 8: 23 columns, centered in 40
   ['█▀█ █▀▀ █▀▀ █▀▀ █▀█ ▀▀█', 6], //  dark red
   ['█▄█ █   █▄▄ █▄▄ █ █ ▄▄█', 8], //  medium red
   ['█ █ █   █ █   █ █ █ █', 10], //   dark yellow
@@ -47,17 +47,17 @@ export async function run(m) {
 
   // Row 0 is the blank line the header has always started with.
   m.assertBytes(row(names, 0), Array(40).fill(0x20), 'row 0\'s characters')
-  m.assertBytes(row(attributes, 0), Array(40).fill(PEN), 'row 0\'s colours')
+  m.assertBytes(row(attributes, 0), Array(40).fill(PEN), 'row 0\'s colors')
 
-  ROWS.forEach(([text, colour], i) => {
+  ROWS.forEach(([text, color], i) => {
     const r = 1 + i
     const drawn = LEFT + text.length
     const expectedNames = Array(40).fill(0x20)
     ;[...text].forEach((ch, c) => (expectedNames[LEFT + c] = CP437[ch]))
-    const band = (colour << 4) | (PEN & 0x0f)
+    const band = (color << 4) | (PEN & 0x0f)
     const expectedAttributes = Array.from({ length: 40 }, (_, c) => (c < drawn ? band : PEN))
     m.assertBytes(row(names, r), expectedNames, `logo row ${i}'s characters`)
-    m.assertBytes(row(attributes, r), expectedAttributes, `logo row ${i}'s colours`)
+    m.assertBytes(row(attributes, r), expectedAttributes, `logo row ${i}'s colors`)
   })
 
   // A blank line, then the title in the default pen.
@@ -65,7 +65,7 @@ export async function run(m) {
   const title = lines.findIndex((line) => line.startsWith('AC6502 BIOS v'))
   m.assertEqual(title, 6, 'the title\'s row')
   m.assertEqual(lines[title + 2].trimEnd(), hardwareLine(await m.peek(HW_PRESENT)), 'the hardware line')
-  m.assertBytes(row(attributes, title), Array(40).fill(PEN), 'the title\'s colours')
+  m.assertBytes(row(attributes, title), Array(40).fill(PEN), 'the title\'s colors')
 
   m.assertByte(await m.peek(VID_PEN), PEN, 'VID_PEN after the header')
   m.assertByte((await m.videoRegisters())[COLOR], PEN, 'the border after the header')

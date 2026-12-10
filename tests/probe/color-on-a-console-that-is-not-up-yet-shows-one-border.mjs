@@ -16,11 +16,11 @@
 // header has used the console, and so has the echo of the line being typed. The
 // POKE runs after that echo and in the same statement as the COLOR, so COLOR
 // really is the caller that finds the console down, exactly as a cartridge that
-// sets its colours before it prints does.
+// sets its colors before it prints does.
 //
 // The assertion is not "register 7 is written once". The bring-up writes it too,
 // and it is right that it does — the screen is blank at that moment and has to
-// be *some* colour. It is that every value register 7 is given on the way is the
+// be *some* color. It is that every value register 7 is given on the way is the
 // border that was asked for, and that the clear the bring-up does uses the pen
 // that was asked for. color-writes-register-7-once is the same claim for a
 // console already up.
@@ -41,7 +41,7 @@ const CPS = 400
 // COLOR 2,5,12 on a console that has not been brought up: register 7 must never
 // hold anything but fg 2 over border 12, and the clear must use pen 2 over 5.
 const PEN = 0x25
-const COLOUR = 0x2c
+const COLOR = 0x2c
 const LINE = `POKE ${VID_MODE},0:COLOR 2,5,12:PRINT CHR$(64);`
 
 const hex = (n) => `$${n.toString(16).toUpperCase().padStart(2, '0')}`
@@ -95,23 +95,23 @@ async function registerSevenWrites(m) {
     }
 
     m.assert(bytes.length % 2 === 0, `${bytes.length} command writes, an odd number`)
-    const colour = []
+    const color = []
     for (let i = 0; i < bytes.length; i += 2) {
-      if (bytes[i + 1] === SELECT_COLOR) colour.push(bytes[i])
+      if (bytes[i + 1] === SELECT_COLOR) color.push(bytes[i])
     }
-    return colour
+    return color
   } finally {
     await m.clearBreaks()
   }
 }
 
 export async function run(m) {
-  const colour = await registerSevenWrites(m)
-  m.assert(colour.length > 0, 'COLOR 2,5,12 never wrote register 7')
+  const color = await registerSevenWrites(m)
+  m.assert(color.length > 0, 'COLOR 2,5,12 never wrote register 7')
   m.assert(
-    colour.every((value) => value === COLOUR),
-    'COLOR 2,5,12 on a console that was not up yet showed a colour other than ' +
-      `${hex(COLOUR)} on the way: ${list(colour)}`,
+    color.every((value) => value === COLOR),
+    'COLOR 2,5,12 on a console that was not up yet showed a color other than ' +
+      `${hex(COLOR)} on the way: ${list(color)}`,
   )
 
   // The other half of the same reordering: the clear the bring-up does fills the

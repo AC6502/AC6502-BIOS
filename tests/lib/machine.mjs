@@ -450,7 +450,7 @@ export function toLineRegex(source) {
 }
 
 async function connect(port, token, proc, output) {
-  // Host-side process startup, not machine synchronisation — the only place in
+  // Host-side process startup, not machine synchronization — the only place in
   // the suite where waiting on the wall clock is the right answer.
   for (let attempt = 0; attempt < CONNECT_ATTEMPTS; attempt++) {
     if (proc.exitCode !== null) {

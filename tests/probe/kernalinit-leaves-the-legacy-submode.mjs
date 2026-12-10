@@ -2,7 +2,7 @@
 // leaves the PICOVDP in the legacy submode it resets to, so a cartridge that
 // programs the TMS9918 mode registers itself gets the TMS9918 mode it asked for.
 //
-// The card only honours M1/M2/M3 while `VMODE` is 0. A `KernalInit` that set up
+// The card only honors M1/M2/M3 while `VMODE` is 0. A `KernalInit` that set up
 // the Text console would leave `VMODE` at 1, and a cartridge writing Graphics I
 // registers would keep a 40x24 text screen with its tables drawn as characters —
 // and would have to know about the PICOVDP to get out of it.

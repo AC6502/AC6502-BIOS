@@ -108,7 +108,7 @@ transmitter. BASIC echoes every character it reads through `Chrout`, so the very
 next echo left `SerialChrout` spinning on a TDRE that can never set: the buffer
 never drained, RTS never fell, and the board ignored CR and Ctrl-C. On the bench,
 `POKE 36866,1` then `PRINT` reproduced it in one line, with or without a
-terminal that honours RTS — the firmware was raising RTS on itself.
+terminal that honors RTS — the firmware was raising RTS on itself.
 
 **Fixed:** one routine owns the command register.
 
@@ -186,7 +186,7 @@ TMS9918A):
 | ROM before the fix | stalls: `LIST`'s echo stops at `1040 FOR K = ` and the wait times out at 60 s | 188 passed, 1 failed (the RTS case), 1 known-failing |
 | ROM with the fix | passes in 0.6 s (reported `XPASS`) | 189 passed, 0 failed, 1 unexpectedly passing (the paste) |
 
-Nothing else changes when RTS is honoured, the XModem cases included.
+Nothing else changes when RTS is honored, the XModem cases included.
 
 **Emulator:** 3.0.1 adds serial flow control, off by default (`--flow-control`,
 `flowControl` in `session.info`). Every profile in `run.mjs` now passes it with
@@ -441,8 +441,8 @@ and the ~5 s timeout did auto-boot BASIC — but the user was never told there w
 a choice to make, and that is the console most machines built from this BIOS
 actually have.
 
-**The serial rendering is plain text, left aligned.** The video path centres
-both lines by placing the cursor, and a terminal has no width to centre on — it
+**The serial rendering is plain text, left aligned.** The video path centers
+both lines by placing the cursor, and a terminal has no width to center on — it
 is whatever the user chose. So the same two strings go out through `Chrout` with
 a CRLF after each, and `tests/probe/splash-prints-on-a-serial-console.mjs`
 anchors its match to the line start, so the video path's eight spaces cannot
@@ -533,7 +533,7 @@ whatever `GetByt` returns and hand it to `RtcWriteTime`/`RtcWriteDate`, which
 convert binary to BCD and store it. So `61` becomes `$61` in a register whose
 two nibbles mean "six tens and one unit" — not an unusual value for a DS1511Y,
 an out-of-spec one. On the emulator it reads straight back; on the real part
-the behaviour is undefined.
+the behavior is undefined.
 
 The README does not give ranges for either statement, but it does say `TIME`
 prints `HH:MM:SS`, and `24:61:61` is not that. The ranges the case asserts are

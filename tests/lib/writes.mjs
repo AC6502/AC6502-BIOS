@@ -39,7 +39,7 @@ const STORES = new Map([
 const hex = (n, width = 4) => `$${n.toString(16).toUpperCase().padStart(width, '0')}`
 
 // Work out what value landed at `address`, from the instruction that put it
-// there. Throws rather than guessing: an unrecognised store means the
+// there. Throws rather than guessing: an unrecognized store means the
 // attribution is wrong, and a wrong value is worse than no value.
 export async function valueWritten(m, registers, address) {
   const start = (registers.PC - STORE_WIDTH) & 0xffff

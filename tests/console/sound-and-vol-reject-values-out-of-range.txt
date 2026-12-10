@@ -8,7 +8,7 @@ name: SOUND and VOL reject a voice or a volume outside their documented range
 # by letting an out-of-range voice fall through to voice 1. Neither said
 # anything, so the program ran on and the machine did the wrong thing quietly.
 #
-# NVRAM already rejects an address past its range, so this is the behaviour the
+# NVRAM already rejects an address past its range, so this is the behavior the
 # rest of this BASIC already has.
 mode: basic
 

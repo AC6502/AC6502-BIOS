@@ -47,7 +47,7 @@ export async function run(m) {
     m.assertByte(A, expected[address], `RtcReadNVRAM of $${address.toString(16).padStart(2, '0')}`)
   }
 
-  // A write lands on the byte it names and leaves its neighbours alone, which
+  // A write lands on the byte it names and leaves its neighbors alone, which
   // an image of distinct values is what makes checkable.
   const target = 0x80
   await m.call6502(RtcWriteNVRAM, { X: target, A: 0x42 })

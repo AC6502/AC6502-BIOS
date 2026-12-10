@@ -6,7 +6,7 @@ name: HEX prints $xxxx in PRINT and is the identity in an expression
 # call formats in one context and does nothing in the other.
 #
 # Inside PRINT, HEX is a formatting directive parsed by the PRINT statement
-# itself, exactly like TAB and SPC — it takes its own parenthesised argument
+# itself, exactly like TAB and SPC — it takes its own parenthesized argument
 # and is not an operand, so `PRINT HEX(16) + 0` is a syntax error rather than
 # ` 16`. The identity half is reached by using HEX outside PRINT.
 #

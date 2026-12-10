@@ -82,11 +82,11 @@ async function registerSevenWrites(m, statement) {
     }
 
     m.assert(bytes.length % 2 === 0, `${statement}: ${bytes.length} command writes, an odd number`)
-    const colour = []
+    const color = []
     for (let i = 0; i < bytes.length; i += 2) {
-      if (bytes[i + 1] === SELECT_COLOR) colour.push(bytes[i])
+      if (bytes[i + 1] === SELECT_COLOR) color.push(bytes[i])
     }
-    return colour
+    return color
   } finally {
     await m.clearBreaks()
   }

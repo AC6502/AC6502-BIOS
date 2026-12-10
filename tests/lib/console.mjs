@@ -1,7 +1,7 @@
 // Tier 2 — console transcripts.
 //
 // For everything Tier 1 cannot express: error messages, prompts, LIST output,
-// immediate-mode behaviour.
+// immediate-mode behavior.
 //
 // A case is a header block followed by send/expect lines:
 //
