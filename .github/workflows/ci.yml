@@ -41,10 +41,12 @@ concurrency:
 # is paced to the rate the machine takes keys (both suites pass on it), and
 # bundles 1.8 and 2.2.0, the ROMs these lines release. v3.7.1 types a held key
 # once, as the machine's keyboard does; nothing the suites type is held.
+# v3.7.2 names the video card AC6502-PICOVDP and the moved repositories; nothing
+# the suites run changed.
 env:
   CC65_REF: 0fca83500b1a32fa1758bf2484562a00381f5642
   EMULATOR_REPO: AC6502/AC6502-EMULATOR
-  EMULATOR_REF: v3.7.1
+  EMULATOR_REF: v3.7.2
 
 jobs:
   test:
