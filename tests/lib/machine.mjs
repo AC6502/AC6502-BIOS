@@ -4,7 +4,7 @@
 // process every time (~100 ms). This suite makes several thousand calls, so it
 // holds a single connection instead and pays ~1 ms.
 //
-// See 6502-EMULATOR/docs/DEBUG-PROTOCOL.md for the method reference.
+// See AC6502-EMULATOR/docs/DEBUG-PROTOCOL.md for the method reference.
 
 import { spawn } from 'node:child_process'
 import net from 'node:net'

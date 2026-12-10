@@ -43,7 +43,7 @@ concurrency:
 # once, as the machine's keyboard does; nothing the suites type is held.
 env:
   CC65_REF: 0fca83500b1a32fa1758bf2484562a00381f5642
-  EMULATOR_REPO: acwright/6502-EMULATOR
+  EMULATOR_REPO: AC6502/AC6502-EMULATOR
   EMULATOR_REF: v3.7.1
 
 jobs:

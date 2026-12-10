@@ -126,7 +126,7 @@ transmitted byte lets a byte or two in at 19,200 baud, so `$10` bytes of room
 above the high mark was not enough; `$40` is. The `$40` band between the marks
 is the same hysteresis as before, so a line being read does not flap the pin.
 
-**Evidence, on 6502-EMULATOR `5e7b0f4`**, which turns the transmitter off at TIC
+**Evidence, on AC6502-EMULATOR `5e7b0f4`**, which turns the transmitter off at TIC
 `00` and defaults flow control on. A 50-line paste at 19,200 baud, then `LIST`:
 
 | | Flow control on | Off |
@@ -177,7 +177,7 @@ and while the receiver interrupt is off, because XModem writes `$0B` and drains
 the buffer through `ReadBuffer` mid-transfer. The Kernal is 3 bytes smaller for
 it, since `Chrin` no longer carries its own copy.
 
-**Evidence, on 6502-EMULATOR `serial-rts` at `6a8049e`**, which holds received
+**Evidence, on AC6502-EMULATOR `serial-rts` at `6a8049e`**, which holds received
 bytes while RTS is high (run with `--vdp picovdp`, since 3.x defaults to the
 TMS9918A):
 
@@ -207,7 +207,7 @@ still loses lines the same way.
 
 - **Bucket:** emulator bug
 - **Found by:** `tests/console/monitor-go-and-jsr.txt`
-- **Phase:** 3 (found), fixed in the `6502-EMULATOR` working tree, shipped in
+- **Phase:** 3 (found), fixed in the `AC6502-EMULATOR` working tree, shipped in
   emulator **v2.4.1** at phase 8
 
 A `BRK` planted at `$1000` and run with `G 1000` reported `BRK AT $1001` and a
@@ -241,14 +241,14 @@ the `B` flag in the pushed status, and the stack pointer.
 
 - **Bucket:** emulator bug, plus a BIOS doc/degradation fix
 - **Found by:** `tests/probe/joy-returns-the-button-bitmask.mjs`
-- **Phase:** 2 (found), fixed in the `6502-EMULATOR` working tree, shipped in
+- **Phase:** 2 (found), fixed in the `AC6502-EMULATOR` working tree, shipped in
   emulator **v2.4.1** at phase 8
 
 `JOY(1)` and `JOY(2)` returned 255 whatever was held through `input.joystick`.
 The BIOS was not at fault: `ReadJoystick1Impl` reads `GPIO_PORTB` raw and
 `ReadJoystick2Impl` reads Port A, which is correct.
 
-**Two emulator faults, both in `6502-EMULATOR`:**
+**Two emulator faults, both in `AC6502-EMULATOR`:**
 
 1. **Port A was never driven.** `Machine.ts` built both attachments with
    `new JoystickAttachment(false, 100)`. That first argument is *which port the
