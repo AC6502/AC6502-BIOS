@@ -1,7 +1,7 @@
 // BIOS plan B4. With the CF slot empty, HW_CF stays clear, and what the probe
 // waited depends on what the empty slot reads.
 //
-// On an emulator that models open bus (6502-EMULATOR after 3.5.0), as on the
+// On an emulator that models open bus (AC6502-EMULATOR after 3.5.0), as on the
 // board, the status register reads $8C and its copy at $8F07 reads $8F, each
 // address's high byte. The probe recognises that in two reads and waits
 // nothing: CF_PROBE_POLLS is 0 and CF_PROBE_STAT $8C.

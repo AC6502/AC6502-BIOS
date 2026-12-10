@@ -1,7 +1,7 @@
-6502-BIOS
+AC6502-BIOS
 =========
 
-[![CI](https://github.com/acwright/6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/acwright/6502-BIOS/actions/workflows/ci.yml)
+[![CI](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml)
 
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
 > The tutorial half of what this README specifies lives there: [BASIC](https://acwright.github.io/6502-DOCS/basic/),
@@ -10,7 +10,7 @@
 
 ## Overview
 
-BIOS is the firmware ROM for the [AC6502](https://github.com/acwright/6502-ACE) family of computer systems. It occupies the upper 32KB of the address space (`$8000–$FFFF`) and provides everything the machine needs to go from power-on to a usable computing environment.
+BIOS is the firmware ROM for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems. It occupies the upper 32KB of the address space (`$8000–$FFFF`) and provides everything the machine needs to go from power-on to a usable computing environment.
 
 The CPU is a **WDC 65C02S**. That is the Rockwell instruction set — including the bit-addressed `RMB`/`SMB`/`BBR`/`BBS` — plus WDC's `WAI` and `STP`. Building the ROM therefore needs cc65's `W65C02` setting, not its narrower `65C02`; `BIOS.asm` asserts this and fails the build with a reason if it is narrowed.
 
@@ -625,7 +625,7 @@ That `$104,x` is an absolute offset, not a search. A handler in front of the Ker
 
 So a chained handler either touches no register at all (`inc`, `dec` and `stz` on absolute addresses do useful work without one), or saves and restores everything it used *before* the `jmp`. The alternative is to replace the vector outright and end in `rti`, taking on the keyboard and serial servicing yourself.
 
-A template project for creating cartridges for the AC6502 is available here: [https://github.com/acwright/6502-CRT](https://github.com/acwright/6502-CRT).
+A template project for creating cartridges for the AC6502 is available here: [https://github.com/AC6502/AC6502-CRT](https://github.com/AC6502/AC6502-CRT).
 
 ---
 
@@ -683,7 +683,7 @@ make view
 
 ## Testing
 
-The ROM has a regression suite that runs it headless on the [AC6502 emulator](https://github.com/acwright/6502-EMULATOR), covering every Monitor command and every BASIC keyword:
+The ROM has a regression suite that runs it headless on the [AC6502 emulator](https://github.com/AC6502/AC6502-EMULATOR), covering every Monitor command and every BASIC keyword:
 
 ```bash
 make test                # build the ROM and run everything
@@ -710,14 +710,14 @@ make clean
 
 ## Related
 
-- [6502-ACE](https://github.com/acwright/6502-ACE) — the hardware, and the index of the whole family
-- [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — runs this ROM on desktop, in a browser, or headless; the regression suite above drives it
-- [6502-PRG](https://github.com/acwright/6502-PRG) / [6502-CRT](https://github.com/acwright/6502-CRT) — templates for programs and cartridges, each shipping a `6502.inc` that tracks the Kernal API documented above
-- [6502-ASM](https://github.com/acwright/6502-ASM) / [6502-BAS](https://github.com/acwright/6502-BAS) — example programs and BASIC listings
-- [cffs](https://github.com/acwright/cffs) — builds CompactFlash images for the filesystem described above
-- [bastok](https://github.com/acwright/bastok) — tokenizes BASIC listings into `.prg` images
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) — runs this ROM on desktop, in a browser, or headless; the regression suite above drives it
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges, each shipping a `6502.inc` that tracks the Kernal API documented above
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) / [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings
+- [cffs](https://github.com/AC6502/AC6502-CFFS) — builds CompactFlash images for the filesystem described above
+- [bastok](https://github.com/AC6502/AC6502-BASTOK) — tokenizes BASIC listings into `.prg` images
 - [bin2woz](https://github.com/acwright/bin2woz) — converts a binary into a paste-able upload for the Wozmon at `$FF00`
-- [6502-DOCS](https://github.com/acwright/6502-DOCS) — the documentation site: the guide, the printable reference cards, and the memory-map and character-set references
+- [AC6502-DOCS](https://github.com/AC6502/AC6502-DOCS) — the documentation site: the guide, the printable reference cards, and the memory-map and character-set references
 
 ## License
 

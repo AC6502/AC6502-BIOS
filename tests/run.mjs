@@ -47,12 +47,12 @@ const PROFILES = {
   nvram: { console: 'serial', args: [], nvram: true },
   // A slot left empty, so the probe itself meets it: `hw:` clears a bit after
   // the probe has run and cannot show what the probe does. On an emulator with
-  // open bus (6502-EMULATOR after 3.5.0) an empty slot reads the last byte on
+  // open bus (AC6502-EMULATOR after 3.5.0) an empty slot reads the last byte on
   // the bus, as the board does; before it, $00.
   'no-cf': { console: 'serial', args: ['--empty', 'storage'] },
   'no-sound': { console: 'serial', args: ['--empty', 'sound'] },
   // A CF card that takes as long as a real one to start after each reset
-  // (--cf-busy, 6502-EMULATOR after 3.5.0): measured cards took 426 to 545 ms,
+  // (--cf-busy, AC6502-EMULATOR after 3.5.0): measured cards took 426 to 545 ms,
   // and the probe gives up at 3.0 s.
   'cf-slow': { console: 'serial', args: ['--cf-busy', '545ms'] },
   'cf-dead': { console: 'serial', args: ['--cf-busy', '4s'] },

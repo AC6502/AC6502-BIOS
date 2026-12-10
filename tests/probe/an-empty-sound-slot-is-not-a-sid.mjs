@@ -6,7 +6,7 @@
 // between reads.
 //
 // This fails without the fix only on an emulator that models open bus
-// (6502-EMULATOR after 3.5.0). On one that reads an empty slot as $00, the old
+// (AC6502-EMULATOR after 3.5.0). On one that reads an empty slot as $00, the old
 // probe rejected the $00 and the case passes either way.
 export const name = 'an empty sound slot is not a SID, though it reads open bus'
 export const profile = 'no-sound'

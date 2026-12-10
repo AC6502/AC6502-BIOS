@@ -72,7 +72,7 @@ made to pass.
 
 - **Bucket:** emulator bug
 - **Found by:** `tests/console/monitor-go-and-jsr.txt`
-- **Phase:** 3 (found), fixed in the `6502-EMULATOR` working tree, shipped in
+- **Phase:** 3 (found), fixed in the `AC6502-EMULATOR` working tree, shipped in
   emulator **v2.4.1** at phase 8
 
 A `BRK` planted at `$1000` and run with `G 1000` reported `BRK AT $1001` and a
@@ -106,14 +106,14 @@ the `B` flag in the pushed status, and the stack pointer.
 
 - **Bucket:** emulator bug, plus a BIOS doc/degradation fix
 - **Found by:** `tests/probe/joy-returns-the-button-bitmask.mjs`
-- **Phase:** 2 (found), fixed in the `6502-EMULATOR` working tree, shipped in
+- **Phase:** 2 (found), fixed in the `AC6502-EMULATOR` working tree, shipped in
   emulator **v2.4.1** at phase 8
 
 `JOY(1)` and `JOY(2)` returned 255 whatever was held through `input.joystick`.
 The BIOS was not at fault: `ReadJoystick1Impl` reads `GPIO_PORTB` raw and
 `ReadJoystick2Impl` reads Port A, which is correct.
 
-**Two emulator faults, both in `6502-EMULATOR`:**
+**Two emulator faults, both in `AC6502-EMULATOR`:**
 
 1. **Port A was never driven.** `Machine.ts` built both attachments with
    `new JoystickAttachment(false, 100)`. That first argument is *which port the
