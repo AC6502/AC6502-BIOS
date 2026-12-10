@@ -10,7 +10,7 @@
 ;
 ;   Contents    :  85-slot JMP table ($A000-$A0FF) giving external code and
 ;                   cartridges stable entry points, followed by the driver
-;                   implementations for character I/O, the 6502-PICOVDP
+;                   implementations for character I/O, the AC6502-PICOVDP
 ;                   (Text-mode console and the VDP entries), SID sound,
 ;                   CompactFlash storage, RTC and NVRAM save slots,
 ;                   keyboard/joystick, serial (6551 + XModem), the BRK report,
@@ -2443,7 +2443,7 @@ ProbeRAM:
   sta RAM_DATA_H                ; Restore bank-0 byte 0
   rts
 
-; ProbeVideo — identify a 6502-PICOVDP (SPEC §16)
+; ProbeVideo — identify an AC6502-PICOVDP (SPEC §16)
 ; Selects STAT4 on port A and looks for the identification byte.  Only a PICOVDP
 ; is video: an empty slot reads something else, and a TMS9918A decodes three
 ; register bits, takes the select as a harmless register 7 write, and is left

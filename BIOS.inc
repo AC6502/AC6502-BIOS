@@ -5,7 +5,7 @@
 ;   Role        :  .include'd by BIOS.asm before any segment. Defines the
 ;                   zero-page layout, stack/buffer addresses, Kernal RAM
 ;                   variables, and the memory-mapped I/O registers (VIA,
-;                   6551 ACIA, 6502-PICOVDP, SID, RTC, CompactFlash) shared by
+;                   6551 ACIA, AC6502-PICOVDP, SID, RTC, CompactFlash) shared by
 ;                   every segment.
 ;   Assembler   :  ca65  (cc65 toolchain)
 ;
@@ -365,7 +365,7 @@ SID_FILT_BP         := %00100000         ; Band-pass filter
 SID_FILT_HP         := %01000000         ; High-pass filter
 SID_FILT_3OFF       := %10000000         ; Voice 3 off
 
-; Video Card (6502-PICOVDP) | IO 8 | $9C00-$9C03
+; Video Card (AC6502-PICOVDP) | IO 8 | $9C00-$9C03
 ; Two complete port pairs.  The Kernal uses port A only; port B is for interrupt
 ; handlers (SPEC §4).  A register write is two writes to a command port: the
 ; value, then the register number with bit 7 set.
