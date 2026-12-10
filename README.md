@@ -11,7 +11,7 @@ AC6502-BIOS
 
 BIOS is the firmware ROM for the [AC6502](https://github.com/AC6502/AC6502-ACE) family of computer systems. It occupies the upper 32KB of the address space (`$8000–$FFFF`) and provides everything the machine needs to go from power-on to a usable computing environment.
 
-This is **BIOS 2.x**: the Kernal, BASIC and Wozmon for a machine whose video card is a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP). It boots straight to BASIC on a 40×24 Text-mode console with a colour for every cell, hardware scroll and the font the card holds, and BASIC and the Kernal reach the card's modes, palette, layers and sprites. There is no machine-code Monitor and no TMS9918A support; 1.x (branch `v1.x`, tag `v1.6`) is the ROM for a TMS9918A.
+This is **BIOS 2.x**: the Kernal, BASIC and Wozmon for a machine whose video card is an [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP). It boots straight to BASIC on a 40×24 Text-mode console with a colour for every cell, hardware scroll and the font the card holds, and BASIC and the Kernal reach the card's modes, palette, layers and sprites. There is no machine-code Monitor and no TMS9918A support; 1.x (branch `v1.x`, tag `v1.6`) is the ROM for a TMS9918A.
 
 The CPU is a **WDC 65C02S**. That is the Rockwell instruction set — including the bit-addressed `RMB`/`SMB`/`BBR`/`BBS` — plus WDC's `WAI` and `STP`. Building the ROM therefore needs cc65's `W65C02` setting, not its narrower `65C02`; `BIOS.asm` asserts this and fails the build with a reason if it is narrowed.
 
@@ -319,7 +319,7 @@ There is no machine-code monitor in 2.x. Machine code is loaded, run and debugge
 
 ### Video
 
-The console is a [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) in its 40×24 Text mode, 6×8 cells, with a colour for every cell. The Kernal and BASIC need nothing else from the card than `SPEC.md` describes; the section numbers below are that file's.
+The console is an [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) in its 40×24 Text mode, 6×8 cells, with a colour for every cell. The Kernal and BASIC need nothing else from the card than `SPEC.md` describes; the section numbers below are that file's.
 
 **Detection.** The boot probe selects `STAT4` and looks for `$AC`, records `STAT5` (firmware version) in `VDP_FW` and `STAT6` (capabilities) in `VDP_CAPS`, and sets `HW_VID` only if `STAT6` b7 says the card has the built-in font. The ROM carries no character set, so a card without it is not a console. A TMS9918A takes the probe's select as a harmless register 7 write and is left alone.
 
