@@ -1,4 +1,4 @@
-6502-BIOS
+AC6502-BIOS
 =========
 
 [![CI](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml)
@@ -779,11 +779,11 @@ make clean
 
 ## Related
 
-- [6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
+- [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) — the hardware, and the index of the whole family
 - [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) — the video card: `SPEC.md` defines the registers, modes and built-in font this ROM drives
 - [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) — runs this ROM on desktop, in a browser, or headless; the regression suite above drives it
-- [6502-PRG](https://github.com/AC6502/AC6502-PRG) / [6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges, each shipping an include that tracks the Kernal API documented above
-- [6502-ASM](https://github.com/AC6502/AC6502-ASM) / [6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings
+- [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) / [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) — templates for programs and cartridges, each shipping an include that tracks the Kernal API documented above
+- [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) / [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) — example programs and BASIC listings
 - [cffs](https://github.com/AC6502/AC6502-CFFS) — builds CompactFlash images for the filesystem described above
 - [bastok](https://github.com/AC6502/AC6502-BASTOK) — tokenizes BASIC listings into `.prg` images
 - [bin2woz](https://github.com/acwright/bin2woz) — converts a binary into a paste-able upload for the Wozmon at `$FF00`

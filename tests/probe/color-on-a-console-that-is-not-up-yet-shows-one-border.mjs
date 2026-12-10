@@ -1,4 +1,4 @@
-// 6502-BIOS#2: `COLOR fg,bg,border` as the console's *first* use showed the old
+// AC6502-BIOS#2: `COLOR fg,bg,border` as the console's *first* use showed the old
 // border before the one it was given.
 //
 // The Text console comes up the first time something is drawn, not in
