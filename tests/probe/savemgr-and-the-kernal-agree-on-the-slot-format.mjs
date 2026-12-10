@@ -20,7 +20,7 @@ import {
 export const name = 'SAVEMGR.BAS and the Kernal read each other\'s saves'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const README = join(HERE, '../../README.md')
+const README = join(HERE, '../../docs/BASIC.md')
 
 function savemgr() {
   const text = readFileSync(README, 'utf8')

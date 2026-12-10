@@ -22,7 +22,7 @@ export const name = 'a 20-line program pasted at 19,200 baud crunches with nothi
 const HERE = dirname(fileURLToPath(import.meta.url))
 
 function savemgr() {
-  const text = readFileSync(join(HERE, '../../README.md'), 'utf8')
+  const text = readFileSync(join(HERE, '../../docs/BASIC.md'), 'utf8')
   const at = text.indexOf('#### `SAVEMGR.BAS`')
   const block = /```basic\n([\s\S]*?)```/.exec(text.slice(at))
   return block[1].split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 20)

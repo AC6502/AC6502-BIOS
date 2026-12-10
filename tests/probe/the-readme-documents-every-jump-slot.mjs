@@ -17,7 +17,7 @@ import { PINNED } from './the-jump-table-addresses-are-pinned.mjs'
 export const name = 'the README documents every jump slot, at the address it is pinned to'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const README = join(HERE, '../../README.md')
+const README = join(HERE, '../../docs/KERNAL.md')
 
 // | `$A000` | `Chrout` | Output one character (routed by `IO_MODE`) |
 const ROW = /^\| `\$(A0[0-9A-F]{2})` \| `(\w+)` \|/gm
