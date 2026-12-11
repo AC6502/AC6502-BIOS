@@ -1,6 +1,6 @@
-// VDP-PLAN §6, $A0D5: `VdpStatus` reads STATn on port A and puts `STATSEL_A`
-// back to 0 without reading `STAT0` — so reading `STAT4` or `STAT6` leaves
-// `STAT0`'s F set for whoever polls it. X and Y come back unchanged.
+// `VdpStatus` ($A0D5) reads STATn on port A and puts `STATSEL_A` back to 0
+// without reading `STAT0` — so reading `STAT4` or `STAT6` leaves `STAT0`'s F
+// set for whoever polls it. X and Y come back unchanged.
 
 import { vdpCall, VdpStatus } from '../lib/vdp.mjs'
 

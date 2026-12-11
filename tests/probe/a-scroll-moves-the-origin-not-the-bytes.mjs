@@ -1,6 +1,5 @@
-// VDP-PLAN §4.3: `VideoScroll` moves the display origin down a row and blanks
-// the row that left the top. The other 920 bytes of the name table stay where
-// they are.
+// `VideoScroll` moves the display origin down a row and blanks the row that
+// left the top. The other 920 bytes of the name table stay where they are.
 //
 // That is what makes a scroll cost about 500 cycles instead of 31,000, and it is
 // invisible on screen — a copying scroll looks identical. So it is asserted in

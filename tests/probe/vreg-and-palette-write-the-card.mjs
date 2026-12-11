@@ -1,7 +1,7 @@
-// VDP-PLAN §7: VREG reg,value writes a register through VdpWriteReg, so a VMODE
-// write keeps VID_MODE; PALETTE index,r,g,b writes $0R $GB at $FC00 + 2 * index.
-// Neither register nor palette writes take the console out of Text mode, so
-// the prompt afterwards clears nothing.
+// VREG reg,value writes a register through VdpWriteReg, so a VMODE write keeps
+// VID_MODE; PALETTE index,r,g,b writes $0R $GB at $FC00 + 2 * index. Neither
+// register nor palette writes take the console out of Text mode, so the prompt
+// afterwards clears nothing.
 
 import { typeProgram, typeLine, awaitScreen, awaitVmode, ctrlC, render } from '../lib/video.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

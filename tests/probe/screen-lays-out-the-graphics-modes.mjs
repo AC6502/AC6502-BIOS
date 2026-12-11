@@ -1,6 +1,6 @@
-// VDP-PLAN §7 and decision 2: SCREEN 1, 2 and 3 select Compact, Graphics and
-// Full (VMODE 2-4), all with one layout that fits Full's tables; SCREEN 0 is
-// the Text console again.
+// Decided for BIOS 2.0: SCREEN 1, 2 and 3 select Compact, Graphics and Full
+// (VMODE 2-4), all with one layout that fits Full's tables; SCREEN 0 is the
+// Text console again.
 //
 // A program switches and then loops, so the card can be looked at in the mode
 // before the prompt takes it back. VRAM's four tables at $0000-$1FFF start out

@@ -1,6 +1,6 @@
-// VDP-PLAN §4.5: `BRK_PTR` stays hookable. `KernalInit` points it at `Break`,
-// and a program (or a cartridge with no BASIC at $C000) that points it
-// somewhere else gets the BRK instead of the report.
+// `BRK_PTR` stays hookable. `KernalInit` points it at `Break`, and a program
+// (or a cartridge with no BASIC at $C000) that points it somewhere else gets
+// the BRK instead of the report.
 //
 // The hook is a handler that marks memory and returns with RTI, which resumes
 // at BRK + 2 — so an RTS there takes the SYS back to BASIC. Reaching `OK` with

@@ -1,7 +1,7 @@
-// VDP-PLAN §5 Phase 6, step 2: however a program stops — END, running off its
-// last line, STOP, an error, Ctrl+C — BASIC puts the Text console back before
-// it says anything, so the message and the OK prompt are readable. So does a
-// direct-mode line, since the prompt after it needs text too.
+// However a program stops — END, running off its last line, STOP, an error,
+// Ctrl+C — BASIC puts the Text console back before it says anything, so the
+// message and the OK prompt are readable. So does a direct-mode line, since the
+// prompt after it needs text too.
 //
 // The program's mode is faked the way a-brk-brings-the-text-console-back fakes
 // it: Graphics (VMODE 3) on the card, and VID_MODE = 3 — which is what

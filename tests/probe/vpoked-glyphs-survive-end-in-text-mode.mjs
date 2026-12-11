@@ -1,4 +1,4 @@
-// VDP-PLAN decision 2: VPOKE does not take VID_MODE off $01, so a program that
+// Decided for BIOS 2.0: VPOKE does not take VID_MODE off $01, so a program that
 // redefines characters in the Text console's pattern table ($0800) keeps them
 // after END. Restoring on every stop would reload the font and lose them.
 

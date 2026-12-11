@@ -1,5 +1,5 @@
-// VDP-PLAN §6, $A0BA: `VdpPoke` writes one byte at any of the 64 KB, one
-// address per bank here, and leaves `VBANK` at 0 for the console.
+// `VdpPoke` ($A0BA) writes one byte at any of the 64 KB, one address per bank
+// here, and leaves `VBANK` at 0 for the console.
 
 import { vdpCall, VdpPoke } from '../lib/vdp.mjs'
 

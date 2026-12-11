@@ -1,6 +1,6 @@
-// VDP-PLAN §5 Phase 4: with no filename, `BSAVE addr,len` sends over XModem and
-// `BLOAD addr` receives, through the Kernal's `XModemSave`/`XModemLoad` — the
-// Monitor's `S` and `L` without a name, now in BASIC.
+// With no filename, `BSAVE addr,len` sends over XModem and `BLOAD addr`
+// receives, through the Kernal's `XModemSave`/`XModemLoad` — the Monitor's `S`
+// and `L` without a name, now in BASIC.
 //
 // The host end of both transfers is this case: plain checksum XModem, 128-byte
 // blocks padded with SUB ($1A), as the Kernal speaks it. The console stream is

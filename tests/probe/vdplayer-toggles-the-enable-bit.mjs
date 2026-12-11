@@ -1,6 +1,6 @@
-// VDP-PLAN §6, $A0D2: `VdpLayer` sets or clears `LxCTRL` b4 and keeps every
-// other bit, from the shadow `VdpWriteReg` keeps — which is the only way to
-// know them, since the register reads back as nothing.
+// `VdpLayer` ($A0D2) sets or clears `LxCTRL` b4 and keeps every other bit, from
+// the shadow `VdpWriteReg` keeps — which is the only way to know them, since
+// the register reads back as nothing.
 
 import { vdpCall, VdpLayer, VdpWriteReg, VDP_L0CTRL_SHADOW } from '../lib/vdp.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

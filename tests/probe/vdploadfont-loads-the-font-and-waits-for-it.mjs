@@ -1,7 +1,7 @@
-// VDP-PLAN §6, $A0C9: `VdpLoadFont` writes the font ID to `FONT` ($30) and
-// returns once the copy has landed. SPEC §7 lands it at the line start where
-// vertical blank begins, so the entry returns at display line 192, with the
-// font in place and `STAT0` F not consumed.
+// `VdpLoadFont` ($A0C9) writes the font ID to `FONT` ($30) and returns once the
+// copy has landed. SPEC §7 lands it at the line start where vertical blank
+// begins, so the entry returns at display line 192, with the font in place and
+// `STAT0` F not consumed.
 //
 // The destination is `L0PAT` as it stands at the write, not a fixed $0800, so
 // the case moves `L0PAT` first. Font $00 is the only one `STAT6` b7 promises;

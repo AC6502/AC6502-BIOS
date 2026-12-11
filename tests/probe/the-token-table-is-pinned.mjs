@@ -1,6 +1,6 @@
-// VDP-PLAN §7: every 1.x token keeps its value except $B4, and 2.0's keywords
-// run $D5-$E3. A tokenized program is those bytes, so a keyword that moved
-// would turn every saved program that uses it into a different one.
+// Every 1.x token keeps its value except $B4, and 2.0's keywords run $D5-$E3. A
+// tokenized program is those bytes, so a keyword that moved would turn every
+// saved program that uses it into a different one.
 //
 // `tests/fixtures/tokens.json` is not generated from the ROM, for the reason
 // jumptable.json is not: a pin computed from the thing it pins asserts nothing.

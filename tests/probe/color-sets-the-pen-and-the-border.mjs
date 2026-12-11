@@ -4,7 +4,7 @@
 // On a PICOVDP console the color is a property of each cell, not of the screen:
 // `COLOR` sets the pen, the pen is written into the attribute table beside every
 // character printed afterwards, and register 7 — the border — follows the
-// background (VDP-PLAN decision 8). So the evidence is in two places, and both
+// background (decided for BIOS 2.0). So the evidence is in two places, and both
 // are read back through the debugger rather than caught on the bus: the
 // attribute byte in VRAM at `$0400` past the character's name byte, and
 // register 7 from `video.registers`.

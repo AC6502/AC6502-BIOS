@@ -1,7 +1,6 @@
-// VDP-PLAN §7: SPRITE n,x,y,pattern[,attr] writes sprite n's four attribute
-// bytes at $2000 + 4n — Y, X bits 7:0, pattern, attributes with X bit 8 in b7
-// (SPEC §10) — and takes the console out of Text mode, so the prompt after it
-// clears the screen.
+// SPRITE n,x,y,pattern[,attr] writes sprite n's four attribute bytes at $2000 +
+// 4n — Y, X bits 7:0, pattern, attributes with X bit 8 in b7 (SPEC §10) — and
+// takes the console out of Text mode, so the prompt after it clears the screen.
 //
 // The sprite table is outside everything InitVideo and CLS touch, so the bytes
 // are still there to read once the prompt is back.

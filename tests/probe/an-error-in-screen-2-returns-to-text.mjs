@@ -1,6 +1,6 @@
-// VDP-PLAN §5 Phase 6: an error in a program that left Text mode is reported on
-// the Text console. SCREEN 2 moves every table, so what has to come back is the
-// console's own layout — the registers InitVideo writes — with the message on it.
+// An error in a program that left Text mode is reported on the Text console.
+// SCREEN 2 moves every table, so what has to come back is the console's own
+// layout — the registers InitVideo writes — with the message on it.
 
 import { typeProgram, typeLine, awaitScreen, render } from '../lib/video.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

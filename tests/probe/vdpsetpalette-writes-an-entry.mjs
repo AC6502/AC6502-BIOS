@@ -1,7 +1,7 @@
-// VDP-PLAN §6, $A0C0: `VdpSetPalette` writes entry X as `$0R $GB` at
-// $FC00 + 2X, and the card draws with it (SPEC §11: the palette cache takes a
-// VRAM write there at once). Entry 200 is past the first page, so the carry
-// into the address's high byte is exercised.
+// `VdpSetPalette` ($A0C0) writes entry X as `$0R $GB` at $FC00 + 2X, and the
+// card draws with it (SPEC §11: the palette cache takes a VRAM write there at
+// once). Entry 200 is past the first page, so the carry into the address's high
+// byte is exercised.
 
 import { vdpCall, VdpSetPalette } from '../lib/vdp.mjs'
 

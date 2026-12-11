@@ -1,5 +1,5 @@
-// VDP-PLAN §4.1, the other half: with no PICOVDP, `HW_VID` stays clear and the
-// card's records are zero.
+// The other half of a-picovdp-is-identified: with no PICOVDP, `HW_VID` stays
+// clear and the card's records are zero.
 //
 // The `serial` profile boots with the video slot empty, so this is the probe
 // meeting nothing at $9C00 — not the `hw: -video` mask, which clears the bit

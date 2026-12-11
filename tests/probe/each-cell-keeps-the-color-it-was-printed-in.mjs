@@ -1,5 +1,5 @@
-// VDP-PLAN §4.3, per-cell color: two pens on one line, and a cell nobody
-// printed in, each keep their own attribute.
+// Per-cell color: two pens on one line, and a cell nobody printed in, each keep
+// their own attribute.
 //
 // On 1.x `COLOR` recolored the whole screen, because the TMS9918's text mode has
 // one color register and nothing per cell. The 2.0 console writes the pen into

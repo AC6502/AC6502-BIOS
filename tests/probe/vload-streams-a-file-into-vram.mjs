@@ -1,6 +1,6 @@
-// VDP-PLAN §7: VLOAD "name", addr copies a file from the current disk into VRAM
-// at addr, exactly its length (VdpLoadFile). A name that is not there is
-// ?LOAD ERROR, and VRAM is left as it was.
+// VLOAD "name", addr copies a file from the current disk into VRAM at addr,
+// exactly its length (VdpLoadFile). A name that is not there is ?LOAD ERROR,
+// and VRAM is left as it was.
 
 import { describeFixtures } from '../fixtures/build.mjs'
 import { typeLine, awaitScreen } from '../lib/video.mjs'

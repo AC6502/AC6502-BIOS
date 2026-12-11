@@ -1,7 +1,7 @@
-// VDP-PLAN §5 Phase 8: the ROM carries no character set. `InitVideo` ($A015)
-// has the card load its built-in font into the pattern table at $0800 through
-// `FONT`, and waits for the load, so a program that overwrote the glyphs — a
-// graphics mode, or VPOKEs — gets legible text back from that one call.
+// The ROM carries no character set. `InitVideo` ($A015) has the card load its
+// built-in font into the pattern table at $0800 through `FONT`, and waits for
+// the load, so a program that overwrote the glyphs — a graphics mode, or VPOKEs
+// — gets legible text back from that one call.
 //
 // All 2048 bytes, against the fixture rather than against what the card held
 // at reset: a reload that stopped short, or a card whose font was wrong from

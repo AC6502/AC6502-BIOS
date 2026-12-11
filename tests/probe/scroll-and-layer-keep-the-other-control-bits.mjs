@@ -1,6 +1,6 @@
-// VDP-PLAN §7: SCROLL layer,x,y writes LxSCRX, LxSCRY and x's bit 8 into LxCTRL
-// b6; LAYER layer,on sets or clears LxCTRL b4. Both keep LxCTRL's other bits,
-// from the shadow, and both take the console out of Text mode.
+// SCROLL layer,x,y writes LxSCRX, LxSCRY and x's bit 8 into LxCTRL b6; LAYER
+// layer,on sets or clears LxCTRL b4. Both keep LxCTRL's other bits, from the
+// shadow, and both take the console out of Text mode.
 //
 // A program does it and then loops, since the prompt afterwards puts the Text
 // console's layer registers back.

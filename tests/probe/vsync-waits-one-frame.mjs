@@ -1,6 +1,6 @@
-// VDP-PLAN §7: VSYNC waits for the start of the next vertical blank. In a loop
-// that is one pass a frame: each VSYNC begins a few lines into the blank the
-// last one returned in, and has to wait a whole frame for the next.
+// VSYNC waits for the start of the next vertical blank. In a loop that is one
+// pass a frame: each VSYNC begins a few lines into the blank the last one
+// returned in, and has to wait a whole frame for the next.
 //
 // A breakpoint on the WaitVBlank slot, which the statement runs, marks each
 // VSYNC. The first is wherever the frame happened to be, and so is how long it

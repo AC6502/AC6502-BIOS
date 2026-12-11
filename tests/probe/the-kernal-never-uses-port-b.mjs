@@ -1,5 +1,5 @@
-// VDP-PLAN §4.3, ports: every Kernal VDP access uses port A, and nothing in the
-// ROM touches $9C02/$9C03.
+// Every Kernal VDP access uses port A, and nothing in the ROM touches
+// $9C02/$9C03.
 //
 // Port B is the interrupt handler's (SPEC §4): a handler on port B cannot land
 // between the two writes of a foreground command on port A, and acknowledges

@@ -1,7 +1,7 @@
-// VDP-PLAN §6, $A0CC: `VdpSprite` writes sprite n's four attribute bytes —
-// Y, X, pattern, attributes (SPEC §10) — from `VDP_P0`-`VDP_P3` at
-// $2000 + 4n, where `SCREEN` 1-3 put the table. It keeps X, marks `VID_MODE`
-// disturbed so BASIC restores the console, and refuses slot 64.
+// `VdpSprite` ($A0CC) writes sprite n's four attribute bytes — Y, X, pattern,
+// attributes (SPEC §10) — from `VDP_P0`-`VDP_P3` at $2000 + 4n, where `SCREEN`
+// 1-3 put the table. It keeps X, marks `VID_MODE` disturbed so BASIC restores
+// the console, and refuses slot 64.
 
 import { vdpCall, VdpSprite, VDP_P0 } from '../lib/vdp.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

@@ -1,6 +1,6 @@
-// VDP-PLAN §6, $A0B1: `VdpInfo` hands back what the boot probe found — `VDP_FW`
-// in A, `VDP_CAPS` in X, the identification byte in Y, carry clear — checked
-// against the card's own status registers, which `video.info` peeks.
+// `VdpInfo` ($A0B1) hands back what the boot probe found — `VDP_FW` in A,
+// `VDP_CAPS` in X, the identification byte in Y, carry clear — checked against
+// the card's own status registers, which `video.info` peeks.
 
 import { vdpCall, VdpInfo } from '../lib/vdp.mjs'
 

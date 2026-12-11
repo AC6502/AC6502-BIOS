@@ -1,6 +1,6 @@
-// VDP-PLAN §5 Phase 6 and BasMatchKeyword's comment: a line is crunched while
-// the next one is arriving, and at 19,200 baud a slower crunch drops input.
-// 2.0's keywords make KeywordTbl about a third longer.
+// As BasMatchKeyword's comment says, a line is crunched while the next one is
+// arriving, and at 19,200 baud a slower crunch drops input. 2.0's keywords make
+// KeywordTbl about a third longer.
 //
 // Two programs of twenty lines, each pasted in one write and paced by the
 // emulator at the line rate: the first twenty lines of the README's

@@ -1,5 +1,5 @@
-// VDP-PLAN §7: VSTAT(n) is status register n. STAT4 is the PICOVDP's
-// identification byte, 172 ($AC); STAT5 and STAT6 are what VdpInfo reports.
+// VSTAT(n) is status register n. STAT4 is the PICOVDP's identification byte,
+// 172 ($AC); STAT5 and STAT6 are what VdpInfo reports.
 
 import { typeLine, awaitScreen, render } from '../lib/video.mjs'
 import { VDP_FW, VDP_CAPS } from '../lib/vdp.mjs'

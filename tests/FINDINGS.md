@@ -68,15 +68,15 @@ made to pass.
 
 ## The emulator's card cannot report a PICOVDP without the built-in font
 
-- **Bucket:** emulator limitation (untestable as the plan asked)
-- **Found by:** writing `a-picovdp-without-the-font-is-not-a-console`, for
-  VDP-PLAN §5 Phase 8
+- **Bucket:** emulator limitation (untestable as first designed)
+- **Found by:** writing `a-picovdp-without-the-font-is-not-a-console`, the
+  case for 2.0's font check
 - **Phase:** 2.0, Phase 8
 - **Status:** **open, and worked around.** Nothing is `xfail` for it.
 
 2.0's `ProbeVideo` sets `HW_VID` only when `STAT6` b7 (the built-in font) is
-set, because the ROM no longer carries a character set. The plan asked for a
-case on a card that reads `STAT4` = `$AC` without that bit. The emulator's
+set, because the ROM no longer carries a character set. The case was meant to
+run on a card that reads `STAT4` = `$AC` without that bit. The emulator's
 `STAT6` is a constant `$BF` (`STAT_CAPABILITIES` in `src/core/IO/Video.ts`),
 and the debug protocol's `video.setRegister` reaches registers, not status, so
 no profile can fit such a card.
@@ -141,7 +141,7 @@ marks by the RTS probe next to it.
 
 - **Bucket:** BIOS bug, and an emulator limitation (serial input ignored RTS)
 - **Found by:** `a-pasted-program-crunches-without-dropping-input`, written
-  for VDP-PLAN §5 Phase 6's crunch-speed check
+  to check that 2.0's longer keyword table still crunches a line in time
 - **Phase:** 2.0, Phase 6 (found); the BIOS fixed in `8468694`, and the suite
   moved to emulator **v3.0.1** with flow control on for release 2.0
 
@@ -278,11 +278,10 @@ which under active low means *everything held*. `FnJoy`'s absent path returns
 be inferred. Pinned by `tests/probe/joy-without-a-via-reads-released.mjs`.
 
 **How it closed out.** Both emulator fixes were held uncommitted through phases
-3–7, per the release order in the test-suite plan (`git show 873317f:PLAN.md`,
-§10.7), and went out with BIOS v1.4 in emulator v2.4.1 — the emulator bundles
-the ROM, so the two had to ship together anyway. The `xfail` came off this case
-and off `monitor-go-and-jsr.txt` after that release, which is what that plan's
-step 5 is for. The suite reported both as **unexpectedly passing** against a
+3–7, so that BIOS v1.4 and emulator v2.4.1 went out as one release: the
+emulator bundles the ROM, and this case could not pass until the emulator's
+fixes shipped. The `xfail` came off this case and off `monitor-go-and-jsr.txt`
+after that release, as its last step (2026-07-31). The suite reported both as **unexpectedly passing** against a
 build of the fixed emulator before the markers were touched, which is the
 mechanism working: a drive-by fix cannot leave a stale marker behind.
 

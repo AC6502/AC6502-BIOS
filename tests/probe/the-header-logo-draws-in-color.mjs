@@ -1,8 +1,8 @@
-// VDP-PLAN decision 6: on a video console the header starts with an "AC6502"
+// Decided for BIOS 2.0: on a video console the header starts with an "AC6502"
 // wordmark in half-block characters, four rows, each row a band of its own
 // color from palette row 0 — dark red, medium red, dark yellow, medium green —
-// on the pen's background, centered, with a blank line under it. The pen is
-// the default again for the text that follows.
+// on the pen's background, centered, with a blank line under it. The pen is the
+// default again for the text that follows.
 //
 // Asserted from VRAM, names and attributes, because `screen.text` has no way to
 // say what color a cell is and no promise about how it renders $DB-$DF. The

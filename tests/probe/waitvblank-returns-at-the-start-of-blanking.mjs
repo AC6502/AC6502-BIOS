@@ -1,7 +1,7 @@
-// VDP-PLAN §5 Phase 5 and §6, $A0C3: `WaitVBlank` returns as vertical blanking
-// begins — the display line is the mode's active line count, 192 in Text — and
-// it gets there by polling `STAT3`, not `STAT0`, so `F` is still set for a
-// program that polls `STAT0` itself. `STATSEL_A` is back at 0.
+// `WaitVBlank` ($A0C3) returns as vertical blanking begins — the display line
+// is the mode's active line count, 192 in Text — and it gets there by polling
+// `STAT3`, not `STAT0`, so `F` is still set for a program that polls `STAT0`
+// itself. `STATSEL_A` is back at 0.
 //
 // Three calls in a row. The first starts wherever the frame happens to be; the
 // other two start in the blank the last one returned in, so each has to wait a

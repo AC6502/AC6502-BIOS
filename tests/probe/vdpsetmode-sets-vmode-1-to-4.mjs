@@ -1,6 +1,6 @@
-// VDP-PLAN §6, $A0B7: `VdpSetMode` writes `VMODE` 1-4 and `VID_MODE` with it,
-// and refuses anything else with carry set and nothing written — 0 included,
-// since the legacy submode is `KernalInit`'s business, not a mode to ask for.
+// `VdpSetMode` ($A0B7) writes `VMODE` 1-4 and `VID_MODE` with it, and refuses
+// anything else with carry set and nothing written — 0 included, since the
+// legacy submode is `KernalInit`'s business, not a mode to ask for.
 
 import { vdpCall, VdpSetMode } from '../lib/vdp.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

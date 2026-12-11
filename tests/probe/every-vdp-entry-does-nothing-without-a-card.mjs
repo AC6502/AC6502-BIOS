@@ -1,7 +1,7 @@
-// VDP-PLAN §5 Phase 5: with no PICOVDP fitted, every one of the 13 VDP entries
-// returns carry set and writes nothing to $9C00-$9C03 — the promise a
-// cartridge relies on to run on a machine without the card, and the one that
-// keeps a stray write off whatever else decodes that slot.
+// With no PICOVDP fitted, every one of the 13 VDP entries returns carry set and
+// writes nothing to $9C00-$9C03 — the promise a cartridge relies on to run on a
+// machine without the card, and the one that keeps a stray write off whatever
+// else decodes that slot.
 //
 // The serial profile's video slot is empty. As in
 // no-video-card-nothing-reaches-the-vdp, "nothing was written" is only worth

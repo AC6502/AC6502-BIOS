@@ -1,7 +1,7 @@
-// VDP-PLAN decision 11, the other half: after `KernalInit` the card is in the
-// legacy submode, and the first thing printed brings the Text console up —
-// `InitVideo` and a clear — so BASIC's header, EhBASIC and vc83basic get a
-// console without calling anything first.
+// The other half of kernalinit-leaves-the-legacy-submode: after `KernalInit`
+// the card is in the legacy submode, and the first thing printed brings the
+// Text console up — `InitVideo` and a clear — so BASIC's header, EhBASIC and
+// vc83basic get a console without calling anything first.
 //
 // Three things, each of which a half-done bring-up would miss: the card is in
 // Text mode (`VMODE` 1), the card's font is in the pattern table (poisoned

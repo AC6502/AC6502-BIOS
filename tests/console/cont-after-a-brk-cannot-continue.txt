@@ -1,5 +1,5 @@
 name: CONT after a BRK raises CAN'T CONTINUE, as after an error
-# VDP-PLAN §4.4: the warm start a BRK ends in abandons whatever was running.
+# The warm start a BRK ends in abandons whatever was running.
 # BAS_CURLIN goes back to direct mode and BAS_OLDTEXT is cleared, so CONT has
 # nothing to resume — the program stopped inside machine code, and a CONT that
 # picked up after the SYS would be running a program whose state the routine

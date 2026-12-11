@@ -1,6 +1,6 @@
-// VDP-PLAN §5 Phase 4, decision 4: `SYS addr[,a[,x[,y]]]` loads A, X and Y,
-// calls with decimal mode and the interrupt mask clear, and leaves what the
-// routine returns in A, X, Y and P at `BRK_A/X/Y/P` ($0313/$0314/$0315/$0310).
+// Decided for BIOS 2.0: `SYS addr[,a[,x[,y]]]` loads A, X and Y, calls with
+// decimal mode and the interrupt mask clear, and leaves what the routine
+// returns in A, X, Y and P at `BRK_A/X/Y/P` ($0313/$0314/$0315/$0310).
 //
 // The routine records what it was called with — the three registers and its
 // own P, pushed and pulled — and returns different values with carry set, so

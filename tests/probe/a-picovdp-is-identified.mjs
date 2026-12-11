@@ -1,6 +1,6 @@
-// VDP-PLAN §4.1: the probe identifies the card by `STAT4` = `$AC`, records
-// `STAT5` in `VDP_FW` and `STAT6` in `VDP_CAPS`, and puts port A's status select
-// back to `STAT0` when it is done.
+// The probe identifies the card by `STAT4` = `$AC`, records `STAT5` in `VDP_FW`
+// and `STAT6` in `VDP_CAPS`, and puts port A's status select back to `STAT0`
+// when it is done.
 //
 // Each claim is checked against the card itself rather than against constants.
 // `STAT5` is the firmware version, which moves with every spec draft the card

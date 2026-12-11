@@ -1,4 +1,4 @@
-// VDP-PLAN §7: VPOKE addr,value and VPEEK(addr) reach all 64 KB of VRAM.
+// VPOKE addr,value and VPEEK(addr) reach all 64 KB of VRAM.
 //
 // The program checks itself and prints PASS or FAIL, as a Tier 1 case would —
 // Tier 1 needs the serial console, and the serial profile has no video card.

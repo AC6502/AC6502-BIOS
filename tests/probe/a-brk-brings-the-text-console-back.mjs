@@ -1,6 +1,6 @@
-// VDP-PLAN §4.5, step 1: a BRK taken while a program has the card in another
-// mode puts the Text console back before it prints, so the report is readable
-// rather than written into a table the display is not showing.
+// A BRK taken while a program has the card in another mode puts the Text
+// console back before it prints, so the report is readable rather than written
+// into a table the display is not showing.
 //
 // The program's mode is faked from outside: Graphics (`VMODE` 3) on the card
 // and `VID_MODE` saying the Kernal set it. The BRK then has to leave the card

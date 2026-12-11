@@ -1,8 +1,8 @@
-// VDP-PLAN §7 and decision 3: NVSAVE slot,id,addr / NVLOAD slot,addr /
-// NVERASE slot / NVSTAT(slot) / NVFIND(id) are the Kernal's save slots from
-// BASIC. What NVSAVE writes is checked against the README's slot format
-// (lib/nvslots.mjs), not only read back through NVLOAD, so a pair that agreed
-// on the wrong layout fails.
+// Decided for BIOS 2.0: NVSAVE slot,id,addr / NVLOAD slot,addr / NVERASE slot /
+// NVSTAT(slot) / NVFIND(id) are the Kernal's save slots from BASIC. What NVSAVE
+// writes is checked against the README's slot format (lib/nvslots.mjs), not
+// only read back through NVLOAD, so a pair that agreed on the wrong layout
+// fails.
 
 import {
   NV_SLOT_SIZE, NV_SLOT_DATA, BACKGROUND, slotBytes,

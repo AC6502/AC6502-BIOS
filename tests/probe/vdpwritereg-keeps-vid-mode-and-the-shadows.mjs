@@ -1,5 +1,5 @@
-// VDP-PLAN §6, $A0B4: `VdpWriteReg` writes a register through port A and keeps
-// the Kernal's records of the ones that matter to it.
+// `VdpWriteReg` ($A0B4) writes a register through port A and keeps the Kernal's
+// records of the ones that matter to it.
 //
 // - `L0CTRL` and `L1CTRL` read back as nothing, so the values go to
 //   `VDP_L0CTRL_SHADOW`/`VDP_L1CTRL_SHADOW` for `VdpSetScroll` and `VdpLayer`

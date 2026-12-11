@@ -1,6 +1,7 @@
-// VDP-PLAN decision 11: a 1.x cartridge runs unchanged on 2.x. `KernalInit`
+// Decided for BIOS 2.0: a 1.x cartridge runs unchanged on 2.x. `KernalInit`
 // leaves the PICOVDP in the legacy submode it resets to, so a cartridge that
-// programs the TMS9918 mode registers itself gets the TMS9918 mode it asked for.
+// programs the TMS9918 mode registers itself gets the TMS9918 mode it asked
+// for.
 //
 // The card only honors M1/M2/M3 while `VMODE` is 0. A `KernalInit` that set up
 // the Text console would leave `VMODE` at 1, and a cartridge writing Graphics I

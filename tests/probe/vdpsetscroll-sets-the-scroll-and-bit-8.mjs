@@ -1,7 +1,7 @@
-// VDP-PLAN §6, $A0CF: `VdpSetScroll` writes a layer's `LxSCRX` (bits 7:0 from
-// A), `LxSCRY` (Y) and `LxCTRL` b6 (X bit 8, from `VDP_P0`), keeping `LxCTRL`'s
-// other bits from the shadow. x = 300 is $12C: 44 in the register and b6 set,
-// the numbers the plan's `SCROLL 1,300,10` case expects.
+// `VdpSetScroll` ($A0CF) writes a layer's `LxSCRX` (bits 7:0 from A), `LxSCRY`
+// (Y) and `LxCTRL` b6 (X bit 8, from `VDP_P0`), keeping `LxCTRL`'s other bits
+// from the shadow. x = 300 is $12C: 44 in the register and b6 set, the numbers
+// scroll-and-layer-keep-the-other-control-bits checks `SCROLL 1, 300, 10` for.
 
 import { vdpCall, VdpSetScroll, VDP_P0, VDP_L0CTRL_SHADOW } from '../lib/vdp.mjs'
 import { VID_MODE } from '../lib/cells.mjs'

@@ -1,7 +1,7 @@
-// VDP-PLAN §5 Phase 5 and §6, $A0C6: `VdpLoadFile` streams a named file into
-// VRAM and writes **exactly** its size. A RAM load rounds up to the sector;
-// a VRAM load must not, or loading a table would overwrite the start of the
-// next one with the rest of the card's sector.
+// `VdpLoadFile` ($A0C6) streams a named file into VRAM and writes **exactly**
+// its size. A RAM load rounds up to the sector; a VRAM load must not, or
+// loading a table would overwrite the start of the next one with the rest of
+// the card's sector.
 //
 // The fixture is 1000 bytes: two sectors, the second holding 24 bytes of file
 // and 488 of the card's zeros. It goes to $3E80, so it also runs from VRAM

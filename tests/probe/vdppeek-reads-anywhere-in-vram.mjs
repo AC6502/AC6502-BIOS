@@ -1,5 +1,5 @@
-// VDP-PLAN §6, $A0BD: `VdpPeek` reads one byte from any of the 64 KB — the
-// address command prefetches it, as SPEC §4 says — and leaves `VBANK` at 0.
+// `VdpPeek` ($A0BD) reads one byte from any of the 64 KB — the address command
+// prefetches it, as SPEC §4 says — and leaves `VBANK` at 0.
 
 import { vdpCall, VdpPeek } from '../lib/vdp.mjs'
 

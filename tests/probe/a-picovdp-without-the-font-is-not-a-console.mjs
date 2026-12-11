@@ -1,6 +1,6 @@
-// VDP-PLAN §4.1 and §5 Phase 8: `HW_VID` means a PICOVDP **with the built-in
-// font**, because the ROM has no character set of its own to fall back on. A
-// card that answers `STAT4` = `$AC` but lacks `STAT6` b7 is not video.
+// `HW_VID` means a PICOVDP **with the built-in font**, because the ROM has no
+// character set of its own to fall back on. A card that answers `STAT4` = `$AC`
+// but lacks `STAT6` b7 is not video.
 //
 // The emulator's card cannot be made to report that: `STAT6` is a constant
 // `$BF` and `video.setRegister` reaches registers, not status. So the case

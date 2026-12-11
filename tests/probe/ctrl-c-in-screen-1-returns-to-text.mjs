@@ -1,5 +1,5 @@
-// VDP-PLAN §5 Phase 6: Ctrl+C out of a program in SCREEN 1 prints BREAK IN on
-// the Text console, and CONT would carry on from there.
+// Ctrl+C out of a program in SCREEN 1 prints BREAK IN on the Text console, and
+// CONT would carry on from there.
 
 import { typeProgram, typeLine, awaitScreen, awaitVmode, ctrlC } from '../lib/video.mjs'
 import { VID_MODE } from '../lib/cells.mjs'
