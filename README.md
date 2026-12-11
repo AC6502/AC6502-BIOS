@@ -31,6 +31,14 @@ Each [release](https://github.com/AC6502/AC6502-BIOS/releases) carries the ROM i
    minipro -p AT28C256 -w BIOS.bin
    ```
 
+   Then read it back three times. A TL866's ZIF socket sometimes misreads a bit as 1 where the chip holds 0, or
+   garbles the chip ID, so one good read proves little. Accept the EEPROM only when all three reads match `BIOS.bin`
+   exactly; if the write stops on a wrong chip ID, reseat the chip and write it again.
+
+   ```bash
+   for i in 1 2 3; do minipro -p AT28C256 -r check.bin && cmp check.bin BIOS.bin; done
+   ```
+
 2. **Fit the EEPROM** in the machine's ROM socket and switch on. BIOS 2.x clears the screen, draws the AC6502 logo
    and waits at the BASIC prompt:
 
