@@ -187,7 +187,7 @@ ERR_ZERODIV     = 6                 ; matches ERR_DIVZERO
 
 ; Fin parses these as numeric-prefix tokens.  Final token assignments are
 ; wired up when the expression evaluator goes live; until then $00 is fine
-; (will not appear in tokenised input).
+; (will not appear in tokenized input).
 TOKEN_PLUS      = $00
 TOKEN_MINUS     = $00
 
@@ -413,7 +413,7 @@ BasReadyLoop:
 ; =============================================================================
 ;   B a s C o l d I n i t
 ; =============================================================================
-; Initialise BASIC runtime variables.  Called once on first entry.
+; Initialize BASIC runtime variables.  Called once on first entry.
 ; =============================================================================
 BasColdInit:
         ; ---------------------------------------------------------------------
@@ -424,7 +424,7 @@ BasColdInit:
         ; paths and assumed already 0 otherwise.  A random value in any of them
         ; corrupts results; this is what produced the bogus "84405.0911 BYTES
         ; FREE" banner on real hardware.  Clearing the whole region up front
-        ; eliminates this entire class of uninitialised-read bugs.  The two
+        ; eliminates this entire class of uninitialized-read bugs.  The two
         ; ranges are the BASIC primary workspace ($04-$23) and the FP / var /
         ; array / string spill ($3A-$85); $24-$39 is Kernal-reserved and left
         ; untouched.  Specific non-zero values (CURLIN, TEMPPT, RND seed, etc.)
@@ -501,7 +501,7 @@ BasColdInit:
         lda     #BAS_TEMPST
         sta     BAS_TEMPPT
 
-        ; Initialise Rnd seed from the embedded constant.
+        ; Initialize Rnd seed from the embedded constant.
         ldx     #4
 @SeedCopy:
         lda     RndSeedInit,x
@@ -3677,7 +3677,7 @@ Rnd:
         bne     LblDF63
         ; x = 0 repeats the last value, which is what the README documents and
         ; what Applesoft does.  msbasic builds a value out of a free-running
-        ; entropy source here instead -- the Commodore behaviour -- and that
+        ; entropy source here instead -- the Commodore behavior -- and that
         ; was what this did: RND(0) returned neither the previous result nor
         ; anything that varied, since nothing in this machine keeps ENTROPY
         ; moving.  Every path below ends by storing the result at RNDSEED, so
@@ -4460,7 +4460,7 @@ StrLt2:
         stx     STRNG2+1
         ; If the source isn't on the input line, descriptor points in place;
         ; otherwise copy to heap.  We always copy (no INPUTBUFFER ZP
-        ; optimisation).
+        ; optimization).
         tya
         jsr     StrIni
         ldx     STRNG1
@@ -6833,7 +6833,7 @@ BasCmdGoto:
 ; ---------------------------------------------------------------------------
 BasCmdGosub:
         ; Refuse to nest deeper than page 1 can hold.  msbasic guards every
-        ; stack-frame push with GETSTK; this is that check specialised to
+        ; stack-frame push with GETSTK; this is that check specialized to
         ; GOSUB's fixed frame (msbasic's `LDA #3 : JSR GETSTK`, i.e. 3*2
         ; bytes of frame plus GETSTK's $3E-byte margin for the interpreter's
         ; own JSR nesting inside the subroutine).  Without it the frames run
@@ -6947,7 +6947,7 @@ GtForPnt:
 
 ; ---------------------------------------------------------------------------
 ; BasRemn -- scan TXTPTR forward to next ':' or end-of-line.
-; Sets Y to byte offset of terminator from current TXTPTR.  Honours quotes.
+; Sets Y to byte offset of terminator from current TXTPTR.  Honors quotes.
 ; ---------------------------------------------------------------------------
 BasDatan:
         ldx     #':'
@@ -8276,7 +8276,7 @@ BasCmdLocate:
 
 ; COLOR fg, bg
 BasCmdColor:
-        lda     #16                     ; colours 0-15
+        lda     #16                     ; colors 0-15
         jsr     GetByteLim              ; X = fg
         txa
         asl     a

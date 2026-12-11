@@ -1,15 +1,15 @@
 // README § Video & Display: "`COLOR <fg>, <bg>` — Set TMS9918 text
-// foreground/background colours (0–15 each)", and the `VideoSetColor` slot
+// foreground/background colors (0–15 each)", and the `VideoSetColor` slot
 // ($A027): "`A`=`(fg<<4)|bg`".
 //
 // Asserted at the chip, not on the screen. `screen.text` decodes the name table
-// and knows nothing about colour, and the TMS9918's register file is write-only
+// and knows nothing about color, and the TMS9918's register file is write-only
 // on the real part — so what went out on the bus is not merely the most direct
 // evidence, it is the only evidence.
 //
 // The video card's register protocol is two writes to the same address: the
 // data byte, then the register number with bit 7 set. That makes $87 — register
-// 7, the text colour — the marker to look for, and it is unambiguous: the only
+// 7, the text color — the marker to look for, and it is unambiguous: the only
 // other traffic to this address is the VRAM address latch, whose high byte
 // carries bit 6 and never bit 7.
 //
@@ -82,7 +82,7 @@ export async function run(m) {
   // The pin for eed5f37, and as with POKE and WAIT the difference is only that
   // the second argument is an expression. The foreground was parked in the
   // zero-page BAS_TMP1 pair while the background was evaluated, and PEEK's own
-  // argument runs through the routine that uses it — so the colour that reached
+  // argument runs through the routine that uses it — so the color that reached
   // register 7 was half whatever the expression left behind. Literals never
   // went near it, which is why the four pairs above passed on the broken ROM.
   m.assertByte(

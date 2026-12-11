@@ -1,6 +1,6 @@
 // The boot splash, as a user with a video card sees it.
 //
-// README step 8 shows it as two centred lines on a 40-column screen:
+// README step 8 shows it as two centered lines on a 40-column screen:
 //
 //     -- 6502 BIOS v1.4 --
 //   ENTER=BASIC  ESC=MONITOR
@@ -10,7 +10,7 @@
 // screen, which is a different failure — a correct string nobody ever draws
 // would pass that case and fail every user.
 
-export const name = 'the boot splash renders centred on a video console'
+export const name = 'the boot splash renders centered on a video console'
 export const profile = 'video'
 
 const COLUMNS = 40
@@ -45,7 +45,7 @@ export async function run(m) {
 
   for (const [what, line] of [['title', title], ['menu', menu]]) {
     m.assertEqual(line.length, COLUMNS, `the ${what} line's width`)
-    // Centred to the column, which is what "(40-24)/2 = 8" in the ROM means.
+    // Centered to the column, which is what "(40-24)/2 = 8" in the ROM means.
     const left = line.length - line.trimStart().length
     m.assertEqual(left, Math.floor((COLUMNS - line.trim().length) / 2), `the ${what}'s left margin`)
   }

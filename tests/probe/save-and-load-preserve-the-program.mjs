@@ -1,4 +1,4 @@
-// A round trip that compares bytes rather than behaviour. The console cases
+// A round trip that compares bytes rather than behavior. The console cases
 // prove a saved program still runs; this one proves it came back *identical*,
 // which is what "round-trip a program intact" has to mean if a `.prg`'s
 // machine code is to survive — and what a save that rounded the length up, or

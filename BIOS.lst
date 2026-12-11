@@ -149,7 +149,7 @@ Current file: BIOS.asm
 000000r 2               BAS_CURLIN          := $0369             ; $0369-$036A - Currently executing line ($FFFF=direct mode)
 000000r 2               BAS_OLDLIN          := $036B             ; $036B-$036C - Saved line for CONT
 000000r 2               BAS_OLDTEXT         := $036D             ; $036D-$036E - Saved text ptr for CONT
-000000r 2               BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialised)
+000000r 2               BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialized)
 000000r 2               BAS_POSX            := $0370             ; PRINT column counter (0-39 video / 0-79 serial)
 000000r 2               BAS_INPSAV          := $0371             ; $0371-$0372 - Saved TXTPTR across INPUT REDO retry
 000000r 2               BAS_FNPTR           := $0373             ; $0373-$0374 - FN variable slot addr held across FnCall's expression evaluations (out of ZP so FrmEvl/Garbag cannot touch it)
@@ -1910,7 +1910,7 @@ Current file: BIOS.asm
 0007BDr 2               ;     of RTC_RAM_DATA advances the address latch — an IRQ handler touching NVRAM
 0007BDr 2               ;     mid-copy would corrupt the save.  A user NMI handler must not touch NVRAM.
 0007BDr 2               ;   * BME is clear on exit, so RtcReadNVRAM / RtcWriteNVRAM keep their
-0007BDr 2               ;     single-byte behaviour.
+0007BDr 2               ;     single-byte behavior.
 0007BDr 2               ;   * While BME is set, RTC_RAM_DATA is only ever touched with plain absolute
 0007BDr 2               ;     addressing: one instruction, one bus access, one step of the latch.
 0007BDr 2               
@@ -3777,9 +3777,9 @@ Current file: BIOS.asm
 001238r 2  58 20 52 45  
 001242r 2               
 001242r 2               ; Draw the splash screen on whichever console this machine has
-001242r 2               ; Video: the two lines centred on the 40-column screen.  Serial: the same two
+001242r 2               ; Video: the two lines centered on the 40-column screen.  Serial: the same two
 001242r 2               ; lines as plain text through Chrout — a terminal's width is the user's to
-001242r 2               ; choose, so there is no column to centre on and the video path's cursor
+001242r 2               ; choose, so there is no column to center on and the video path's cursor
 001242r 2               ; placement has no equivalent.  The boot menu runs either way; without this a
 001242r 2               ; serial user sat through five silent seconds never told ESC was an option.
 001242r 2               ; Modifies: Flags, A, X, Y
@@ -4128,7 +4128,7 @@ Current file: BIOS.asm
 0013E5r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
 0013E5r 2               ; cards ready in 426 to 545 ms, and busy as $80.
 0013E5r 2               ;
-0013E5r 2               ; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
+0013E5r 2               ; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 0013E5r 2               ; drives the bus there, so a read returns the last byte on it, the address's
 0013E5r 2               ; high byte: $8C at ST_STATUS ($8C07) and $8F at ST_STATUS_TOP ($8F07).  A
 0013E5r 2               ; Storage Card repeats its registers across the window, so a card fitted gives
@@ -4202,7 +4202,7 @@ Current file: BIOS.asm
 00142Dr 2               ; now points at ChroutMirror, and SerialChrout's jsr ScRtsLow became jsr
 00142Dr 2               ; ScTxReady, so nothing above moved.
 00142Dr 2               
-00142Dr 2               ; ChroutMirror — Chrout, with IO_MODE bit 1 (IO_MIRROR) honoured
+00142Dr 2               ; ChroutMirror — Chrout, with IO_MODE bit 1 (IO_MIRROR) honored
 00142Dr 2               ; With the video console and bit 1 set, the character goes to video and then
 00142Dr 2               ; to serial (SerialMirror); otherwise 1.6's ChroutDispatch handles it as before.
 00142Dr 2               ; Every boot with a console leaves bit 1 clear.
@@ -5368,7 +5368,7 @@ Current file: BIOS.asm
 000000r 2               
 000000r 2               ; Fin parses these as numeric-prefix tokens.  Final token assignments are
 000000r 2               ; wired up when the expression evaluator goes live; until then $00 is fine
-000000r 2               ; (will not appear in tokenised input).
+000000r 2               ; (will not appear in tokenized input).
 000000r 2               TOKEN_PLUS      = $00
 000000r 2               TOKEN_MINUS     = $00
 000000r 2               
@@ -5594,7 +5594,7 @@ Current file: BIOS.asm
 000040r 2               ; =============================================================================
 000040r 2               ;   B a s C o l d I n i t
 000040r 2               ; =============================================================================
-000040r 2               ; Initialise BASIC runtime variables.  Called once on first entry.
+000040r 2               ; Initialize BASIC runtime variables.  Called once on first entry.
 000040r 2               ; =============================================================================
 000040r 2               BasColdInit:
 000040r 2                       ; ---------------------------------------------------------------------
@@ -5605,7 +5605,7 @@ Current file: BIOS.asm
 000040r 2                       ; paths and assumed already 0 otherwise.  A random value in any of them
 000040r 2                       ; corrupts results; this is what produced the bogus "84405.0911 BYTES
 000040r 2                       ; FREE" banner on real hardware.  Clearing the whole region up front
-000040r 2                       ; eliminates this entire class of uninitialised-read bugs.  The two
+000040r 2                       ; eliminates this entire class of uninitialized-read bugs.  The two
 000040r 2                       ; ranges are the BASIC primary workspace ($04-$23) and the FP / var /
 000040r 2                       ; array / string spill ($3A-$85); $24-$39 is Kernal-reserved and left
 000040r 2                       ; untouched.  Specific non-zero values (CURLIN, TEMPPT, RND seed, etc.)
@@ -5682,7 +5682,7 @@ Current file: BIOS.asm
 0000BBr 2  A9 6E                lda     #BAS_TEMPST
 0000BDr 2  85 6B                sta     BAS_TEMPPT
 0000BFr 2               
-0000BFr 2                       ; Initialise Rnd seed from the embedded constant.
+0000BFr 2                       ; Initialize Rnd seed from the embedded constant.
 0000BFr 2  A2 04                ldx     #4
 0000C1r 2               @SeedCopy:
 0000C1r 2  BD rr rr             lda     RndSeedInit,x
@@ -8913,7 +8913,7 @@ Current file: BIOS.asm
 0010E7r 2  D0 07                bne     LblDF63
 0010E9r 2                       ; x = 0 repeats the last value, which is what the README documents and
 0010E9r 2                       ; what Applesoft does.  msbasic builds a value out of a free-running
-0010E9r 2                       ; entropy source here instead -- the Commodore behaviour -- and that
+0010E9r 2                       ; entropy source here instead -- the Commodore behavior -- and that
 0010E9r 2                       ; was what this did: RND(0) returned neither the previous result nor
 0010E9r 2                       ; anything that varied, since nothing in this machine keeps ENTROPY
 0010E9r 2                       ; moving.  Every path below ends by storing the result at RNDSEED, so
@@ -9698,7 +9698,7 @@ Current file: BIOS.asm
 00150Er 2  86 1F                stx     STRNG2+1
 001510r 2                       ; If the source isn't on the input line, descriptor points in place;
 001510r 2                       ; otherwise copy to heap.  We always copy (no INPUTBUFFER ZP
-001510r 2                       ; optimisation).
+001510r 2                       ; optimization).
 001510r 2  98                   tya
 001511r 2  20 rr rr             jsr     StrIni
 001514r 2  A6 1C                ldx     STRNG1
@@ -12078,7 +12078,7 @@ Current file: BIOS.asm
 002108r 2               ; ---------------------------------------------------------------------------
 002108r 2               BasCmdGosub:
 002108r 2                       ; Refuse to nest deeper than page 1 can hold.  msbasic guards every
-002108r 2                       ; stack-frame push with GETSTK; this is that check specialised to
+002108r 2                       ; stack-frame push with GETSTK; this is that check specialized to
 002108r 2                       ; GOSUB's fixed frame (msbasic's `LDA #3 : JSR GETSTK`, i.e. 3*2
 002108r 2                       ; bytes of frame plus GETSTK's $3E-byte margin for the interpreter's
 002108r 2                       ; own JSR nesting inside the subroutine).  Without it the frames run
@@ -12192,7 +12192,7 @@ Current file: BIOS.asm
 002191r 2               
 002191r 2               ; ---------------------------------------------------------------------------
 002191r 2               ; BasRemn -- scan TXTPTR forward to next ':' or end-of-line.
-002191r 2               ; Sets Y to byte offset of terminator from current TXTPTR.  Honours quotes.
+002191r 2               ; Sets Y to byte offset of terminator from current TXTPTR.  Honors quotes.
 002191r 2               ; ---------------------------------------------------------------------------
 002191r 2               BasDatan:
 002191r 2  A2 3A                ldx     #':'
@@ -13526,7 +13526,7 @@ Current file: BIOS.asm
 00287Ar 2               
 00287Ar 2               ; COLOR fg, bg
 00287Ar 2               BasCmdColor:
-00287Ar 2  A9 10                lda     #16                     ; colours 0-15
+00287Ar 2  A9 10                lda     #16                     ; colors 0-15
 00287Cr 2  20 rr rr             jsr     GetByteLim              ; X = fg
 00287Fr 2  8A                   txa
 002880r 2  0A                   asl     a

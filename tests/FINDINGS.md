@@ -309,8 +309,8 @@ and the ~5 s timeout did auto-boot BASIC — but the user was never told there w
 a choice to make, and that is the console most machines built from this BIOS
 actually have.
 
-**The serial rendering is plain text, left aligned.** The video path centres
-both lines by placing the cursor, and a terminal has no width to centre on — it
+**The serial rendering is plain text, left aligned.** The video path centers
+both lines by placing the cursor, and a terminal has no width to center on — it
 is whatever the user chose. So the same two strings go out through `Chrout` with
 a CRLF after each, and `tests/probe/splash-prints-on-a-serial-console.mjs`
 anchors its match to the line start, so the video path's eight spaces cannot
@@ -401,7 +401,7 @@ whatever `GetByt` returns and hand it to `RtcWriteTime`/`RtcWriteDate`, which
 convert binary to BCD and store it. So `61` becomes `$61` in a register whose
 two nibbles mean "six tens and one unit" — not an unusual value for a DS1511Y,
 an out-of-spec one. On the emulator it reads straight back; on the real part
-the behaviour is undefined.
+the behavior is undefined.
 
 The README does not give ranges for either statement, but it does say `TIME`
 prints `HH:MM:SS`, and `24:61:61` is not that. The ranges the case asserts are

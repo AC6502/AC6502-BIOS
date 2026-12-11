@@ -152,7 +152,7 @@ output path is not gated on the probe, so the verdict still comes back.
 
 ## xfail
 
-A case that asserts the behaviour we believe is correct, against a ROM that does
+A case that asserts the behavior we believe is correct, against a ROM that does
 not do it yet. **Never loosen an assertion to accommodate a bug** — no regex that
 matches either the right answer or the wrong one.
 

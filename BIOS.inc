@@ -114,7 +114,7 @@ BAS_MEMSIZ          := $0367             ; $0367-$0368 - End of usable memory (=
 BAS_CURLIN          := $0369             ; $0369-$036A - Currently executing line ($FFFF=direct mode)
 BAS_OLDLIN          := $036B             ; $036B-$036C - Saved line for CONT
 BAS_OLDTEXT         := $036D             ; $036D-$036E - Saved text ptr for CONT
-BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialised)
+BAS_WARM            := $036F             ; Warm-start magic ($A5 = previously initialized)
 BAS_POSX            := $0370             ; PRINT column counter (0-39 video / 0-79 serial)
 BAS_INPSAV          := $0371             ; $0371-$0372 - Saved TXTPTR across INPUT REDO retry
 BAS_FNPTR           := $0373             ; $0373-$0374 - FN variable slot addr held across FnCall's expression evaluations (out of ZP so FrmEvl/Garbag cannot touch it)

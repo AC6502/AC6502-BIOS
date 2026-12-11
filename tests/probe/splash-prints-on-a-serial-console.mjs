@@ -7,7 +7,7 @@
 // was a choice to make. That is the half of boot a serial user cannot see, and
 // it is the console most machines built from this BIOS actually have.
 //
-// **Plain text, not the video rendering.** The video path centres both lines by
+// **Plain text, not the video rendering.** The video path centers both lines by
 // placing the cursor (`(40-24)/2 = 8`), which a serial terminal has no
 // equivalent for — its width is whatever the user's terminal is. So the same
 // two strings go out through Chrout, left aligned, and the assertion here is
@@ -15,7 +15,7 @@
 // video path's eight spaces in front of it would be a rendering nobody asked
 // for on a console that cannot promise a width.
 //
-// The companion cases: splash-renders-on-video for the centred half, and
+// The companion cases: splash-renders-on-video for the centered half, and
 // version-agrees-with-splash for the string in the ROM against KernalVersion.
 
 import { coldBoot, BASIC_READY, MONITOR_READY } from '../lib/boot.mjs'

@@ -16,13 +16,13 @@ The CPU is a **WDC 65C02S**. That is the Rockwell instruction set — including 
 
 ### Boot Sequence
 
-The AC6502 family of computer systems is a modular design where every I/O card is optional. On reset, the Kernal probes each I/O slot to discover which hardware is installed and records the results in a single bitmask byte at `HW_PRESENT` (`$030D`). Only detected hardware is initialised — missing cards are silently skipped and never cause a hang.
+The AC6502 family of computer systems is a modular design where every I/O card is optional. On reset, the Kernal probes each I/O slot to discover which hardware is installed and records the results in a single bitmask byte at `HW_PRESENT` (`$030D`). Only detected hardware is initialized — missing cards are silently skipped and never cause a hang.
 
 The probe-and-boot sequence is:
 
 1. **Clear `HW_PRESENT`** — all bits start at zero
 2. **Probe each I/O slot** — RAM (read-back), RTC (NVRAM read-back), CompactFlash (an empty slot in two reads; otherwise BSY/RDY, polled for up to 3.0 s and timed: `CF_PROBE_POLLS`), Serial (TDRE after reset), GPIO/VIA (DDR read-back), SID (voice 3's noise must change between reads), Video (VRAM read-back)
-3. **Conditionally initialise** — each subsystem is only initialised if its probe succeeded
+3. **Conditionally initialize** — each subsystem is only initialized if its probe succeeded
 4. **Console auto-detection** — if video is present, `IO_MODE` is set to video; if only serial is present, output is routed to the serial port; if neither is found, `IO_MODE` is left unchanged (no halt — allows cartridges with their own display hardware to boot). Either way the serial mirror is off after a boot
 5. **Beep** — a short tone on the SID (skipped silently if SID absent; provides audible feedback that the system is alive)
 6. **Boot vector check** — if `BOOT_VECTOR` (`$035B`) is non-zero, jump to the address stored there (cartridge or external program takes over). Otherwise continue to normal boot
@@ -34,7 +34,7 @@ The probe-and-boot sequence is:
 ENTER=BASIC  ESC=MONITOR
 ```
 
-   On video the two lines are centred on the 40-column screen, as above. On a serial console they are printed as plain text, left aligned — a terminal's width is the user's to choose, so there is no column to centre on.
+   On video the two lines are centered on the 40-column screen, as above. On a serial console they are printed as plain text, left aligned — a terminal's width is the user's to choose, so there is no column to center on.
 
 9. **Boot menu with timeout** — waits ~5 seconds for a keypress, then auto-boots BASIC
 
@@ -132,7 +132,7 @@ Both extensions name the same thing: the bytes of a program, ready to sit at
 with machine code attached behind it. The extension is a label for your benefit —
 nothing in the BIOS reads it, so name files whatever helps you.
 
-What decides the behaviour is the command, not the filename:
+What decides the behavior is the command, not the filename:
 
 | Command | Use it for |
 |---------|------------|
@@ -161,7 +161,7 @@ Two rules for `.prg` files:
 |---------|--------|
 | `CLS` | Clear the screen and reset cursor to (0, 0) |
 | `LOCATE <row>, <col>` | Move cursor to row 0–23, column 0–39 |
-| `COLOR <fg>, <bg>` | Set TMS9918 text foreground/background colours (0–15 each) |
+| `COLOR <fg>, <bg>` | Set TMS9918 text foreground/background colors (0–15 each) |
 
 **Sound**
 
@@ -411,7 +411,7 @@ The rotate catches transposed bytes, which a plain sum would miss. The nonzero s
 - **Carry set means the call did nothing.** That covers no RTC fitted, a slot number of 16 or more, `NvWrite` given `NV_ID` = 0 (use `NvErase`), `NvFind` with no match, and `NvRead` on a slot that is not `NV_VALID`. A failed `NvRead` still returns the status in `A` and the owner ID in `Y`, so a game can tell "no save yet" from "your save is damaged". It never writes the buffer.
 - **`X` is preserved** by `NvStat`, `NvRead`, `NvWrite` and `NvErase`, so a loop over the slots needs no reload. `NvRead` and `NvWrite` clobber `STR_PTR` (`$02–$03`), as `PrintStr` does.
 - **The caller's decimal and interrupt flags come back unchanged.** A game that keeps its score in decimal mode can save safely. Interrupts are held off for the few hundred microseconds a slot copy takes, because the copy uses the DS1511Y's burst mode, where every access of the data port moves the address. For the same reason, **an NMI handler must not touch NVRAM**, since NMI cannot be masked.
-- **Burst mode is off again on return**, so `RtcReadNVRAM` / `RtcWriteNVRAM` keep their one-byte-per-call behaviour.
+- **Burst mode is off again on return**, so `RtcReadNVRAM` / `RtcWriteNVRAM` keep their one-byte-per-call behavior.
 - `NvFind` matches damaged slots as well as valid ones, and returns the lowest-numbered match. A game that finds its ID and then gets carry from `NvRead` knows its save was damaged, rather than starting over as if it had none.
 
 A typical startup and save, where `SAVE_BUF` is the game's own 14 bytes:
@@ -494,15 +494,15 @@ The table is a fixed 256 bytes: the 59 published slots below, then 26 reserved s
 | `$A00C` | `BufferSize` | Return number of bytes waiting in buffer |
 | `$A00F` | `SetIOMode` | Set `IO_MODE`: `A`=0 (video), 1 (serial) or 2 (video, mirrored to serial) |
 | `$A012` | `GetIOMode` | Get `IO_MODE` → `A` |
-| `$A015` | `InitVideo` | Initialise TMS9918 video chip — writes the mode registers **and** reloads the character set into the pattern table at `$0800` |
+| `$A015` | `InitVideo` | Initialize TMS9918 video chip — writes the mode registers **and** reloads the character set into the pattern table at `$0800` |
 | `$A018` | `VideoClear` | Clear the screen |
 | `$A01B` | `VideoPutChar` | Write character at current cursor position |
 | `$A01E` | `VideoSetCursor` | Set cursor: `X`=column (0–39), `Y`=row (0–23) |
 | `$A021` | `VideoGetCursor` | Get cursor: returns column in `X`, row in `Y` |
 | `$A024` | `VideoScroll` | Scroll screen up one line |
-| `$A027` | `VideoSetColor` | Set TMS9918 text colour register: `A`=`(fg<<4)\|bg` |
+| `$A027` | `VideoSetColor` | Set TMS9918 text color register: `A`=`(fg<<4)\|bg` |
 | `$A02A` | `VideoChroutRaw` | Output character glyph at cursor (raw, no control-code handling): `A`=char code |
-| `$A02D` | `InitSID` | Initialise SID sound chip |
+| `$A02D` | `InitSID` | Initialize SID sound chip |
 | `$A030` | `Beep` | Play a short beep tone |
 | `$A033` | `SidPlayNote` | Play note: `A`=voice (0–2), `X`=freqLo, `Y`=freqHi |
 | `$A036` | `SidSilence` | Silence all SID voices |
@@ -510,10 +510,10 @@ The table is a fixed 256 bytes: the 59 published slots below, then 26 reserved s
 | `$A03C` | `FsLoadFile` | Load a file from CompactFlash by name |
 | `$A03F` | `FsSaveFile` | Save a file to CompactFlash by name |
 | `$A042` | `FsDeleteFile` | Delete a file from CompactFlash by name |
-| `$A045` | `InitKB` | Initialise VIA keyboard / joystick ports |
+| `$A045` | `InitKB` | Initialize VIA keyboard / joystick ports |
 | `$A048` | `ReadJoystick1` | Read joystick 1 → bitmask in `A` |
 | `$A04B` | `ReadJoystick2` | Read joystick 2 → bitmask in `A` |
-| `$A04E` | `InitSC` | Initialise 6551 serial card (19200 8-N-1) |
+| `$A04E` | `InitSC` | Initialize 6551 serial card (19200 8-N-1) |
 | `$A051` | `SerialChrout` | Output character directly to serial (bypass `IO_MODE`) |
 | `$A054` | `XModemLoad` | Receive data via XModem into memory at `XFER_PTR`; returns total bytes in `XFER_REMAIN` |
 | `$A057` | `XModemSave` | Send data via XModem from `XFER_PTR`, `XFER_REMAIN` bytes |
@@ -527,7 +527,7 @@ The table is a fixed 256 bytes: the 59 published slots below, then 26 reserved s
 | `$A06F` | `StWriteSector` | Write one 512-byte CF sector |
 | `$A072` | `StWaitReady` | Wait for CF ready; carry set on error |
 | `$A075` | `SysDelay` | Delay `A`=count\_lo, `X`=count\_hi centiseconds (~10 ms each) using VIA T1 |
-| `$A078` | `KernalInit` | Initialise all hardware (caller must reset stack pointer first; no cli, no splash). Returns via `RTS` |
+| `$A078` | `KernalInit` | Initialize all hardware (caller must reset stack pointer first; no cli, no splash). Returns via `RTS` |
 | `$A07B` | `KernalVersion` | Get BIOS version → `A`=major, `X`=minor |
 | `$A07E` | `FsLoadFileAddr` | Load named file from current disk to `FS_IO_ADDR` ($037F); returns size in `FS_FILE_SIZE` |
 | `$A081` | `FsSaveFileAddr` | Save `FS_FILE_SIZE` bytes from `FS_IO_ADDR` to a named file on the current disk |
@@ -553,7 +553,7 @@ Cartridges for this system overlay the ROM area from `$C000–$FFFF`. When inser
 
 Two Kernal facilities support cartridge development:
 
-**`KernalInit` ($A078)** — A callable subroutine that performs the complete hardware initialisation sequence (IRQ/BRK/NMI pointers, hardware probing, peripheral init, console auto-detection) and returns via `RTS`. It clears decimal mode and disables interrupts, but does **not** reset the stack pointer (the caller must do `ldx #$ff / txs` before the `JSR`), enable interrupts (`cli`), play the beep, display the splash screen, or enter the boot menu. This gives the cartridge full control over what happens after hardware init.
+**`KernalInit` ($A078)** — A callable subroutine that performs the complete hardware initialization sequence (IRQ/BRK/NMI pointers, hardware probing, peripheral init, console auto-detection) and returns via `RTS`. It clears decimal mode and disables interrupts, but does **not** reset the stack pointer (the caller must do `ldx #$ff / txs` before the `JSR`), enable interrupts (`cli`), play the beep, display the splash screen, or enter the boot menu. This gives the cartridge full control over what happens after hardware init.
 
 **`BOOT_VECTOR` ($035B–$035C)** — A 2-byte RAM address that, if non-zero after `KernalInit`, causes the normal `Reset` flow to jump to the specified address instead of continuing to the splash screen and boot menu. `KernalInit` zeroes this variable, so a cartridge must write to it *after* calling `KernalInit` but *before* `Reset` checks it — or use Pattern B below.
 
@@ -572,7 +572,7 @@ CartReset:
     jmp CartMain         ; Cart's own program entry
 ```
 
-This is the simplest approach. The cartridge gets fully initialised hardware and takes complete control. No beep, no splash — the cart decides what the user sees and hears.
+This is the simplest approach. The cartridge gets fully initialized hardware and takes complete control. No beep, no splash — the cart decides what the user sees and hears.
 
 **Pattern B — KernalInit + Beep** (get the audible startup feedback, then take control):
 
@@ -588,7 +588,7 @@ CartReset:
     jmp CartMain         ; Cart's own program entry
 ```
 
-This is Pattern A with the addition of the startup beep. The beep provides audible confirmation that hardware initialised successfully, which is useful when the cartridge has its own display that may take time to set up.
+This is Pattern A with the addition of the startup beep. The beep provides audible confirmation that hardware initialized successfully, which is useful when the cartridge has its own display that may take time to set up.
 
 > **Note on `BOOT_VECTOR`:** `KernalInit` zeroes `BOOT_VECTOR` during init. A cartridge can write to `BOOT_VECTOR` after calling `KernalInit` if it needs to redirect a later soft-reset back to the cart. However, for the initial boot, Patterns A and B above are the recommended approaches.
 

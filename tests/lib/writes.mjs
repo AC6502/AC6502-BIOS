@@ -1,7 +1,7 @@
 // Recording what the machine wrote to a block of hardware registers.
 //
 // SID and VIA registers read back as $00 through `mem.read`, and the TMS9918's
-// register file is write-only on the real chip. So the sound, GPIO and colour
+// register file is write-only on the real chip. So the sound, GPIO and color
 // cases cannot assert on state — the only evidence a register was ever set is
 // the write itself, caught on the bus.
 //
@@ -38,7 +38,7 @@ const STORES = new Map([
 const hex = (n, width = 4) => `$${n.toString(16).toUpperCase().padStart(width, '0')}`
 
 // Work out what value landed at `address`, from the instruction that put it
-// there. Throws rather than guessing: an unrecognised store means the
+// there. Throws rather than guessing: an unrecognized store means the
 // attribution is wrong, and a wrong value is worse than no value.
 async function valueWritten(m, registers, address) {
   const start = (registers.PC - STORE_WIDTH) & 0xffff

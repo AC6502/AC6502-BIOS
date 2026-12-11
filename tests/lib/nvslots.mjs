@@ -57,7 +57,7 @@ export function payloadFor(slot) {
   return Array.from({ length: NV_SLOT_DATA }, (_, i) => (slot * 29 + i * 37 + 0x11) & 0xff)
 }
 
-// Every NVRAM byte different from its neighbours and from any payload above, so
+// Every NVRAM byte different from its neighbors and from any payload above, so
 // a stray write anywhere in the 256 is visible.
 export const BACKGROUND = Array.from({ length: 256 }, (_, i) => (i * 101 + 0x5b) & 0xff)
 

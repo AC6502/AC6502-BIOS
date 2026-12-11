@@ -33,7 +33,7 @@ concurrency:
 # before 1.6 was reissued to fix serial flow control on a real R6551, and it
 # does not survive it: 2.x has no flow control at all, so the emulator that was
 # meant to be the 1.x line's forever cannot see the thing the 1.6 reissue
-# changed. v3.2.0 can — it models the R6551 the way the bench does and honours
+# changed. v3.2.0 can — it models the R6551 the way the bench does and honors
 # RTS by default — and 3.x fits a TMS9918A unless told otherwise, which is the
 # card this ROM drives, so the profiles still need no flags. The bundled ROM is
 # beside the point either way: the suite builds this tree's ROM and passes it

@@ -10,7 +10,7 @@ name: SETTIME and SETDATE reject a value the clock cannot hold
 # means "six tens and one unit", which is out of spec for the part, not merely
 # unusual.
 #
-# So this asserts the behaviour we believe is correct rather than the behaviour
+# So this asserts the behavior we believe is correct rather than the behavior
 # observed — never loosen an assertion to accommodate a bug (tests/README.md,
 # xfail) — which is why the marker above exists instead of a looser assertion.
 mode: basic

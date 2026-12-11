@@ -1,6 +1,6 @@
 // README § Video & Display: "`LOCATE <row>, <col>` — Move cursor to row 0–23,
 // column 0–39" and "`COLOR <fg>, <bg>` — Set TMS9918 text foreground/background
-// colours (0–15 each)".
+// colors (0–15 each)".
 //
 // Both ranges are documented and neither is enforced, and the two failures are
 // different in kind.
@@ -22,7 +22,7 @@
 
 import { typeLine, awaitScreen, cursor, render, ROWS, COLUMNS } from '../lib/video.mjs'
 
-export const name = 'LOCATE and COLOR reject a cell or a colour that does not exist'
+export const name = 'LOCATE and COLOR reject a cell or a color that does not exist'
 export const profile = 'video'
 
 const ERROR = /\?ILLEGAL QUANTITY ERROR/

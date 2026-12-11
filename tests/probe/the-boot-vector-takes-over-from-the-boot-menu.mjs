@@ -46,7 +46,7 @@ export async function run(m) {
   m.assert(
     redirected.matched,
     'the machine never reached the boot vector — it carried on to the splash and ' +
-      'the boot menu instead of honouring BOOT_VECTOR',
+      'the boot menu instead of honoring BOOT_VECTOR',
   )
   m.assertEqual(redirected.stop?.kind, 'breakpoint', 'the stop')
   m.assertWord(redirected.stop?.address, TARGET, 'where the boot went')

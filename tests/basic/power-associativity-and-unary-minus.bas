@@ -12,7 +12,7 @@
 # that no tolerance this small could confuse the two associativities.
 10 IF ABS(2 ^ 3 ^ 2 - 512) > .01 THEN PRINT "FAIL ASSOC=";2^3^2 : END
 20 IF ABS(-2 ^ 2 + 4) > .001 THEN PRINT "FAIL UNARY=";-2^2 : END
-30 IF ABS((-2) ^ 2 - 4) > .001 THEN PRINT "FAIL PARENTHESISED=";(-2)^2 : END
+30 IF ABS((-2) ^ 2 - 4) > .001 THEN PRINT "FAIL PARENTHESIZED=";(-2)^2 : END
 40 IF - 3 + 5 <> 2 THEN PRINT "FAIL UNARY THEN ADD=";-3+5 : END
 50 IF 5 * -2 <> -10 THEN PRINT "FAIL UNARY AS OPERAND=";5*-2 : END
 60 IF - - 4 <> 4 THEN PRINT "FAIL DOUBLE NEGATE=";- -4 : END

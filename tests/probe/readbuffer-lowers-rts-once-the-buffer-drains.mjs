@@ -4,7 +4,7 @@
 // half in `Chrin` alone, but BASIC reads its line input, INKEY and the break
 // check through `ReadBuffer`, which never touched the register. So a paste of
 // more than about 240 bytes into BASIC left RTS high for good, and a terminal
-// honouring RTS/CTS stopped sending.
+// honoring RTS/CTS stopped sending.
 //
 // Every reader goes through `ReadBuffer`, so that is where RTS is lowered. The
 // decision itself lives in `ScRts`, the one routine that writes the command
@@ -92,7 +92,7 @@ export async function run(m) {
   // The filler is $01, a control code the line input discards without echoing.
   //
   // It has to be a full buffer rather than a bare write of RTS_HIGH to an empty
-  // one. A terminal honouring RTS sends nothing while the pin is up, and with an
+  // one. A terminal honoring RTS sends nothing while the pin is up, and with an
   // empty buffer there is nothing for a reader to lower it on — the machine
   // would sit there, which is the far end behaving and not a ROM bug.
   await m.pause()

@@ -1,5 +1,5 @@
 // The regression pinned by 3194337, and the promise the jump table makes about
-// it: `InitVideo` ($A015) "Initialise TMS9918 video chip — writes the mode
+// it: `InitVideo` ($A015) "Initialize TMS9918 video chip — writes the mode
 // registers **and** reloads the character set into the pattern table at
 // $0800".
 //

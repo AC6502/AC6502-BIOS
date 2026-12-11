@@ -3,7 +3,7 @@
 //
 // Voices are numbered from 1 here, and from 0 at the `SidPlayNote` slot
 // ($A033) this wraps. That is deliberate rather than an accident: `SOUND` is
-// modelled on Commodore BASIC V3.5, whose `SOUND voice#, frequency, duration`
+// modeled on Commodore BASIC V3.5, whose `SOUND voice#, frequency, duration`
 // takes voice# 1-3, and the Kernal slot is an assembly-language API where 0-2
 // indexes the chip's own three register blocks. The README used to say 0-2 for
 // both and was corrected.

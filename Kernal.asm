@@ -1508,7 +1508,7 @@ RtcWriteNVRAMImpl:
 ;     of RTC_RAM_DATA advances the address latch — an IRQ handler touching NVRAM
 ;     mid-copy would corrupt the save.  A user NMI handler must not touch NVRAM.
 ;   * BME is clear on exit, so RtcReadNVRAM / RtcWriteNVRAM keep their
-;     single-byte behaviour.
+;     single-byte behavior.
 ;   * While BME is set, RTC_RAM_DATA is only ever touched with plain absolute
 ;     addressing: one instruction, one bus access, one step of the latch.
 
@@ -3364,9 +3364,9 @@ XModemStrSend:
   .byte "XMODEM TX READY", $0D, $0A, 0
 
 ; Draw the splash screen on whichever console this machine has
-; Video: the two lines centred on the 40-column screen.  Serial: the same two
+; Video: the two lines centered on the 40-column screen.  Serial: the same two
 ; lines as plain text through Chrout — a terminal's width is the user's to
-; choose, so there is no column to centre on and the video path's cursor
+; choose, so there is no column to center on and the video path's cursor
 ; placement has no equivalent.  The boot menu runs either way; without this a
 ; serial user sat through five silent seconds never told ESC was an option.
 ; Modifies: Flags, A, X, Y
@@ -3711,7 +3711,7 @@ ProbeSID:
 ; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
 ; cards ready in 426 to 545 ms, and busy as $80.
 ;
-; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
+; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 ; drives the bus there, so a read returns the last byte on it, the address's
 ; high byte: $8C at ST_STATUS ($8C07) and $8F at ST_STATUS_TOP ($8F07).  A
 ; Storage Card repeats its registers across the window, so a card fitted gives
@@ -3785,7 +3785,7 @@ StProbeWait:
 ; now points at ChroutMirror, and SerialChrout's jsr ScRtsLow became jsr
 ; ScTxReady, so nothing above moved.
 
-; ChroutMirror — Chrout, with IO_MODE bit 1 (IO_MIRROR) honoured
+; ChroutMirror — Chrout, with IO_MODE bit 1 (IO_MIRROR) honored
 ; With the video console and bit 1 set, the character goes to video and then
 ; to serial (SerialMirror); otherwise 1.6's ChroutDispatch handles it as before.
 ; Every boot with a console leaves bit 1 clear.

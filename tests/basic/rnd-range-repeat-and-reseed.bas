@@ -2,7 +2,7 @@
 # README: "RND(x) — Pseudo-random float in `[0, 1)` for `x > 0`; repeats last
 #          value for `x = 0`; reseeds for `x < 0`"
 #
-# The three documented behaviours. What the generator actually produces from a
+# The three documented behaviors. What the generator actually produces from a
 # given seed is pinned separately in tests/probe/rnd-sequence-is-stable.mjs, so
 # that a change to the algorithm shows up as one obvious failure rather than as
 # this case going intermittent.

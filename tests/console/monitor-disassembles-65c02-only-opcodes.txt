@@ -49,7 +49,7 @@ mode: monitor
 ~ ^\.,101D  DB        STP $
 
 # An opcode with no meaning renders as ??? and consumes exactly one byte —
-# a disassembler that guessed a length here would desynchronise everything
+# a disassembler that guessed a length here would desynchronize everything
 # after it, so the closing prompt and the absent next line are the assertion.
 ~ ^\.,101E  03        \?\?\? $
 ! ^\.,101F
