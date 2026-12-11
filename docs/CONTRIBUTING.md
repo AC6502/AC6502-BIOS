@@ -57,7 +57,7 @@ suite's own guide: how a run works, the three kinds of case, and how to write on
 
 - **Programs follow the Kernal through an include.** The `6502.inc` include in AC6502-ASM, AC6502-CRT, AC6502-PRG,
   AC6502-BIN and AC6502-C names this ROM's jump table and addresses. A change to them reaches that include, and
-  AC6502-ASM's `tools/check-include.py` checks an include against a build of a BIOS tag.
+  [AC6502-FORGE](https://github.com/AC6502/AC6502-FORGE)'s `bios-include` check compares them with a build of a BIOS tag.
 - **The source's style:** routine and data labels in PascalCase, constants in UPPER_SNAKE_CASE, local labels as
   `@camelCase`, opcodes in lowercase. The header of `Kernal.asm` says so.
 - **A release** bumps `BIOS_VERSION_MINOR` in `BIOS.inc`, and the version in the README's boot screen and the
