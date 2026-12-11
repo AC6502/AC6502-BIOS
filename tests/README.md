@@ -7,7 +7,7 @@ tests/run.mjs --help
 ```
 
 Needs Node ≥ 22 and an AC6502 emulator whose video card is a PICOVDP with
-SPEC draft 0.5's built-in font, and whose serial input can honour RTS: the
+SPEC draft 0.5's built-in font, and whose serial input can honor RTS: the
 AC6502 Emulator (AC6502-EMULATOR) **3.6.0 or later**, which reads an empty slot as open bus and has `--cf-busy`; CI runs 3.7.0. BIOS 2.x supports no other video card. The
 profiles in `run.mjs` pass `--vdp picovdp`, since 3.x fits a TMS9918A
 otherwise, and `--peer-rts honour`, so a paste waits while the ROM raises RTS
@@ -167,7 +167,7 @@ output path is not gated on the probe, so the verdict still comes back.
 
 ## xfail
 
-A case that asserts the behaviour we believe is correct, against a ROM that does
+A case that asserts the behavior we believe is correct, against a ROM that does
 not do it yet. **Never loosen an assertion to accommodate a bug** — no regex that
 matches either the right answer or the wrong one.
 
