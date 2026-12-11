@@ -122,8 +122,8 @@ jobs:
       - name: Build the ROM
         run: make
 
-      # BIOS.bin is committed, and it is the file the emulator bundles for
-      # every user who never passes --rom. So the copy in the tree
+      # BIOS.bin is committed, and it is the ROM the emulator bundles for its
+      # PICOVDP machine. So the copy in the tree
       # has to be the one this source builds — otherwise the suite is green
       # against a ROM nobody can reproduce, which is the one thing a ROM in a
       # repository must never be.
