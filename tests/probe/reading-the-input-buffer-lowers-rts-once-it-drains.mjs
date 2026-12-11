@@ -1,5 +1,5 @@
-// FINDINGS.md, "A paste at 19,200 baud overruns the input buffer": Irq raises
-// RTS once the input buffer fills, and only a read can lower it again. On the
+// A paste at 19,200 baud overran the input buffer (found and fixed on
+// 2026-09-16). Irq raises RTS once the input buffer fills, and only a read can lower it again. On the
 // 6551, command register bits 3-2 of 00 are RTS high ("stop sending"), so $01
 // holds a flow-controlled terminal and $09 lets it go.
 //

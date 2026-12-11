@@ -952,7 +952,7 @@ KernalInitImpl:
 
   jsr ProbeRTC                  ; Sets HW_RTC if present (no init needed)
 
-  jsr StInit                    ; CF: timeout will handle absent card in Phase 3, sets HW_CF on success
+  jsr StInit                    ; CF: times out on an absent card, sets HW_CF on success
 
   jsr ProbeSerial               ; Sets HW_SC if present
   lda HW_PRESENT

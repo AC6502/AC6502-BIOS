@@ -11,7 +11,8 @@
 // raises RTS at $F0. The BIOS lowers it again from ReadBuffer below $B0, which
 // BASIC's line input goes through, and the suite's profiles turn on the
 // emulator's flow control, so input waits while RTS is high, as a terminal
-// doing RTS/CTS would. Without either, lines are lost: see FINDINGS.md.
+// doing RTS/CTS would. Without either, lines are lost: this case found that,
+// and the BIOS was fixed, on 2026-09-16.
 
 import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'

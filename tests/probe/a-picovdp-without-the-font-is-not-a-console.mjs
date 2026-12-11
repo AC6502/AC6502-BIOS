@@ -6,7 +6,8 @@
 // `$BF` and `video.setRegister` reaches registers, not status. So the case
 // stops the probe on the instruction that records `STAT6` and clears b7 in A,
 // which is exactly what such a card's read would have handed the Kernal. What
-// is tested is the Kernal's decision, not the card (FINDINGS.md).
+// is tested is the Kernal's decision, not the card
+// (https://github.com/AC6502/AC6502-EMULATOR/issues/5).
 
 export const name = 'a PICOVDP without the built-in font is not taken as a console'
 export const profile = 'video'

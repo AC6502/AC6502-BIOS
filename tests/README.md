@@ -29,7 +29,10 @@ The font the card loads is pinned apart from the card: `fixtures/cp437-font.hex`
 is v1.6's character set, checked against SPEC §7's SHA-256 by `lib/font.mjs`.
 
 This file is the map: how a run works, and how to write a case at each tier.
-FINDINGS.md is what the suite has found and not yet resolved.
+A bug the suite finds is a GitHub issue on the repository that has to fix it:
+[AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS/issues) for the ROM, and
+[AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR/issues) for the
+emulator.
 
 ## How a run works
 
@@ -173,14 +176,15 @@ matches either the right answer or the wrong one.
 
 ```
 # xfail: a false IF with an ELSE branch raises ?SYNTAX ERROR instead of running it
-# issue: tests/FINDINGS.md#else-on-a-false-condition-is-a-syntax-error
+# issue: https://github.com/AC6502/AC6502-BIOS/issues/<n>
 ```
 
-The reason and the issue are both required; an `xfail` with no explanation is a
-suite error, not a skip. **An `xfail` that passes is a failure** — reported red as
-`XPASS` — so a drive-by fix cannot leave a stale marker behind. And the count
-leads the summary: `13 passed, 0 failed, 2 known-failing` is honest, `13 passed`
-with two bugs outstanding is not.
+`issue:` names the GitHub issue that tracks the bug. The reason and the issue
+are both required; an `xfail` with no explanation is a suite error, not a skip.
+**An `xfail` that passes is a failure** — reported red as `XPASS` — so a
+drive-by fix cannot leave a stale marker behind. And the count leads the
+summary: `13 passed, 0 failed, 2 known-failing` is honest, `13 passed` with two
+bugs outstanding is not.
 
 ## Every fix adds a case
 

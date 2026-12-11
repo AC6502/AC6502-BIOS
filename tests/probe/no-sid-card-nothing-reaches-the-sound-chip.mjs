@@ -64,10 +64,10 @@ export async function run(m) {
   await statement(m, 'SOUND 1,440,1')
   await statement(m, 'SOUND 3,110,1')
 
-  // Beep already guarded itself before this phase; the other two are asserted
-  // the same way rather than trusted, since a cartridge reaching for the chip
-  // through the published API is exactly the caller that cannot check for
-  // itself.
+  // Beep guarded itself before this case was written (2026-07-31); the other
+  // two are asserted the same way rather than trusted, since a cartridge
+  // reaching for the chip through the published API is exactly the caller that
+  // cannot check for itself.
   await slot(m, BEEP, 'Beep ($A030)')
   await slot(m, SID_PLAY_NOTE, 'SidPlayNote ($A033)', { A: 0, X: 0x20, Y: 0x1f })
   await slot(m, SID_SILENCE, 'SidSilence ($A036)')

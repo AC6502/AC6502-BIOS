@@ -29,7 +29,7 @@
 ;   $00-$03   Kernal reserved
 ;   $04-$23   BASIC primary workspace
 ;   $24-$39   Kernal reserved
-;   $3A-$FF   BASIC spill (FP scratch in later phases)
+;   $3A-$FF   BASIC spill, FP scratch included
 ; =============================================================================
 
 BAS_TXTPTR      := $04          ; $04-$05  ChrGet / parse pointer
@@ -3901,11 +3901,9 @@ RndSeedInit:
 ;
 ;     SynErr / MemErr / IqErr / SubErr / Gme        - error trampolines
 ;     ChkCom / ChkCls / ChkNum / ChkStr             - parser predicates
-;     MakInt / FrmNum / FrmEvl                      - minimal stubs (only
-;                                                     handle literal unsigned
-;                                                     decimals via Fin; full
-;                                                     evaluator wired in a
-;                                                     later phase)
+;     MakInt / FrmNum / FrmEvl                      - expression entries (the
+;                                                     evaluator is FrmEvl,
+;                                                     further down)
 ;     IsLetC                                        - ASCII letter test
 ;     PtrGet / Array / GetAry                       - variable lookup
 ;     StrIni / StrSpa / GetSpa / PutNew / MovStr    - string allocation
@@ -5017,7 +5015,7 @@ BasCmdClr:
         rts
 
 .if 0
-; (Removed in Phase 8: _VARTEST debug harness lived here.)
+; (The _VARTEST debug harness lived here until 2026-04-27.)
 VT_SetTxt:
         ; Set TXTPTR = VT_TXTPTR_TMP - 1 then ChrGet to load first char.
         ; Actually simpler: caller passes (Y,A) = pointer; we set TXTPTR =

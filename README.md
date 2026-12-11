@@ -78,7 +78,9 @@ explains the regression suite and how to add a case to it.
 - **The source:** [BIOS.asm](BIOS.asm) puts the ROM together from [Kernal.asm](Kernal.asm), [BASIC.asm](BASIC.asm),
   [Wozmon.asm](Wozmon.asm) and [Vectors.asm](Vectors.asm). [BIOS.inc](BIOS.inc) names every address and constant,
   and [BIOS.cfg](BIOS.cfg) is the linker's memory layout.
-- **[tests/](tests/README.md):** the regression suite, and [tests/FINDINGS.md](tests/FINDINGS.md), what it has found.
+- **[tests/](tests/README.md):** the regression suite. A bug it finds is a GitHub issue on the repository that has to
+  fix it: [this one](https://github.com/AC6502/AC6502-BIOS/issues) for the ROM, and
+  [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR/issues) for the emulator.
 
 ## Related
 
