@@ -3708,8 +3708,8 @@ ProbeSID:
 
 ; StProbeWait — wait for the CF card after reset, and time it
 ; The card's /RESET is the CPU's, so it starts its own start-up as the machine
-; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
-; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
+; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
+; cards ready in 426 to 545 ms, and busy as $80.
 ;
 ; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
 ; drives the bus there, so a read returns the last byte on it, the address's

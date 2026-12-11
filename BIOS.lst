@@ -4125,8 +4125,8 @@ Current file: BIOS.asm
 0013E5r 2               
 0013E5r 2               ; StProbeWait — wait for the CF card after reset, and time it
 0013E5r 2               ; The card's /RESET is the CPU's, so it starts its own start-up as the machine
-0013E5r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
-0013E5r 2               ; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
+0013E5r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
+0013E5r 2               ; cards ready in 426 to 545 ms, and busy as $80.
 0013E5r 2               ;
 0013E5r 2               ; An empty slot is recognised first, in two reads, and costs no wait.  Nothing
 0013E5r 2               ; drives the bus there, so a read returns the last byte on it, the address's
