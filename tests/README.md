@@ -8,7 +8,7 @@ tests/run.mjs --help
 
 Needs Node ≥ 22 and an AC6502 emulator whose video card is a PICOVDP with
 SPEC draft 0.5's built-in font, and whose serial input can honor RTS: the
-AC6502 Emulator (AC6502-EMULATOR) **3.6.0 or later**, which reads an empty slot as open bus and has `--cf-busy`; CI runs 3.7.0. BIOS 2.x supports no other video card. The
+AC6502 Emulator (AC6502-EMULATOR) **3.6.0 or later**, which reads an empty slot as open bus and has `--cf-busy`; CI runs the release its workflow pins. BIOS 2.x supports no other video card. The
 profiles in `run.mjs` pass `--vdp picovdp`, since 3.x fits a TMS9918A
 otherwise, and `--peer-rts honour`, so a paste waits while the ROM raises RTS
 instead of overrunning the input buffer. The runner checks `session.info`
@@ -20,7 +20,7 @@ CI builds the CLI from the release `EMULATOR_REF` in
 `SIXTY502` at the same build:
 
 ```sh
-git -C …/6502-EMULATOR worktree add --detach /tmp/emu <EMULATOR_REF>
+git -C …/AC6502-EMULATOR worktree add --detach /tmp/emu <EMULATOR_REF>
 (cd /tmp/emu && npm ci && npm run build:cli)
 SIXTY502="node /tmp/emu/out/cli/index.js" make test
 ```
