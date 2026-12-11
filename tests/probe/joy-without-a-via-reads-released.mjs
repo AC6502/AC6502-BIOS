@@ -1,6 +1,5 @@
-// The degradation path for JOY, ahead of the rest of §6.11, because it is what
-// the polarity decision changed and a fix is not finished until a test fails
-// without it.
+// The degradation path for JOY. It is what the polarity decision of 2026-07-30
+// changed, and a fix is not finished until a test fails without it.
 //
 // The joystick ports are active low, so JOY returns the port raw and a held
 // button is a 0 bit. That makes 0 the worst possible answer for a machine with
