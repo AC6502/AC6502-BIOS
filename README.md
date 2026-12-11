@@ -1,12 +1,12 @@
 AC6502-BIOS
-=========
+===========
 
 [![CI](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml/badge.svg)](https://github.com/AC6502/AC6502-BIOS/actions/workflows/ci.yml)
 
-> 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
-> The tutorial half of what this README specifies lives there: [BASIC](https://acwright.github.io/6502-DOCS/basic/),
-> [assembly and the Kernal API](https://acwright.github.io/6502-DOCS/assembly/), and
-> [the Monitor](https://acwright.github.io/6502-DOCS/using/monitor).
+**Guide:** the [AC6502 Docs for BIOS 1.x](https://docs.ac6502.org/v1/), the user's and programmer's guide. The
+tutorial half of what this README specifies lives there: [BASIC](https://docs.ac6502.org/v1/basic/),
+[assembly and the Kernal API](https://docs.ac6502.org/v1/assembly/), and
+[the Monitor](https://docs.ac6502.org/v1/using/monitor).
 
 ## Overview
 
