@@ -2270,7 +2270,7 @@ Current file: BIOS.asm
 000938r 2               ; encoder firmware guarantees to release the ports within 100 us. Sized against
 000938r 2               ; 2 MHz, which the ACE carries as a jumper option (Rev 1.1's J1), with 1 MHz the
 000938r 2               ; standard: 50 => ~250 cycles => ~125 us @ 2 MHz, ~250 us @ 1 MHz. 40 would
-000938r 2               ; leave exactly 100 us at 2 MHz, with no margin (BIOS plan B5; owner, 2026-11-11).
+000938r 2               ; leave exactly 100 us at 2 MHz, with no margin (owner, 2026-11-11).
 000938r 2               ; It was 80, sized when 2 MHz was the only clock that mattered: ~400 us @ 1 MHz.
 000938r 2               KB_SETTLE_COUNT = 50
 000938r 2               
@@ -3181,8 +3181,8 @@ Current file: BIOS.asm
 000D94r 2               
 000D94r 2               ; StProbeWait — wait for the CF card after reset, and time it
 000D94r 2               ; The card's /RESET is the CPU's, so it starts its own start-up as the machine
-000D94r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
-000D94r 2               ; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
+000D94r 2               ; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
+000D94r 2               ; cards ready in 426 to 545 ms, and busy as $80.
 000D94r 2               ;
 000D94r 2               ; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 000D94r 2               ; drives the bus there, so a read returns the last byte on it, the address's

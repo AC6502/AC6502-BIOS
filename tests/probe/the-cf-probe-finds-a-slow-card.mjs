@@ -1,5 +1,5 @@
-// BIOS plan B4. A real CF card starts up with the machine and stays busy for
-// hundreds of milliseconds: three measured on a KIM took 426 to 545 ms and
+// A real CF card starts up with the machine and stays busy for hundreds of
+// milliseconds: three measured on a KIM (2026-11-11) took 426 to 545 ms and
 // answered $80 throughout. The old probe gave up at 0.85 s, and at 2 MHz at
 // half that, which missed all three. This one waits up to 3.0 s, so a card as
 // slow as the slowest measured is found, and the probe says how long it took.

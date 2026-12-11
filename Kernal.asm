@@ -1804,7 +1804,7 @@ VideoSetColorImpl:
 ; encoder firmware guarantees to release the ports within 100 us. Sized against
 ; 2 MHz, which the ACE carries as a jumper option (Rev 1.1's J1), with 1 MHz the
 ; standard: 50 => ~250 cycles => ~125 us @ 2 MHz, ~250 us @ 1 MHz. 40 would
-; leave exactly 100 us at 2 MHz, with no margin (BIOS plan B5; owner, 2026-11-11).
+; leave exactly 100 us at 2 MHz, with no margin (owner, 2026-11-11).
 ; It was 80, sized when 2 MHz was the only clock that mattered: ~400 us @ 1 MHz.
 KB_SETTLE_COUNT = 50
 
@@ -2715,8 +2715,8 @@ StWaitDrq:
 
 ; StProbeWait — wait for the CF card after reset, and time it
 ; The card's /RESET is the CPU's, so it starts its own start-up as the machine
-; does, and ATA gives it up to 31 s.  Measured on a KIM (BIOS plan B4,
-; 2026-11-11): three cards ready in 426 to 545 ms, and busy as $80.
+; does, and ATA gives it up to 31 s.  Measured on a KIM (2026-11-11): three
+; cards ready in 426 to 545 ms, and busy as $80.
 ;
 ; An empty slot is recognized first, in two reads, and costs no wait.  Nothing
 ; drives the bus there, so a read returns the last byte on it, the address's

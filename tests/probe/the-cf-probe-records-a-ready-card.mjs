@@ -1,7 +1,7 @@
-// BIOS plan B4, step 1. The boot probe polls the CF status once every 100
-// cycles and leaves two diagnostics for a PEEK: CF_PROBE_POLLS ($0376-$0377),
-// the polls that found the card not ready, and CF_PROBE_STAT ($0378), the first
-// status byte it read. The emulator's card is ready at once.
+// The boot probe polls the CF status once every 100 cycles and leaves two
+// diagnostics for a PEEK: CF_PROBE_POLLS ($0376-$0377), the polls that found
+// the card not ready, and CF_PROBE_STAT ($0378), the first status byte it read.
+// The emulator's card is ready at once.
 export const name = 'the CF probe records a ready card: no polls waited, and RDY first'
 
 const HW_PRESENT = 0x030d
