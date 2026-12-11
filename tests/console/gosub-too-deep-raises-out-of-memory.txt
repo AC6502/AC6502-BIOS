@@ -1,7 +1,8 @@
 name: GOSUB past the stack's capacity raises OUT OF MEMORY instead of crashing
 # README: "GOSUB linenum — ... exceeding the space raises OUT OF MEMORY"
 #
-# The pinned half of tests/FINDINGS.md#gosub-nests-31-levels-not-64-and-crashes-past-that.
+# Found and fixed on 2026-07-30: GOSUB nested 31 levels, not the README's 64,
+# and crashed past that. The README's limit was corrected; this pins the crash.
 # Before the fix this ran the frames off the bottom of page 1 and landed in the
 # Monitor with `BRK AT $1A8F` — a crash, not a diagnosis. Whatever the depth
 # limit is, exceeding it has to be an error the user can recover from, which is

@@ -13,7 +13,8 @@ name: @ lists an empty directory with its DISK header, and L reports a missing f
 #
 # FILE NOT FOUND is the Monitor's own string (Monitor.asm), not a README-
 # documented message; the README's table gives no error text for any command.
-# The populated-directory and round-trip cases are phase 4's, with fixtures.
+# A populated directory has its own case, monitor-lists-a-populated-directory,
+# on the `cf` profile's card with files on it.
 mode: monitor
 
 > @

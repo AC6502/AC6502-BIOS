@@ -2388,7 +2388,7 @@ MonPrintBin16:
   rts
 
 ; ============================================================================
-; Message Print Helpers (Phase 5)
+; Message Print Helpers
 ; ============================================================================
 
 ; MonPrintLoaded — Print "LOADED nnnn BYTES AT $xxxx"

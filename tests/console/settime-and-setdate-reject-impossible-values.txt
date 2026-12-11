@@ -10,9 +10,9 @@ name: SETTIME and SETDATE reject a value the clock cannot hold
 # means "six tens and one unit", which is out of spec for the part, not merely
 # unusual.
 #
-# So this asserts the behavior we believe is correct rather than the behavior
-# observed — never loosen an assertion to accommodate a bug (tests/README.md,
-# xfail) — which is why the marker above exists instead of a looser assertion.
+# So this asserts the behavior we believe is correct, and until the ranges were
+# checked (2026-07-30) it was marked xfail rather than loosened: never loosen an
+# assertion to accommodate a bug (tests/README.md, xfail).
 mode: basic
 
 # The top of each field is legal and has to stay legal — a range check that was

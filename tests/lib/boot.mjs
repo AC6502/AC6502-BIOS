@@ -1,4 +1,4 @@
-// Driving a machine through the boot menu, for the §6.1 cases.
+// Driving a machine through the boot menu, for the cases that watch the boot.
 //
 // Every other case in the suite starts from the snapshot taken at the `OK`
 // prompt, which is boot already over. These start from a reset and watch the

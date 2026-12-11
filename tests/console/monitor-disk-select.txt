@@ -8,7 +8,8 @@ name: # reports the current CF disk bank and selects a new one
 # perfectly reasonable.
 #
 # Selecting a bank writes a variable and needs no card, which is why this case
-# runs on the default profile — the directory listing it selects for is phase 4.
+# runs on the default profile. The listing it selects for is the case
+# monitor-lists-a-populated-directory.
 mode: monitor
 
 > #

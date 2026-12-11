@@ -4,8 +4,8 @@ name: the Monitor's @ lists a populated directory, and # moves it to another ban
 #         "L, S, @ in the Monitor ... all operate on the currently selected
 #          disk bank"
 #
-# §6.3 covered the empty listing on a blank card; the populated one waited for
-# phase 4's fixtures. Three files on disk 0, one on disk 1, and the same
+# monitor-directory-and-missing-file covers the empty listing on a blank card;
+# this is the populated one. Three files on disk 0, one on disk 1, and the same
 # command has to show a different card after `#` — the header alone tracking
 # the selection would prove nothing about where the sector came from.
 profile: cf

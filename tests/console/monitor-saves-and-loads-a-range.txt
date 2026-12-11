@@ -4,8 +4,8 @@ name: the Monitor saves a memory range to CF and loads it back
 #          (without) to address (default $0800)"
 #         "L, S, @ ... all operate on the currently selected disk bank"
 #
-# §6.3 left this to phase 4 because a round trip needs somewhere to put the
-# file. The range is the Monitor's own [start, end) — sixteen bytes from $1000
+# The file goes onto the default profile's card, which starts blank. The range
+# is the Monitor's own [start, end) — sixteen bytes from $1000
 # to $1010 — and the file is read back to a different address than it was
 # written from, so a load that ignored its address argument would show up.
 #

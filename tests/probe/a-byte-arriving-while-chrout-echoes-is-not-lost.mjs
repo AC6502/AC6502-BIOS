@@ -1,5 +1,5 @@
 // A byte that arrives while the ROM is echoing must still reach the input
-// buffer. This pins the wedge phase 7's CI found — see tests/FINDINGS.md.
+// buffer. This pins a wedge that CI found, and that was fixed, on 2026-07-31.
 //
 // Reading the 6551's status register clears a pending receive interrupt, and
 // `SerialChroutImpl` reads that register once per transmitted character while
@@ -74,7 +74,7 @@ export async function run(m) {
         `WRITE_PTR is still $${writeBefore.toString(16).padStart(2, '0')}, ` +
         `SC_STATUS=$${status.toString(16).padStart(2, '0')} ` +
         `(RDRF=${(status & STATUS_RDRF) >> 3}). Its interrupt was cleared by the transmit ` +
-        'poll and nothing will collect it: the console is wedged (tests/FINDINGS.md).',
+        'poll and nothing will collect it: the console is wedged.',
     )
   }
 

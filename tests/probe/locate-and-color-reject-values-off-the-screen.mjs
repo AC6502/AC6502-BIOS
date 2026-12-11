@@ -14,8 +14,8 @@
 // `COLOR 16,16` is the quieter one. The foreground is shifted left four and the
 // background masked to four bits, so 16 becomes 0 in both — black on black, an
 // entirely blank screen, for what the user typed as "one past the brightest".
-// That is the same shape as `VOL 16` setting the volume to silence, which phase
-// 5 fixed.
+// That is the same shape as `VOL 16` setting the volume to silence, which was
+// fixed on 2026-07-30.
 //
 // Both should raise `?ILLEGAL QUANTITY ERROR`, as `VOL`, `SOUND` and `NVRAM`
 // already do for their own documented ranges.

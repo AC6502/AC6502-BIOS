@@ -1,8 +1,8 @@
 name: with no CF card, the Monitor's L, S and @ report I/O ERROR
 # README: "CompactFlash absent — ... Monitor L, S, @ print I/O ERROR"
 #
-# The half of the CF row that §6.3 handed to this phase: there is no
-# card-absent state to run the Monitor against until HW_PRESENT can be edited,
+# The card-absent half of the README's CompactFlash row. The emulator always
+# fits a card, so the absent state is reached by clearing HW_PRESENT's CF bit,
 # which is what the `hw:` directive does.
 #
 # `I/O ERROR` rather than `FILE NOT FOUND` is the whole point. A missing card

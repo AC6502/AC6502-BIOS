@@ -970,7 +970,7 @@ Current file: BIOS.asm
 000367r 2               
 000367r 2  20 rr rr       jsr ProbeRTC                  ; Sets HW_RTC if present (no init needed)
 00036Ar 2               
-00036Ar 2  20 rr rr       jsr StInit                    ; CF: timeout will handle absent card in Phase 3, sets HW_CF on success
+00036Ar 2  20 rr rr       jsr StInit                    ; CF: times out on an absent card, sets HW_CF on success
 00036Dr 2               
 00036Dr 2  20 rr rr       jsr ProbeSerial               ; Sets HW_SC if present
 000370r 2  AD 0D 03       lda HW_PRESENT
@@ -5210,7 +5210,7 @@ Current file: BIOS.asm
 000000r 2               ;   $00-$03   Kernal reserved
 000000r 2               ;   $04-$23   BASIC primary workspace
 000000r 2               ;   $24-$39   Kernal reserved
-000000r 2               ;   $3A-$FF   BASIC spill (FP scratch in later phases)
+000000r 2               ;   $3A-$FF   BASIC spill, FP scratch included
 000000r 2               ; =============================================================================
 000000r 2               
 000000r 2               BAS_TXTPTR      := $04          ; $04-$05  ChrGet / parse pointer
@@ -8974,11 +8974,9 @@ Current file: BIOS.asm
 001130r 2               ;
 001130r 2               ;     SynErr / MemErr / IqErr / SubErr / Gme        - error trampolines
 001130r 2               ;     ChkCom / ChkCls / ChkNum / ChkStr             - parser predicates
-001130r 2               ;     MakInt / FrmNum / FrmEvl                      - minimal stubs (only
-001130r 2               ;                                                     handle literal unsigned
-001130r 2               ;                                                     decimals via Fin; full
-001130r 2               ;                                                     evaluator wired in a
-001130r 2               ;                                                     later phase)
+001130r 2               ;     MakInt / FrmNum / FrmEvl                      - expression entries (the
+001130r 2               ;                                                     evaluator is FrmEvl,
+001130r 2               ;                                                     further down)
 001130r 2               ;     IsLetC                                        - ASCII letter test
 001130r 2               ;     PtrGet / Array / GetAry                       - variable lookup
 001130r 2               ;     StrIni / StrSpa / GetSpa / PutNew / MovStr    - string allocation
@@ -10091,7 +10089,7 @@ Current file: BIOS.asm
 00177Br 2  60                   rts
 00177Cr 2               
 00177Cr 2               .if 0
-00177Cr 2               ; (Removed in Phase 8: _VARTEST debug harness lived here.)
+00177Cr 2               ; (The _VARTEST debug harness lived here until 2026-04-27.)
 00177Cr 2               VT_SetTxt:
 00177Cr 2                       ; Set TXTPTR = VT_TXTPTR_TMP - 1 then ChrGet to load first char.
 00177Cr 2                       ; Actually simpler: caller passes (Y,A) = pointer; we set TXTPTR =
@@ -16555,7 +16553,7 @@ Current file: BIOS.asm
 000CEDr 2  60             rts
 000CEEr 2               
 000CEEr 2               ; ============================================================================
-000CEEr 2               ; Message Print Helpers (Phase 5)
+000CEEr 2               ; Message Print Helpers
 000CEEr 2               ; ============================================================================
 000CEEr 2               
 000CEEr 2               ; MonPrintLoaded — Print "LOADED nnnn BYTES AT $xxxx"
