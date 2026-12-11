@@ -143,11 +143,10 @@ which under active low means *everything held*. `FnJoy`'s absent path returns
 be inferred. Pinned by `tests/probe/joy-without-a-via-reads-released.mjs`.
 
 **How it closed out.** Both emulator fixes were held uncommitted through phases
-3–7, per the release order in the test-suite plan (`git show 873317f:PLAN.md`,
-§10.7), and went out with BIOS v1.4 in emulator v2.4.1 — the emulator bundles
-the ROM, so the two had to ship together anyway. The `xfail` came off this case
-and off `monitor-go-and-jsr.txt` after that release, which is what that plan's
-step 5 is for. The suite reported both as **unexpectedly passing** against a
+3–7, so that BIOS v1.4 and emulator v2.4.1 went out as one release: the
+emulator bundles the ROM, and this case could not pass until the emulator's
+fixes shipped. The `xfail` came off this case and off `monitor-go-and-jsr.txt`
+after that release, as its last step (2026-07-31). The suite reported both as **unexpectedly passing** against a
 build of the fixed emulator before the markers were touched, which is the
 mechanism working: a drive-by fix cannot leave a stale marker behind.
 
