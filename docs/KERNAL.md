@@ -1,7 +1,7 @@
 # The Kernal
 
 How BIOS 2.x starts the machine, how it drives each card, how memory is laid out, and every routine a program or
-a cartridge can call. [The assembly chapters of the docs](https://docs.ac6502.org/assembly/) teach the same from the
+a cartridge can call. [The assembly chapters of the docs](https://docs.ac6502.org/assembly) teach the same from the
 start. BASIC is in [BASIC.md](BASIC.md).
 
 ## Boot Sequence

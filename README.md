@@ -5,7 +5,7 @@ The BIOS is the built-in software of an AC6502 computer: the 32 KB ROM that star
 puts you in BASIC. It also holds the Kernal, the routines a program calls to print, read the keyboard, load files and
 play sound, and Wozmon, the Apple I's machine-code monitor.
 
-**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/basic/)** · **[Get the ROM](https://github.com/AC6502/AC6502-BIOS/releases/latest)**
+**[Website](https://ac6502.org)** · **[Docs](https://docs.ac6502.org/basic)** · **[Get the ROM](https://github.com/AC6502/AC6502-BIOS/releases/latest)**
 
 ## Which BIOS
 
@@ -57,8 +57,8 @@ BIOS 2.x on its PICOVDP video card.
 
 ## Use it
 
-The docs teach both halves of the BIOS from the start: [BASIC](https://docs.ac6502.org/basic/), and
-[assembly and the Kernal](https://docs.ac6502.org/assembly/). The reference for each is in this repository:
+The docs teach both halves of the BIOS from the start: [BASIC](https://docs.ac6502.org/basic), and
+[assembly and the Kernal](https://docs.ac6502.org/assembly). The reference for each is in this repository:
 
 - **[docs/BASIC.md](docs/BASIC.md):** every BASIC statement and function, the program files it loads and saves, the
   save slots from BASIC, and loading and running machine code.
@@ -106,8 +106,7 @@ explains the regression suite and how to add a case to it.
   [AC6502-BASTOK](https://github.com/AC6502/AC6502-BASTOK) tokenizes BASIC listings into `.prg` images, and
   [bin2woz](https://github.com/acwright/bin2woz) turns a binary into an upload you can paste into Wozmon.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

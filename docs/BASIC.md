@@ -2,7 +2,7 @@
 
 The BASIC in BIOS 2.x, keyword by keyword: every statement and function, the files it loads and saves, and how
 machine code is loaded and run from it. For a guided tour, start with
-[the BASIC chapters of the docs](https://docs.ac6502.org/basic/). How the Kernal, the cards and memory behind it work
+[the BASIC chapters of the docs](https://docs.ac6502.org/basic). How the Kernal, the cards and memory behind it work
 is in [KERNAL.md](KERNAL.md).
 
 A full interactive floating-point BASIC interpreter is included, with a feature surface comparable to Microsoft 6502 BASIC. Programs are typed line-numbered and executed with `RUN`. Numeric variables hold 5-byte (40-bit) floating-point values; a `$` suffix makes the name a string variable. Each name can additionally be dimensioned as a 1-D array via `DIM`. Multiple statements per line are separated by `:`.
