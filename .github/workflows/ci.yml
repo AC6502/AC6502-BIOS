@@ -22,7 +22,7 @@ concurrency:
 # business. This branch is BIOS 2.x, which drives a PICOVDP and nothing else,
 # so the emulator has to be one that can fit a PICOVDP with SPEC draft 0.5's
 # font: 3.x, which fits a TMS9918A unless told otherwise, so the suite's
-# profiles pass `--vdp picovdp`. They also pass `--peer-rts honour`, so a paste
+# profiles pass `--vdp picovdp`. They also pass `--peer-rts honor`, so a paste
 # waits while the ROM raises RTS; that is the default, and the flag is kept
 # because it says out loud what terminal the cases meet. The pin is v3.3.0: the
 # serial work this ROM was fixed for is only worth testing against an emulator
