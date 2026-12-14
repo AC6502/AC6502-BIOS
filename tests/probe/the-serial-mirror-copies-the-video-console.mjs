@@ -51,6 +51,9 @@ export async function run(m) {
   m.assertMatch(typed, /^FROM THE KEYBOARD$/m, 'the answer to a line typed at the keyboard')
 
   // A reset turns it off: the header goes to the screen, and only there.
+  // Settle first: the wait above ends at `OK`, and the newline after it is still
+  // on its way to the line.
+  await m.settle(cursor)
   ;({ cursor } = await m.serialRead(0, 0))
   await m.reset(false)
   await m.start()
