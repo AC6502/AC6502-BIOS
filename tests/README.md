@@ -8,7 +8,7 @@ tests/run.mjs --help
 
 Needs Node ≥ 22 and an AC6502 emulator whose video card is a PICOVDP with
 SPEC draft 0.5's built-in font, and whose serial input can honor RTS: the
-AC6502 Emulator (AC6502-EMULATOR) **3.6.0 or later**, which reads an empty slot as open bus and has `--cf-busy`; CI runs the release its workflow pins. BIOS 2.x supports no other video card. The
+AC6502 Emulator (AC6502-EMULATOR) **3.8.0 or later**, which has `--no-vdp-font`; CI runs the release its workflow pins. BIOS 2.x supports no other video card. The
 profiles in `run.mjs` pass `--vdp picovdp`, since 3.x fits a TMS9918A
 otherwise, and `--peer-rts honor`, so a paste waits while the ROM raises RTS
 instead of overrunning the input buffer. The runner checks `session.info`
@@ -145,7 +145,7 @@ Set as `# key: value` in a `.bas` header, `key: value` in a `.txt` header, or an
 | | |
 |---|---|
 | `name` | what the case is called in the report (default: its path) |
-| `profile` | `serial` (default), `video`, `cf`, `video-cf` (a video console and the `cf` card), `video-cts` (a video console with CTS from the cable, which `serial.lines` can hold high) or `nvram` |
+| `profile` | `serial` (default), `video`, `cf`, `video-cf` (a video console and the `cf` card), `video-cts` (a video console with CTS from the cable, which `serial.lines` can hold high), `video-no-font` (a PICOVDP without its built-in font, so the console is serial) or `nvram` |
 | `mode` | `basic`, the default and the only one — Tier 2 |
 | `hw` | cards to take away — `hw: -cf`, `hw: -sid -rtc`, `hw: -all` |
 | `timeout` | per-step timeout in ms (default 20000) |

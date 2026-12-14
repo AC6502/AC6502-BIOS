@@ -2,55 +2,41 @@
 // character set of its own to fall back on. A card that answers `STAT4` = `$AC`
 // but lacks `STAT6` b7 is not video.
 //
-// The emulator's card cannot be made to report that: `STAT6` is a constant
-// `$BF` and `video.setRegister` reaches registers, not status. So the case
-// stops the probe on the instruction that records `STAT6` and clears b7 in A,
-// which is exactly what such a card's read would have handed the Kernal. What
-// is tested is the Kernal's decision, not the card
-// (https://github.com/AC6502/AC6502-EMULATOR/issues/5).
+// The `video-no-font` profile fits such a card (`--no-vdp-font`). The other half,
+// a card with the font taken as the console, is a-picovdp-is-identified and
+// a-video-card-is-probed-and-becomes-the-console, on the `video` profile.
 
 export const name = 'a PICOVDP without the built-in font is not taken as a console'
-export const profile = 'video'
+export const profile = 'video-no-font'
 
 const KernalInit = 0xa078
+const IO_MODE = 0x0306
+const IO_MODE_SERIAL = 0x01
 const HW_PRESENT = 0x030d
 const HW_VID = 0x80
+const VDP_FW = 0x0394
 const VDP_CAPS = 0x0395
-const VDP_CAPS_OPERAND = [0x8d, VDP_CAPS & 0xff, VDP_CAPS >> 8] // sta VDP_CAPS
+
+const VDP_ID = 0xac
+const CAPS_WITHOUT_FONT = 0x3f
 
 export async function run(m) {
-  // The one `sta VDP_CAPS` in ProbeVideo, found in the ROM rather than hard-coded.
-  const probe = await m.resolve('ProbeVideo')
-  const code = await m.read(probe, 64)
-  let offset = -1
-  for (let i = 0; i + 3 <= code.length; i++) {
-    if (VDP_CAPS_OPERAND.every((b, j) => code[i + j] === b) && i > 4) offset = i
-  }
-  m.assert(offset > 0, 'no sta VDP_CAPS after the STAT6 read in ProbeVideo')
-  const record = probe + offset
+  // The card first: there is one, it is a PICOVDP, and it has no font.
+  const info = await m.videoInfo()
+  m.assertByte(info.status[4], VDP_ID, 'the card this profile fits reads STAT4')
+  m.assertByte(info.status[6], CAPS_WITHOUT_FONT, 'the card this profile fits reads STAT6')
 
-  // The real card first, through the same breakpoint, so the injection below is
-  // the only difference.
-  for (const withFont of [true, false]) {
-    const what = withFont ? 'STAT6 = $BF' : 'STAT6 b7 cleared'
-    const returnTo = await m.plantCall(KernalInit)
-    const { id } = await m.breakAt(record)
-    const stop = await m.runTo(returnTo, 10000)
-    m.assertEqual(stop.stop?.kind, 'breakpoint', `${what}: the probe never recorded STAT6`)
-    const regs = await m.regs()
-    m.assertEqual(regs.PC, record, `${what}: stopped somewhere else`)
-    m.assertByte(regs.A, 0xbf, `${what}: STAT6 as the probe read it`)
-    if (!withFont) await m.setRegs({ A: regs.A & 0x7f })
-    await m.clearBreaks(id)
-    const done = await m.runTo(returnTo, 10000)
-    m.assertEqual(done.stop?.kind, 'breakpoint', `${what}: KernalInit did not return`)
-
-    const hw = await m.peek(HW_PRESENT)
-    if (withFont) {
-      m.assert(hw & HW_VID, `${what}: HW_VID clear`)
-    } else {
-      m.assertEqual(hw & HW_VID, 0, `${what}: HW_VID set`)
-      m.assertByte(await m.peek(VDP_CAPS), 0x3f, `${what}: VDP_CAPS`)
+  // What the boot made of it, then a fresh probe over poisoned records, so the
+  // second answer is the probe's and not what the boot left behind.
+  for (const when of ['after the boot', 'after KernalInit']) {
+    if (when === 'after KernalInit') {
+      await m.write(VDP_FW, [0x55, 0xaa])
+      await m.write(HW_PRESENT, [(await m.peek(HW_PRESENT)) | HW_VID])
+      await m.call6502(KernalInit)
     }
+    m.assertEqual((await m.peek(HW_PRESENT)) & HW_VID, 0, `HW_VID ${when}`)
+    m.assertByte(await m.peek(VDP_FW), info.status[5], `VDP_FW ${when}: the card was found`)
+    m.assertByte(await m.peek(VDP_CAPS), CAPS_WITHOUT_FONT, `VDP_CAPS ${when}`)
+    m.assertByte(await m.peek(IO_MODE), IO_MODE_SERIAL, `IO_MODE ${when}: the console is serial`)
   }
 }

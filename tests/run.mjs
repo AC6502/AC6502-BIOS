@@ -56,6 +56,10 @@ const PROFILES = {
   // high with `serial.lines` and stop the transmitter, as a terminal or an
   // unplugged cable does. Every other profile has it at ground, as boards ship.
   'video-cts': { console: 'video', args: [...VIDEO, '--cts', 'cable'] },
+  // A PICOVDP without its built-in font (--no-vdp-font, AC6502-EMULATOR
+  // 3.8.0). The card is fitted, but the Kernal must not take it as the console,
+  // so this machine's prompt comes up on serial.
+  'video-no-font': { console: 'serial', vdp: 'picovdp', args: [...VIDEO, '--no-vdp-font'] },
   cf: { console: 'serial', args: MACHINE, fixtures: true },
   nvram: { console: 'serial', args: MACHINE, nvram: true },
   // A slot left empty, so the probe itself meets it: `hw:` clears a bit after
@@ -304,17 +308,25 @@ class Pool {
       })
       // An emulator that took the flags and built something else would run
       // the whole suite on the wrong machine, so ask it what it built. A serial
-      // console reports no card, since its video slot is empty.
+      // console reports no card, since its video slot is empty, unless the
+      // profile fits a card the Kernal passes over and names it.
       const info = await machine.info()
-      const vdp = spec.console === 'video' ? 'picovdp' : null
+      const vdp = spec.vdp ?? (spec.console === 'video' ? 'picovdp' : null)
       if (info.vdp !== vdp || info.flowControl !== true) {
         await machine.close()
         throw new Error(`profile ${JSON.stringify(name)} came up with vdp ${JSON.stringify(info.vdp)} ` +
           `and flowControl ${JSON.stringify(info.flowControl)}, not ${JSON.stringify(vdp)} and true ` +
-          '(the suite needs emulator 3.0.1 or later)')
+          '(the suite needs emulator 3.8.0 or later)')
       }
       const entry = { name, spec, machine, ready: null }
-      entry.ready = await boot(machine, spec)
+      try {
+        entry.ready = await boot(machine, spec)
+      } catch (error) {
+        // Nothing else holds this machine, so closeAll() would not reach it, and
+        // the run would hang on it until its --timeout.
+        await machine.close()
+        throw error
+      }
       this.#machines.set(name, entry)
       return entry
     } catch (error) {
