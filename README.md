@@ -22,7 +22,7 @@ There are two lines of the BIOS, and the video card decides which one a machine 
 
 Each [release](https://github.com/AC6502/AC6502-BIOS/releases) carries the ROM image, `BIOS.bin`. The
 [latest release](https://github.com/AC6502/AC6502-BIOS/releases/latest) is BIOS 2.x, and
-[v1.8](https://github.com/AC6502/AC6502-BIOS/releases/tag/v1.8) is the newest 1.x.
+[v1.9](https://github.com/AC6502/AC6502-BIOS/releases/tag/v1.9) is the newest 1.x.
 
 1. **Write `BIOS.bin` into a 32 KB AT28C256 EEPROM** with a TL866 or a compatible programmer. With
    [minipro](https://gitlab.com/DavidGriffith/minipro):
@@ -43,7 +43,7 @@ Each [release](https://github.com/AC6502/AC6502-BIOS/releases) carries the ROM i
    and waits at the BASIC prompt:
 
    ```
-   AC6502 BIOS v2.2
+   AC6502 BIOS v2.3
    BASIC v2.0 30718 BYTES FREE
    RAM RTC CF SER VIA SID VDP
 
