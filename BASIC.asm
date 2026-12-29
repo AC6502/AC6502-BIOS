@@ -5512,11 +5512,15 @@ EvalCmp:
         bne     @doCmp
         rts
 @doCmp:
-        stx     CPRMASK
+        ; The mask waits on the stack: the right side can hold a comparison of
+        ; its own, and SIN, COS and TAN use CPRMASK for a sign (issue #9)
+        phx
         ; Save left operand, evaluate right
         jsr     PushFac
         jsr     EvalAdd
         jsr     PullArg                 ; ARG = left, BAS_LVTYP = left's type
+        plx
+        stx     CPRMASK
         ; Type compatibility check.
         lda     BAS_LVTYP
         eor     VALTYP

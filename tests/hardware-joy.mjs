@@ -30,10 +30,10 @@ try {
   const program = [
     '10 INPUT P:T=0:V=0',
     '20 FOR I=1 TO 1000:A=PEEK(1)',
-    '30 IF P=0 THEN X=PEEK(37888)+PEEK(37889)',
+    '30 IF P=0 THEN X=PEEK(37888) AND PEEK(37889)',
     '40 IF P>0 THEN X=JOY(P)',
     '50 D=PEEK(1)-A:IF D<0 THEN D=D+256',
-    '60 T=T+D:IF X<>255*(1-(P=0)) THEN V=V+1',
+    '60 T=T+D:IF X<>255 THEN V=V+1',
     '70 NEXT I:PRINT "ADDED";T;"NOT 255";V',
   ]
   for (const line of program) await m.send(line + '\r', '\\n')
