@@ -2772,7 +2772,7 @@ StWaitReadyPoll:
   ldx #$00                      ; Outer timeout counter (256 × 256 = 65536 iterations)
   ldy #$00
 @StWaitBsy:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_BSY            ; Check BSY bit
   beq @StCheckRdy               ; BSY clear — check RDY
   dey
@@ -2782,7 +2782,7 @@ StWaitReadyPoll:
   sec                           ; Timed out — no device
   rts
 @StCheckRdy:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_RDY            ; Check RDY bit
   bne @StCheckErr               ; RDY set — check for errors
   dey
@@ -2792,7 +2792,7 @@ StWaitReadyPoll:
   sec                           ; Timed out
   rts
 @StCheckErr:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_ERR            ; Check ERR bit
   bne @StWaitErr
   clc                           ; Ready, no error
@@ -2809,7 +2809,7 @@ StWaitDrq:
   ldx #$00                      ; Outer timeout counter (256 × 256 = 65536 iterations)
   ldy #$00
 @StDrqBsy:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_BSY
   beq @StDrqCheckDrq            ; BSY clear — check DRQ
   dey
@@ -2819,10 +2819,10 @@ StWaitDrq:
   sec                           ; Timed out — no device
   rts
 @StDrqCheckDrq:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_ERR
   bne @StDrqErr
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_DRQ
   bne @StDrqOk                  ; DRQ set — ready for data
   dey
@@ -2837,6 +2837,21 @@ StWaitDrq:
 @StDrqErr:
   sec
   rts
+
+; StStatus — Read the storage card's status register, from a safe address
+; Firmware 1.0.0 of the ACE SD Adapter and the Storage Card Pro picks the register
+; as soon as it is selected, while A1 and A2 can still be the last fetch's
+; (AC6502-ACE issue #4). So the last byte of this LDA sits where its own low three
+; bits already name the register read. StReadSector's loop is placed the same way;
+; the assertions fail the link if either moves.
+; Output: A = the status
+; Modifies: Flags, A
+  .align 8, $EA
+  .res 5, $EA
+StStatus:
+  lda ST_STATUS
+  rts
+  .assert (StStatus + 2) .mod 8 = <ST_STATUS .mod 8, lderror, "StStatus reads the status register from an unsafe address"
 
 ; StProbeWait — wait for the CF card after reset, and time it
 ; The card's /RESET is the CPU's, so it starts its own start-up as the machine
@@ -2866,7 +2881,7 @@ StWaitDrq:
 ; Output: Carry clear = ready, no error; carry set = no card, timed out or ERR
 ; Modifies: Flags, A, X
 CF_PROBE_STEP = 100             ; Cycles per poll (documentation; the loop is counted to it)
-CF_PROBE_PAD  = 12              ; Delay passes that make the poll 100 cycles
+CF_PROBE_PAD  = 9               ; Delay passes that make the poll 100 cycles
 .ifndef CF_PROBE_LIMIT
 CF_PROBE_LIMIT = 30000          ; Polls before giving up: 3.0 s at 1 MHz (owner, 2026-11-11)
 .endif
@@ -2874,7 +2889,7 @@ ST_STATUS_TOP = ST_STATUS + $0300 ; The status register again, at the top of the
 StProbeWait:
   stz CF_PROBE_POLLS
   stz CF_PROBE_POLLS+1
-  lda ST_STATUS
+  jsr StStatus
   sta CF_PROBE_STAT             ; The first answer, busy or not
   cmp #>ST_STATUS               ; $8C, as an empty slot reads here...
   bne @StProbePoll
@@ -2882,7 +2897,7 @@ StProbeWait:
   cmp #>ST_STATUS_TOP           ; ...and $8F, as it reads there?
   beq @StProbeTimeout           ; Both: nothing in the slot, so no wait
 @StProbePoll:                   ; 100 cycles a pass, not ready:
-  lda ST_STATUS                 ;  4
+  jsr StStatus                  ; 16
   and #(ST_STATUS_BSY | ST_STATUS_RDY) ; 2  RDY means nothing while BSY is set
   cmp #ST_STATUS_RDY            ;  2
   beq @StProbeReady             ;  2  BSY clear and RDY set
@@ -2897,15 +2912,16 @@ StProbeWait:
   bcs @StProbeTimeout           ;  2
   ldx #CF_PROBE_PAD             ;  2
 @StProbeDelay:
-  dex                           ;  5 x 12 - 1 = 59
+  dex                           ;  5 x 9 - 1 = 44
   bne @StProbeDelay
+  bit ZP                        ;  3
   bit ZP                        ;  3
   bra @StProbePoll              ;  3
 @StProbeTimeout:
   sec                           ; No card answered in time
   rts
 @StProbeReady:
-  lda ST_STATUS
+  jsr StStatus
   and #ST_STATUS_ERR            ; Ready, but reporting an error?
   bne @StProbeTimeout
   clc
@@ -2986,8 +3002,11 @@ StReadSectorImpl:
   ; Read 512 bytes: 2 pages of 256 bytes
   ldy #$00
   ldx #$02                      ; 2 pages
+  .align 8, $EA                 ; A safe address for the read: see StStatus
+  .res 6, $EA
 @StReadPage:
   lda ST_DATA                   ; Read byte from CF
+  .assert (@StReadPage + 2) .mod 8 = <ST_DATA .mod 8, lderror, "StReadSector reads the data register from an unsafe address"
   sta (CF_BUF_PTR),y            ; Store to destination
   iny
   bne @StReadPage               ; Loop for 256 bytes
