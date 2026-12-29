@@ -154,7 +154,7 @@ XMODEM_STARTRETRY   = 60                 ; Retries waiting for initial connect (
 
 ; BIOS Version
 BIOS_VERSION_MAJOR  = 1
-BIOS_VERSION_MINOR  = 8
+BIOS_VERSION_MINOR  = 9
 
 ; NOT user memory, despite the name -- kept only because Wozmon builds its input
 ; buffer on it.  Every byte of $0400-$07FF belongs to something: $0400 is
