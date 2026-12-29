@@ -16,6 +16,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const BAUD = 19200
 const PACE_MS = 2 // between typed characters; an echo takes about 1 ms
+const RAW_MS = 100 // before a raw byte
 const QUIET_MS = 40 // no byte for this long means the machine has stopped printing
 export const HW_TIMEOUT_MS = 20000
 
@@ -75,10 +76,13 @@ export class HardwareMachine {
 
   // A line is typed only once the machine is waiting for one: BASIC looks for
   // Ctrl+C as it runs, and a character typed ahead can be taken by that look.
-  // Raw bytes (`<` in a transcript: Ctrl+C, the answer to FORMAT) go at once.
+  // Raw bytes (`<` in a transcript: Ctrl+C, the answer to FORMAT) wait only as long
+  // as a quick hand would: Ctrl+C within a few ms of RUN stops the program before
+  // its first line has started, and leaves CONT nothing to resume.
   async serialWrite(text) {
     const line = text.endsWith('\r')
     if (line) await this.waitReady()
+    else await sleep(RAW_MS)
     const cursor = this.rx.length
     for (const ch of text) { this.link.write(ch); await sleep(PACE_MS) }
     if (line) { this.stored = /^\s*\d/.test(text); this.lastAt = Date.now() }
