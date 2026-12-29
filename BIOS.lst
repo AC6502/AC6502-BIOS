@@ -4406,22 +4406,55 @@ Current file: BIOS.asm
 001558r 2               
 001558r 2               ; KBEnable — Re-enable both keyboard encoders
 001558r 2               ; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns
-001558r 2               ; the keyboard interrupts back on if KBDisable turned them off. An encoder takes
-001558r 2               ; more than 10 us to put a key out after this, so a flag up by now is a stray edge.
+001558r 2               ; the keyboard interrupts back on if KBDisable turned them off.
+001558r 2               ;
+001558r 2               ; A flag up straight after that is either a stray edge or a key that was waiting
+001558r 2               ; for the port, and dropping it lost keys. A key changes what the port reads; a
+001558r 2               ; stray edge doesn't. Whatever is flagged after the look is left for Irq.
 001558r 2               ; Modifies: Flags, A
 001558r 2               KBEnableQuiet:
-001558r 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
-00155Ar 2  8D 0C 94       sta GPIO_PCR
-00155Dr 2  AD 9D 03       lda KB_IER
-001560r 2  F0 0B          beq @KBEnabled
-001562r 2  8D 0D 94       sta GPIO_IFR                  ; Drop the stray edges
-001565r 2  09 80          ora #GPIO_IER_SET
-001567r 2  8D 0E 94       sta GPIO_IER
-00156Ar 2  9C 9D 03       stz KB_IER
-00156Dr 2               @KBEnabled:
-00156Dr 2  60             rts
-00156Er 2               
-00156Er 1               .segment "CHARS"
+001558r 2  AD 9D 03       lda KB_IER
+00155Br 2  D0 06          bne @KBOurs
+00155Dr 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
+00155Fr 2  8D 0C 94       sta GPIO_PCR
+001562r 2  60             rts
+001563r 2               @KBOurs:
+001563r 2  DA             phx
+001564r 2  5A             phy
+001565r 2  08             php
+001566r 2  78             sei
+001567r 2  AD 01 94       lda GPIO_PORTA                ; The ports as the sticks leave them. Reading
+00156Ar 2  48             pha                           ;   them also drops any edge since KBDisable
+00156Br 2  AD 00 94       lda GPIO_PORTB
+00156Er 2  48             pha
+00156Fr 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
+001571r 2  8D 0C 94       sta GPIO_PCR
+001574r 2               @KBLook:
+001574r 2  20 rr rr       jsr KBLateKey
+001577r 2  90 12          bcc @KBNone
+001579r 2  30 F9          bmi @KBLook                   ; No key code has bit 7 set
+00157Br 2  BA             tsx                           ; $0101,x = port B as it was, $0102,x = port A
+00157Cr 2  C0 01          cpy #1
+00157Er 2  F0 01          beq @KBCompare
+001580r 2  E8             inx
+001581r 2               @KBCompare:
+001581r 2  DD 01 01       cmp $0101,x
+001584r 2  F0 EE          beq @KBLook                   ; The port hasn't changed: a stray edge
+001586r 2  20 rr rr       jsr WriteBufferImpl
+001589r 2  80 E9          bra @KBLook
+00158Br 2               @KBNone:
+00158Br 2  68             pla
+00158Cr 2  68             pla
+00158Dr 2  AD 9D 03       lda KB_IER
+001590r 2  09 80          ora #GPIO_IER_SET
+001592r 2  8D 0E 94       sta GPIO_IER
+001595r 2  9C 9D 03       stz KB_IER
+001598r 2  28             plp
+001599r 2  7A             ply
+00159Ar 2  FA             plx
+00159Br 2  60             rts
+00159Cr 2               
+00159Cr 1               .segment "CHARS"
 000000r 1               .include "Chars.asm"
 000000r 2               ; =============================================================================
 000000r 2               ; CHARS  —  IBM Code Page 437 Character Set (5x8 font, 8x8 cell)

@@ -3983,17 +3983,50 @@ KBLateKey:
 
 ; KBEnable — Re-enable both keyboard encoders
 ; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns
-; the keyboard interrupts back on if KBDisable turned them off. An encoder takes
-; more than 10 us to put a key out after this, so a flag up by now is a stray edge.
+; the keyboard interrupts back on if KBDisable turned them off.
+;
+; A flag up straight after that is either a stray edge or a key that was waiting
+; for the port, and dropping it lost keys. A key changes what the port reads; a
+; stray edge doesn't. Whatever is flagged after the look is left for Irq.
 ; Modifies: Flags, A
 KBEnableQuiet:
+  lda KB_IER
+  bne @KBOurs
   lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
   sta GPIO_PCR
+  rts
+@KBOurs:
+  phx
+  phy
+  php
+  sei
+  lda GPIO_PORTA                ; The ports as the sticks leave them. Reading
+  pha                           ;   them also drops any edge since KBDisable
+  lda GPIO_PORTB
+  pha
+  lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
+  sta GPIO_PCR
+@KBLook:
+  jsr KBLateKey
+  bcc @KBNone
+  bmi @KBLook                   ; No key code has bit 7 set
+  tsx                           ; $0101,x = port B as it was, $0102,x = port A
+  cpy #1
+  beq @KBCompare
+  inx
+@KBCompare:
+  cmp $0101,x
+  beq @KBLook                   ; The port hasn't changed: a stray edge
+  jsr WriteBufferImpl
+  bra @KBLook
+@KBNone:
+  pla
+  pla
   lda KB_IER
-  beq @KBEnabled
-  sta GPIO_IFR                  ; Drop the stray edges
   ora #GPIO_IER_SET
   sta GPIO_IER
   stz KB_IER
-@KBEnabled:
+  plp
+  ply
+  plx
   rts
