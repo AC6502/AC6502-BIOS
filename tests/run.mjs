@@ -357,6 +357,7 @@ async function boot(m, spec) {
     }
     if (!reached) throw new Error('the machine never reached the BASIC prompt on screen')
   }
+  await m.betweenPolls()
   return m.saveState()
 }
 

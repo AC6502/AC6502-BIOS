@@ -20,9 +20,9 @@ mode: basic
 > SETTIME 23,59,59
 > TIME
 ~ ^23:59:59$
-> SETDATE 99,99,12,31
+> SETDATE 39,99,12,31
 > DATE
-~ ^9999-12-31$
+~ ^3999-12-31$
 
 # One past each.
 > SETTIME 24,0,0
@@ -33,6 +33,10 @@ mode: basic
 ~ \?ILLEGAL QUANTITY ERROR
 
 # Months and days count from 1, so 0 is as impossible as 13.
+> SETDATE 40,26,1,1
+~ \?ILLEGAL QUANTITY ERROR
+> SETDATE 99,99,12,31
+~ \?ILLEGAL QUANTITY ERROR
 > SETDATE 20,26,0,1
 ~ \?ILLEGAL QUANTITY ERROR
 > SETDATE 20,26,13,1

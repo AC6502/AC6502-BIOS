@@ -34,6 +34,9 @@ export const DEFAULT_TIMEOUT_MS = 60000
 // space and well clear of anything live at the prompt.
 const SCRATCH = 0x7f00
 
+// The Kernal slot BASIC looks at the input buffer through
+const BUFFER_SIZE = 0xa00c
+
 const hexWord = (n) => `$${n.toString(16).toUpperCase().padStart(4, '0')}`
 
 export class RpcError extends Error {
@@ -340,6 +343,7 @@ export class Machine {
     // the next thing that resumes the machine runs it and falls into whatever
     // bytes happen to follow — which surfaces, confusingly, as an unrelated
     // `BRK AT $7Fxx` several assertions later.
+    await this.betweenPolls()
     const before = await this.regs()
     const returnTo = await this.plantCall(address, { A, X, Y, scratch })
     const result = await this.runTo(returnTo, timeoutMs)
@@ -361,10 +365,31 @@ export class Machine {
   // watchpoint stops the machine first, so the call would report that it never
   // returned. Splitting the two lets the caller decide what stops it.
   async plantCall(address, { A = 0, X = 0, Y = 0, scratch = SCRATCH } = {}) {
-    await this.pause()
+    await this.betweenPolls()
     await this.write(scratch, [0x20, address & 0xff, (address >> 8) & 0xff, 0xea])
     await this.setRegs({ PC: scratch, A, X, Y })
     return scratch + 3
+  }
+
+  // Pause, and if BASIC is waiting for a key, let it reach its next look at the
+  // input buffer. While it waits it blinks the cursor, which takes several
+  // writes to the video card: stopped between two of them, a call into the ROM
+  // would find the card half way through a command.
+  async betweenPolls() {
+    await this.pause()
+    let wait
+    try {
+      wait = await this.resolve('BasReadKey')
+    } catch {
+      return // no symbols, or a ROM without it
+    }
+    const { PC, SP } = await this.regs()
+    // Already there, or in RAM: a stub, or a program
+    if (PC === BUFFER_SIZE || PC < 0xa000 || SP > 0xfd) return
+    const stack = await this.read(0x0100 + SP + 1, Math.min(8, 0xff - SP))
+    const waiting = (PC >= wait && PC < wait + 0x40) ||
+      [...stack].some((lo, i) => { const to = lo | (stack[i + 1] << 8); return to >= wait && to < wait + 0x40 })
+    if (waiting) await this.runTo(BUFFER_SIZE, 1000)
   }
 
   // ---- video and HID -----------------------------------------------------

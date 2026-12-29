@@ -14,5 +14,6 @@ export async function run(m) {
   const screen = await awaitScreen(m, (s) => s.some((l) => l.startsWith('STAT ')), 'the answer')
   const line = screen.find((l) => l.startsWith('STAT '))
   m.assertEqual(line.trim(), `STAT 172 ${fw} ${caps}`, `VSTAT(4); VSTAT(5); VSTAT(6):\n${render(screen)}`)
+  await m.betweenPolls() // the cursor looks at STAT3 while BASIC waits for a key
   m.assertByte((await m.videoRegisters())[0x0f], 0, 'STATSEL_A after VSTAT')
 }

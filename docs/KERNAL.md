@@ -93,6 +93,7 @@ The video variables, after `NV_ID`:
 | `$0396–$0397` | `VDP_L0CTRL_SHADOW`, `VDP_L1CTRL_SHADOW` | What was last written to the write-only `L0CTRL`/`L1CTRL` |
 | `$0398–$039B` | `VDP_P0`–`VDP_P3` | Parameters for `VdpSprite` and `VdpSetScroll` |
 | `$039C` | `VID_BORDER` | The border the console shows, register 7's low nibble; `$0F` from `KernalInit` |
+| `$039D` | `KB_IER` | The keyboard interrupts `KBDisable` turned off, for `KBEnable` |
 
 ## Keyboard
 
@@ -109,9 +110,11 @@ Bit:  7   6   5   4   3   2   1   0
 
 The joysticks share the VIA's two ports with the keyboard encoders, so a read cannot happen until the encoders let go of the lines. Each read therefore runs a fixed sequence:
 
-1. `KBDisable` (`$A099`) raises `CB2`/`CA2` to tell both encoders to release the ports, then busy-waits ~200 µs so they have time to go high-impedance.
+1. `KBDisable` (`$A099`) turns the keyboard's two interrupts off, raises `CB2`/`CA2` to tell both encoders to release the ports, then busy-waits ~200 µs so they have time to go high-impedance.
 2. The 6502 reads the raw port directly — `GPIO_PORTB` for joystick 1, `GPIO_PORTA` for joystick 2.
-3. `KBEnable` (`$A09C`) lowers `CB2`/`CA2` to hand the ports back to the encoders.
+3. `KBEnable` (`$A09C`) lowers `CB2`/`CA2` to hand the ports back to the encoders, and turns those interrupts on again.
+
+The interrupts are off because on a machine with no encoder nothing drives `CA1` and `CB1`, and moving `CA2` and `CB2` beside them made edges that arrived as keys. A key an encoder sends just as it is asked to let go is still put in the input buffer. A program that polls the interrupt flags with these interrupts off finds them off afterwards.
 
 The keyboard is briefly offline for the duration — roughly 200 µs per read — but the encoders buffer PS/2 and matrix keystrokes across the gap and resume their scan where they left off, so nothing is dropped. Because both ports are released together, both sticks can be read in a single disable/enable window: a caller that wants both at once should bracket two raw reads with its own `KBDisable`/`KBEnable` rather than paying the settle twice. This is exactly what `JOY()` in BASIC does, one stick at a time.
 
@@ -222,7 +225,7 @@ A SID chip provides audio output. The `Beep` Kernal routine plays a ~475 Hz tone
 | `$0000–$00FF` | 256B | Zero page (Kernal + BASIC workspace) |
 | `$0100–$01FF` | 256B | CPU stack — and therefore BASIC's `GOSUB` and `FOR` frames, which are pushed onto it |
 | `$0200–$02FF` | 256B | Keyboard input ring buffer |
-| `$0300–$03FF` | 256B | Kernal variables (vectors, cursor, `HW_PRESENT`, `CF_DISK`, `BOOT_VECTOR`, RTC, FS state including `FS_IO_ADDR`, the CF probe's `CF_PROBE_POLLS` and `CF_PROBE_STAT` at `$0376–$0378`, the serial mirror's `MIRROR_STALL` at `$0379`, BASIC runtime, `NV_ID` at `$0390`, the video variables at `$0391–$039C`; `$039D–$03FF` unassigned) |
+| `$0300–$03FF` | 256B | Kernal variables (vectors, cursor, `HW_PRESENT`, `CF_DISK`, `BOOT_VECTOR`, RTC, FS state including `FS_IO_ADDR`, the CF probe's `CF_PROBE_POLLS` and `CF_PROBE_STAT` at `$0376–$0378`, the serial mirror's `MIRROR_STALL` at `$0379`, BASIC runtime, `NV_ID` at `$0390`, the video variables at `$0391–$039C`, `KB_IER` at `$039D`, the cursor's at `$0320–$0323`; `$039E–$03FF` unassigned) |
 | `$0400–$04FF` | 256B | `BAS_LINBUF` — the raw input line, as typed |
 | `$0500–$05FF` | 256B | `BAS_TOKBUF` — tokenizing scratch |
 | `$0600–$07FF` | 512B | `FS_SECTOR_BUF` — CompactFlash sector buffer, overwritten by **any** filesystem call (`LOAD`, `SAVE`, `DIR`, `DEL`, `BLOAD`, `BSAVE`, `FORMAT`) |

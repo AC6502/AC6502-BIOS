@@ -768,13 +768,99 @@ BasReadLine:
 ;   B a s R e a d K e y
 ; =============================================================================
 ; Spin until a key is available in the input buffer; return it in A
-; (no echo).
+; (no echo).  The cursor blinks meanwhile, and is gone again before this
+; returns, so nothing that prints ever meets it.
+;
+; It is first drawn at the next vertical blanking rather than at once, so a
+; paste, whose keys come faster than that, is hardly slowed by it.
+; Preserves: X, Y
 ; =============================================================================
 BasReadKey:
+        phx
+        phy
+        stz     CUR_ON
+        stz     CUR_BLANK
+        lda     #1
+        sta     CUR_FRAMES
 @Wait:
         jsr     BufferSize
-        beq     @Wait
+        bne     @Key
+        jsr     CursorTick
+        bra     @Wait
+@Key:
+        bit     CUR_ON
+        bpl     @Hidden
+        jsr     CursorFlip
+@Hidden:
+        ply
+        plx
         jmp     ReadBuffer              ; tail-call: returns A=byte
+
+; =============================================================================
+;   C u r s o r T i c k  /  C u r s o r F l i p
+; =============================================================================
+; CursorTick counts the card's pictures, and flips the cursor every CUR_RATE of
+; them: half a second at 60 Hz, whatever the CPU's clock.  It does nothing
+; unless the Text console is up, untouched, and the console being typed at.  It
+; looks at STAT3 as WaitVBlank does, so STAT0's flags stay as they were.
+;
+; CursorFlip exchanges the two colors of the cell the next character goes in,
+; or puts them back.  The character itself is never written.
+; Clobbers: A, X, Y
+; =============================================================================
+CUR_RATE = 30
+
+CursorTick:
+        lda     VID_MODE
+        cmp     #$01
+        bne     CursorNone
+        lda     IO_MODE
+        lsr     a                       ; bit 0: serial console
+        bcs     CursorNone
+        lda     #$03
+        jsr     VdpReadStat
+        and     #$01                    ; vertical blanking
+        cmp     CUR_BLANK
+        beq     CursorNone
+        sta     CUR_BLANK
+        lsr     a
+        bcc     CursorNone              ; that was the end of one
+        dec     CUR_FRAMES
+        bne     CursorNone
+        lda     #CUR_RATE
+        sta     CUR_FRAMES
+
+CursorFlip:
+        lda     CUR_ON
+        eor     #$80
+        sta     CUR_ON
+        bmi     @Draw
+        jsr     CursorCell
+        lda     CUR_ATTR
+        jmp     VdpPoke
+@Draw:
+        jsr     CursorCell
+        jsr     VdpPeek
+        sta     CUR_ATTR
+        asl     a                       ; exchange the nibbles
+        adc     #$80
+        rol     a
+        asl     a
+        adc     #$80
+        rol     a
+        pha
+        jsr     CursorCell
+        pla
+        jmp     VdpPoke
+
+; X/Y = the VRAM address of the attribute at the print position
+CursorCell:
+        ldx     VID_CURSOR_ADDR
+        lda     VID_CURSOR_ADDR+1
+        ora     #$04
+        tay
+CursorNone:
+        rts
 
 ; =============================================================================
 ;   B a s P r o c e s s L i n e
@@ -8657,7 +8743,7 @@ BasCmdSettime:
 BasCmdSetdate:
         lda     #HW_RTC
         jsr     ReqHw
-        lda     #100                    ; century 0-99, as two BCD digits
+        lda     #40                     ; century 0-39: the clock keeps six bits (issue #8)
         jsr     GetByteLim
         stx     RTC_BUF_CENT
         lda     #100                    ; year 0-99

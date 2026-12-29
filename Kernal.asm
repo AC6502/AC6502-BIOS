@@ -1067,12 +1067,12 @@ ProgramEnd:
   rts
 
   ; --- 2. No count: walk the line chain to the $0000 end marker ---
+  ; After a power-on this is reading whatever the RAM came up holding, which is
+  ; often runs of $00 and $FF: a chain that only had to climb and end in a zero
+  ; byte was found there, and BASIC took 1 KB of it for a program (issue #7).  So
+  ; every line has to be one BASIC could have stored: some text, a $00 within
+  ; the page, and a next-pointer to the byte straight after that $00.
 @PeWalk:
-  lda PROGRAM_START + 1         ; High byte of the first next-pointer: a real
-  cmp #>PROGRAM_START           ;   program's lines all live in [$0800, $8000)
-  bcc @PeEmpty
-  cmp #>MEMORY_TOP
-  bcs @PeEmpty
   lda #<PROGRAM_START
   sta PE_PTR
   lda #>PROGRAM_START
@@ -1080,26 +1080,37 @@ ProgramEnd:
 @PeWalkLoop:
   ldy #1
   lda (PE_PTR),y                ; Next-pointer high byte
-  beq @PeWalkDone               ; 0 → end marker reached
-  cmp #>MEMORY_TOP              ; Out of range → not a real program
-  bcs @PeEmpty
-  sta PE_NEXT + 1
-  dey
-  lda (PE_PTR),y                ; Next-pointer low byte
+  beq @PeMarker                 ; 0 → this should be the end marker
+  ldy #4                        ; Past the pointer and the line number
+  lda (PE_PTR),y
+  beq @PeEmpty                  ; No text: BASIC deletes such a line
+@PeText:
+  iny
+  beq @PeEmpty                  ; No end within the page
+  lda (PE_PTR),y
+  bne @PeText
+  tya                           ; The next line starts one past the $00
+  sec
+  adc PE_PTR
   sta PE_NEXT
-  ; Lines are stored in strictly ascending address order.  If the next-pointer
-  ; does not advance upward we are walking random power-up RAM, which would
-  ; otherwise loop forever — bail out and install an empty program.
-  lda PE_PTR
-  cmp PE_NEXT
   lda PE_PTR + 1
-  sbc PE_NEXT + 1
-  bcs @PeEmpty                  ; current >= candidate → invalid chain
-  lda PE_NEXT                   ; Advance to the next line
-  sta PE_PTR
+  adc #0
+  sta PE_NEXT + 1
+  cmp #>MEMORY_TOP              ; Runs out of RAM → not a program
+  bcs @PeEmpty
+  ldy #1
+  cmp (PE_PTR),y                ; Is that where the line says it is?
+  bne @PeEmpty
+  lda PE_NEXT
+  cmp (PE_PTR)
+  bne @PeEmpty
+  sta PE_PTR                    ; Advance to the next line
   lda PE_NEXT + 1
   sta PE_PTR + 1
   bra @PeWalkLoop
+@PeMarker:
+  lda (PE_PTR)                  ; The end marker is $00 $00, both bytes
+  bne @PeEmpty
 @PeWalkDone:
   clc                           ; PE_PTR is on the end marker; end = PE_PTR + 2
   lda PE_PTR
@@ -1164,10 +1175,9 @@ Reset:
 ; CB1 and CA1 falling-edge IRQs enabled
 ; Modifies: Flags, A
 InitKBImpl:
-  lda #$00                      ; Port B all inputs (matrix keyboard data bus)
-  sta GPIO_DDRB
-  lda #$00                      ; Port A all inputs (PS/2 keyboard data bus)
-  sta GPIO_DDRA
+  stz GPIO_DDRB                 ; Port B all inputs (matrix keyboard data bus)
+  stz GPIO_DDRA                 ; Port A all inputs (PS/2 keyboard data bus)
+  stz KB_IER                    ; KBDisable has turned nothing off
   ; PCR: CB2 low + CB1 neg + CA2 low + CA1 neg
   lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
   sta GPIO_PCR
@@ -1812,26 +1822,108 @@ KB_SETTLE_COUNT = 50
 ; Sets CB2/CA2 high, then busy-waits so the encoder firmware has time to let go of
 ; both ports before the caller reads them. Self-contained cycle loop — deliberately
 ; not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers.
+;
+; With no encoder fitted, nothing drives CA1 and CB1, and they pick up edges from
+; CA2 and CB2 moving beside them. Each edge was a keyboard interrupt, and put the
+; port in the input buffer as a key (issue #6). So those two interrupts are off
+; from here to KBEnable, which drops whatever was flagged in between.
+;
+; A real key can still be strobed in the few cycles around the request, with its
+; interrupt now off. The encoder leaves that code on the port for 110 us, so it is
+; picked up here instead. It is told from a stray edge by waiting: an encoder lets
+; its code go, but with none fitted the port reads the same before and after.
+; A caller that polls the flags with the interrupts off is left to it.
 ; Modifies: Flags, A
 KBDisableImpl:
+  phx
+  phy
+  ldy #0                        ; Y = port the late key is on: 0 none, 1 = B, 2 = A
+  lda HW_PRESENT
+  and #HW_GPIO
+  beq @KBRelease                ; No VIA: these addresses are open bus
+  php
+  sei
+  lda GPIO_IER
+  and #(GPIO_INT_CB1 | GPIO_INT_CA1)
+  beq @KBOff
+  tsb KB_IER                    ; What KBEnable has to turn on again
+  sta GPIO_IER                  ; Bit 7 is clear: turns the named bits off
+  jsr KBLateKey                 ; Strobed before the request: the code is still there
+  bcc @KBOff
+  bmi @KBOff                    ; No key code has bit 7 set
+  jsr WriteBufferImpl
+@KBOff:
+  ldy #0
+  plp
+@KBRelease:
   lda #(GPIO_PCR_CB2_HI | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_HI | GPIO_PCR_CA1_NEG)
   sta GPIO_PCR                  ; Tell both encoders to release the ports
-  txa
-  pha                           ; Preserve X so the contract stays "Modifies: Flags, A"
-  ldx #KB_SETTLE_COUNT
+  lda HW_PRESENT
+  and #HW_GPIO
+  beq @KBWait
+  lda KB_IER
+  beq @KBWait                   ; The interrupts weren't on: not ours to watch
+  jsr KBLateKey                 ; Strobed as the request went out?
+  tax                           ; X = its code
+@KBWait:
+  lda #KB_SETTLE_COUNT
 @KBSettle:
-  dex
+  dec a
   bne @KBSettle                 ; Give the encoders time to go high-impedance
-  pla
-  tax
+  tya
+  beq @KBDone                   ; No key
+  txa
+  bmi @KBDone
+  dey
+  cmp GPIO_PORTB,y              ; Y = 0 port B, 1 port A
+  beq @KBDone                   ; Still there: no encoder put it there
+  php
+  sei
+  jsr WriteBufferImpl
+  plp
+@KBDone:
+  ply
+  plx
+  rts
+
+; KBLateKey — Take a key whose strobe is flagged but whose interrupt is off
+; Output: carry set if there was one, A = its code (N from it), Y = 1 port B, 2 port A;
+;   carry clear and Y = 0 if not
+; Modifies: Flags, A, Y
+KBLateKey:
+  ldy #0
+  lda GPIO_IFR
+  bit #GPIO_INT_CB1
+  bne @KBLateB
+  and #GPIO_INT_CA1
+  clc
+  beq @KBLateDone
+  ldy #2
+  sec
+  lda GPIO_PORTA                ; Also clears the flag
+  rts
+@KBLateB:
+  iny
+  sec
+  lda GPIO_PORTB
+@KBLateDone:
   rts
 
 ; KBEnable — Re-enable both keyboard encoders
-; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder)
+; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns
+; the keyboard interrupts back on if KBDisable turned them off. An encoder takes
+; more than 10 us to put a key out after this, so a flag up by now is a stray edge.
 ; Modifies: Flags, A
 KBEnableImpl:
   lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
   sta GPIO_PCR
+  lda KB_IER
+  beq @KBEnabled
+  sta GPIO_IFR                  ; Drop the stray edges
+  ora #GPIO_IER_SET
+  sta GPIO_IER
+  stz KB_IER
+@KBEnabled:
   rts
 
 ; ReadJoystick1 — Read joystick 1 on Port B

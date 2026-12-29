@@ -89,7 +89,12 @@ XFER_IO_SAVE        := $0319             ; Saved IO_MODE before switching to ser
 BAS_DATAPTR         := $031A             ; $031A-$031B - DATA read position (2 bytes)
 BAS_STOPLINE        := $031C             ; $031C-$031D - Saved BAS_CURLINE for CONT (2 bytes)
 BAS_STOPTXT         := $031E             ; $031E-$031F - Saved BAS_TXTPTR for CONT (2 bytes)
-; $0320-$0347 unassigned (1.x's SCROLL_BUF; the console scrolls in hardware)
+; BASIC's cursor ($0320-$0323; 1.x has its SCROLL_BUF here)
+CUR_ON              := $0320             ; b7 set = the cursor is drawn
+CUR_ATTR            := $0321             ; The attribute byte of the cell under it
+CUR_FRAMES          := $0322             ; Pictures until it is next drawn or taken away
+CUR_BLANK           := $0323             ; STAT3 b0, vertical blanking, as last seen
+; $0324-$0347 unassigned
 ; Filesystem temp vars ($0348+)
 FS_START_SEC        := $0348             ; $0348-$0349 - File start sector (2 bytes)
 FS_FILE_SIZE        := $034A             ; $034A-$034B - File size in bytes (2 bytes)
@@ -131,6 +136,8 @@ PRG_IMAGE_END       := $038E             ; $038E-$038F - End address of a progra
 
 ; Kernal NVRAM save-slot variables ($0390-$03FF)
 NV_ID               := $0390             ; Owner ID input for NvWrite ($00 is refused — that is NvErase)
+KB_IER              := $039D             ; The keyboard interrupts KBDisable turned off (IER bits CB1, CA1), for
+                                         ;   KBEnable to turn on again; 0 between the two calls' uses
 
 ; Kernal video variables ($0391-$039C)
 VID_PEN             := $0391             ; Attribute byte for new output, fg<<4 | bg ($1F from KernalInit)

@@ -25,17 +25,13 @@
 // that was asked for. color-writes-register-7-once is the same claim for a
 // console already up.
 
-import { awaitScreen, render } from '../lib/video.mjs'
+import { awaitScreen } from '../lib/video.mjs'
 import { vram, ATTRIBUTES, NAME_TABLE_SIZE, VID_MODE } from '../lib/cells.mjs'
-import { valueWritten } from '../lib/writes.mjs'
+import { registerSevenWrites } from '../lib/color.mjs'
 
 export const name = 'COLOR on a console that is not up yet shows only the border it was given'
 export const profile = 'video'
 
-const VC_REG = 0x9c01
-const SELECT_COLOR = 0x80 | 0x07
-const STEP = 200000
-const LIMIT = 4000
 const CPS = 400
 
 // COLOR 2,5,12 on a console that has not been brought up: register 7 must never
@@ -56,57 +52,15 @@ const list = (values) => `[${values.map(hex).join(', ')}]`
 // byte, then $80 | register — and the Kernal only ever writes them whole, so the
 // case checks nothing is written at the idle prompt first and the pairs line up
 // from the first write.
-async function registerSevenWrites(m) {
+async function writesOf(m) {
   await m.start()
   await m.type(LINE, CPS)
   await awaitScreen(m, (screen) => screen.join('').includes(LINE), `the echo of ${LINE}`)
-  await m.clearBreaks()
-  await m.watch(VC_REG, 'write')
-  try {
-    const idle = await m.waitFor({ cycles: STEP, stopped: true, run: 'turbo', timeoutMs: 30000 })
-    m.assert(
-      idle.stop?.kind !== 'watchpoint',
-      'something wrote port A at the idle prompt, so the command pairs cannot be lined up',
-    )
-
-    await m.type('\r', CPS)
-    const bytes = []
-    let first = true
-    let quiet = 0
-    for (;;) {
-      // The first wait does not pass `run`: the machine is already running and
-      // may have stopped on a write before this call arrives, and a `run` would
-      // resume straight past it. After that, every wait resumes.
-      const wait = { cycles: STEP, stopped: true, timeoutMs: 30000 }
-      const result = await m.waitFor(first ? wait : { ...wait, run: 'turbo' })
-      first = false
-      if (result.stop?.kind === 'watchpoint') {
-        bytes.push(await valueWritten(m, await m.regs(), result.stop.address))
-        m.assert(bytes.length < LIMIT, `more than ${LIMIT} command writes, and still going`)
-        continue
-      }
-      // A whole step with no command written: the statement is over if the
-      // marker is on the screen. The bring-up clears the screen, so the only
-      // thing left on it is the marker the line ends with.
-      await m.pause()
-      const screen = await m.screenText()
-      if (screen.some((line) => line.includes('@') && !line.includes('CHR$'))) break
-      if (++quiet === 24) m.fail(`${LINE} never printed its marker:\n${render(screen)}`)
-    }
-
-    m.assert(bytes.length % 2 === 0, `${bytes.length} command writes, an odd number`)
-    const color = []
-    for (let i = 0; i < bytes.length; i += 2) {
-      if (bytes[i + 1] === SELECT_COLOR) color.push(bytes[i])
-    }
-    return color
-  } finally {
-    await m.clearBreaks()
-  }
+  return registerSevenWrites(m, LINE)
 }
 
 export async function run(m) {
-  const color = await registerSevenWrites(m)
+  const color = await writesOf(m)
   m.assert(color.length > 0, 'COLOR 2,5,12 never wrote register 7')
   m.assert(
     color.every((value) => value === COLOR),

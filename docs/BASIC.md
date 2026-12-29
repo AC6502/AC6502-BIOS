@@ -11,6 +11,10 @@ A full interactive floating-point BASIC interpreter is included, with a feature 
 
 > **Numeric range:** ~±1.7 × 10³⁸, **nine significant digits** (`PRINT 1 / 3` gives ` .333333333`, `PRINT SQR(2)` gives ` 1.41421356`). Numbers print with a leading-space sign convention (positive numbers prefixed by a space, negative by `-`). Boolean expressions evaluate to `-1` (true) or `0` (false).
 
+## The cursor
+
+While BASIC waits for you to type, at the prompt or at `INPUT`, a block blinks where the next character will go: that cell, with its two colors exchanged. The video card's pictures time it, so it blinks once a second at any clock. It shows on the Text console only: not on a serial console, and not in `SCREEN 1`–`3`. There is no screen editor: to change a line, type it again.
+
 ## Statements and functions
 
 ### Core Statements
@@ -113,14 +117,14 @@ When a program stops — `END`, `STOP`, an error, Ctrl+C, or running off its las
 
 | Command | Effect |
 |---------|--------|
-| `SOUND <voice>, <freq>, <dur>` | Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0 |
+| `SOUND <voice>, <freq>, <dur>` | Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. `<dur>` is for a 1 MHz clock: at 2 MHz it is half as long, and the note an octave higher. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0 |
 | `VOL <n>` | Set SID master volume (0–15) |
 
 ### Timing & I/O
 
 | Command | Effect |
 |---------|--------|
-| `PAUSE <n>` | Pause for `n` centiseconds (~10 ms each) |
+| `PAUSE <n>` | Pause for `n` centiseconds (~10 ms each). That is for a 1 MHz clock: at 2 MHz it is half as long |
 | `WAIT <addr>, <mask>` | Spin until `(addr) AND mask` is non-zero; Ctrl+C aborts |
 
 ### Time & Date
@@ -130,7 +134,7 @@ When a program stops — `END`, `STOP`, an error, Ctrl+C, or running off its las
 | `TIME` | Print current RTC time as `HH:MM:SS` |
 | `DATE` | Print current RTC date as `CCYY-MM-DD` |
 | `SETTIME <hh>, <mm>, <ss>` | Set the RTC time |
-| `SETDATE <cc>, <yy>, <mm>, <dd>` | Set the RTC date |
+| `SETDATE <cc>, <yy>, <mm>, <dd>` | Set the RTC date. `<cc>` is the century, 0–39, which is all the clock holds: `SETDATE 20, 26, 12, 29` |
 | `NVRAM <addr>, <value>` | Write a byte to RTC NVRAM at address 0–255 |
 | `NVSAVE <slot>, <id>, <addr>` | Save the 14 bytes at `addr` in save slot 0–15 as owner `id` 1–255 (see [NVRAM Save Slots](KERNAL.md#nvram-save-slots)) |
 | `NVLOAD <slot>, <addr>` | Copy a valid slot's 14 bytes to `addr`; `?LOAD ERROR`, copying nothing, if the slot is free or damaged |
