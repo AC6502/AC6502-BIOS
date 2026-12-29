@@ -52,11 +52,12 @@ concurrency:
 # the machine's keyboard does; nothing the suite types is held.
 # v3.7.2 names the video card AC6502-PICOVDP and the moved repositories;
 # nothing the suite runs changed. v3.8.0 changes nothing here either; the pin
-# follows main's.
+# follows main's. v3.9.0 bundles 1.9, and its clock card keeps centuries 0-39
+# only, as the real one does.
 env:
   CC65_REF: 0fca83500b1a32fa1758bf2484562a00381f5642
   EMULATOR_REPO: AC6502/AC6502-EMULATOR
-  EMULATOR_REF: v3.8.1
+  EMULATOR_REF: v3.9.0
 
 jobs:
   test:
