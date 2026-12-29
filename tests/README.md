@@ -75,6 +75,10 @@ BASIC's prompt. Tier 3 needs the emulator's debugger, so it stays there.
   and what is compared came through the video console.
 - **A case must set up what it reads.** The emulator starts from cleared RAM; a
   machine has whatever the case before left there.
+- **It skips what the machine can't run,** and lists it: the cases that need a card
+  `HW_PRESENT` doesn't show.
+- **`hardware-joy.mjs` counts false keys from `JOY()`,** on a machine with a 65C22 and
+  no keyboard encoder. The emulator has no floating inputs to show them.
 - **Two cases need 1 MHz,** because `PAUSE` counts CPU cycles. At 2 MHz they are
   skipped and listed.
 

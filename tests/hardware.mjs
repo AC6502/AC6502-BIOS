@@ -5,6 +5,7 @@
 //   tests/hardware.mjs --erase                  every case it can run
 //   tests/hardware.mjs --filter gosub           the cases whose id matches
 //   tests/hardware.mjs --emulator [--freq 2]    the same run on the emulator
+//   tests/hardware.mjs --emulator --serial      ...with no video card
 //   tests/hardware.mjs --list                   print the cases and stop
 //
 // It runs Tiers 1 and 2 as they are written (see README.md); Tier 3 needs the
@@ -38,16 +39,16 @@ const PREPARE = {
 const ONE_MHZ = new Set(['console/settime-and-setdate-round-trip', 'console/time-and-date-report-the-clock'])
 
 // Cases that count to a big number: up to 80 s at 1 MHz
-const SLOW = new Set(['console/cont-resumes-inside-a-loop-and-a-subroutine'])
+const SLOW = new Set(['console/cont-resumes-inside-a-loop-and-a-subroutine', 'console/ctrl-c-breaks-and-cont-resumes'])
 
 const options = { filter: null, log: null, freq: '1' }
 const argv = process.argv.slice(2)
 for (let i = 0; i < argv.length; i++) {
   const arg = argv[i]
-  if (arg === '--erase' || arg === '--emulator' || arg === '--list') options[arg.slice(2)] = true
+  if (arg === '--erase' || arg === '--emulator' || arg === '--serial' || arg === '--list') options[arg.slice(2)] = true
   else if (arg === '--filter' || arg === '--log' || arg === '--freq') options[arg.slice(2)] = argv[++i]
   else {
-    console.log('usage: tests/hardware.mjs [--erase] [--filter PATTERN] [--log FILE] [--list] [--emulator [--freq 1|2]]')
+    console.log('usage: tests/hardware.mjs [--erase] [--filter PATTERN] [--log FILE] [--list] [--emulator [--freq 1|2] [--serial]]')
     process.exit(arg === '--help' || arg === '-h' ? 0 : 2)
   }
 }
@@ -67,10 +68,12 @@ function load(tier, suffix, parse, start) {
       selftest,
       storage: !hw.includes('-cf') && /\b(?:B?SAVE|B?LOAD|DIR|DEL|FORMAT)\b/.test(typed),
       clock: !hw.includes('-rtc') && /\b(?:NV[A-Z]+|SETTIME|SETDATE)\b/.test(typed + (PREPARE[id] ?? '')),
+      ram: !hw.includes('-ram') && /\bBANK\b/.test(typed),
       vdp: /\b(?:SCREEN|VPOKE|VREG|PALETTE|SPRITE|SCROLL|LAYER)\b/.test(typed),
       run: (m) => start(m, parsed, { ...d, timeoutMs }),
     }
     if (d.profile && d.profile !== 'serial') c.skip = `needs the ${d.profile} profile's machine`
+    else if (d.mode && d.mode !== 'basic') c.skip = `runs in the ${d.mode}, not BASIC`
     else if (/-serial|-all/.test(hw)) c.skip = 'takes the serial card away'
     else if ((c.storage || c.clock) && !options.erase) {
       c.skip = `writes to ${c.storage ? 'storage' : 'the clock card'}: needs --erase`
@@ -94,7 +97,7 @@ if (options.list) {
 async function emulatorLink() {
   const machine = await Machine.launch({
     rom: join(dirname(TESTS), 'BIOS.bin'),
-    args: ['--console', 'video', '--vdp', 'picovdp', '--freq', options.freq],
+    args: ['--console', options.serial ? 'serial' : 'video', '--vdp', 'picovdp', '--freq', options.freq],
   })
   await machine.start('realtime')
   await new Promise((r) => setTimeout(r, 2500))
@@ -152,6 +155,10 @@ try {
   await type('PAUSE 200')
   const mhz = Date.now() - paused < 1500 ? 2 : 1
   if (mhz !== 1) for (const c of cases) if (ONE_MHZ.has(c.id)) c.skip ??= 'times PAUSE against the clock: needs 1 MHz'
+  // A machine without a card can't run the cases that use it
+  for (const [what, bit, card] of [['storage', HW_BITS.cf, 'storage card'], ['clock', HW_BITS.rtc, 'clock card'], ['ram', HW_BITS['ram-l'], 'RAM card']]) {
+    if (!(present & bit)) for (const c of cases) if (c[what]) c.skip ??= `needs a ${card}`
+  }
   console.log(`${m.link.name}: ${mhz} MHz, HW_PRESENT $${present.toString(16).toUpperCase()}, reset vector ${vector}\n`)
   log({ at: new Date().toISOString(), link: m.link.name, mhz, present, vector })
 
@@ -182,7 +189,7 @@ try {
 
     // Leave the next case the machine this one started with
     if (!result.ok && !(await m.recover())) throw new Error(`the machine stopped answering after ${c.id}`)
-    if (c.vdp) await type('SCREEN 0')
+    if (c.vdp && present & HW_BITS.video) await type('SCREEN 0')
     if (c.hw) await type(`POKE ${HW_PRESENT},${present}`)
     if (c.storage) await type('DISK 0')
   }
