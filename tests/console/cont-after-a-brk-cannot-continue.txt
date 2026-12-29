@@ -10,7 +10,7 @@ name: CONT after a BRK raises CAN'T CONTINUE, as after an error
 mode: basic
 
 > 10 STOP
-> 20 POKE 2304,0 : SYS 2304
+> 20 POKE 2304,0 : POKE 2305,0 : SYS 2304
 > 30 PRINT "RESUMED"
 > RUN
 ~ ^BREAK IN 10
