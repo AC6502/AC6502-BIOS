@@ -41,6 +41,32 @@ pattern must not be satisfiable by a prefix of the answer.** `/^ \d+$/` after
 two digits, and on a fast host it never is. Wait for the prompt that closes the
 response and assert against what came back.
 
+## On a real machine
+
+```sh
+tests/hardware.mjs --erase                 # every case it can run
+tests/hardware.mjs --filter gosub          # some of them
+tests/hardware.mjs --emulator --freq 2     # the same run on the emulator
+```
+
+`hardware.mjs` types the Tier 1 and Tier 2 cases, as they are written, at a real
+machine over its serial port. The machine needs a serial card, and has to be at
+BASIC's prompt. Tier 3 needs the emulator's debugger, so it stays there.
+
+- **It erases.** With `--erase` it writes to disks 0, 1 and 7 of whatever medium
+  is in, to the clock card's memory and to the clock. Without it, those cases are
+  skipped and listed.
+- **It turns the serial mirror on,** so each case shows on the screen as it runs,
+  and what is compared came through the video console.
+- **A case must set up what it reads.** The emulator starts from cleared RAM; a
+  machine has whatever the case before left there.
+- **It skips what the machine can't run,** and lists it: the cases that need a card
+  `HW_PRESENT` doesn't show.
+- **`hardware-joy.mjs` counts false keys from `JOY()`,** on a machine with a 65C22 and
+  no keyboard encoder. The emulator has no floating inputs to show them.
+- **Two cases need 1 MHz,** because `PAUSE` counts CPU cycles. At 2 MHz they are
+  skipped and listed.
+
 ## Fixtures
 
 Every profile has a CompactFlash card — the emulator always fits one — but the
