@@ -136,6 +136,8 @@ PRG_IMAGE_END       := $038E             ; $038E-$038F - End address of a progra
 
 ; Kernal NVRAM save-slot variables ($0390-$03FF)
 NV_ID               := $0390             ; Owner ID input for NvWrite ($00 is refused — that is NvErase)
+KB_IER              := $039D             ; The keyboard interrupts KBDisable turned off (IER bits CB1, CA1), for
+                                         ;   KBEnable to turn on again; 0 between the two calls' uses
 
 FS_SECTOR_BUF       := $0600             ; $0600-$07FF - 512-byte sector buffer (overlaps BAS_TOKBUF/BAS_STRBUF)
 

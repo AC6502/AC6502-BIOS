@@ -171,6 +171,8 @@ Current file: BIOS.asm
 000000r 2               
 000000r 2               ; Kernal NVRAM save-slot variables ($0390-$03FF)
 000000r 2               NV_ID               := $0390             ; Owner ID input for NvWrite ($00 is refused — that is NvErase)
+000000r 2               KB_IER              := $039D             ; The keyboard interrupts KBDisable turned off (IER bits CB1, CA1), for
+000000r 2                                                        ;   KBEnable to turn on again; 0 between the two calls' uses
 000000r 2               
 000000r 2               FS_SECTOR_BUF       := $0600             ; $0600-$07FF - 512-byte sector buffer (overlaps BAS_TOKBUF/BAS_STRBUF)
 000000r 2               
@@ -420,8 +422,8 @@ Current file: BIOS.asm
 000000r 2               
 000000r 2               ; Padding that holds 1.6's frozen routine addresses: every Kernal routine keeps
 000000r 2               ; the address 1.6 gave it, so the frozen 6502.inc and everything written against
-000000r 2               ; it stay valid. The six .assert lines further down check it at link time; when
-000000r 2               ; the code between them changes size, adjust these six numbers and nothing else.
+000000r 2               ; it stay valid. The .assert lines further down check it at link time; when
+000000r 2               ; the code between them changes size, adjust these numbers and nothing else.
 000000r 2               ; New routines go at the very end of the Kernal, past the vectors, for the same
 000000r 2               ; reason: nothing above them may move.
 000000r 2               PAD_W  = 5                      ; Before ReadBufferImpl    ($A51E)
@@ -429,6 +431,8 @@ Current file: BIOS.asm
 000000r 2               PAD_A2 = 3                      ; Before SerialChroutImpl  ($A561)
 000000r 2               PAD_B  = 8                      ; Before SidPlayNoteImpl   ($A586)
 000000r 2               PAD_S  = 47                     ; ProbeSID's 1.6 bytes      ($A9FC)
+000000r 2               PAD_P  = 77                     ; ProgramEnd's walk        ($A442)
+000000r 2               PAD_K  = 12                     ; KBDisable's 1.6 bytes     ($A68F)
 000000r 2               PAD_C  = 2                      ; Before NmiVec            ($B329)
 000000r 2               
 000000r 2               ; === Kernal Jump Table ($A000-$A0FF) ===
@@ -1066,58 +1070,16 @@ Current file: BIOS.asm
 0003F0r 2  7A             ply
 0003F1r 2  60             rts
 0003F2r 2               
-0003F2r 2                 ; --- 2. No count: walk the line chain to the $0000 end marker ---
+0003F2r 2                 ; --- 2. No count: walk the line chain (at the end of the Kernal) ---
 0003F2r 2               @PeWalk:
-0003F2r 2  AD 01 08       lda PROGRAM_START + 1         ; High byte of the first next-pointer: a real
-0003F5r 2  C9 08          cmp #>PROGRAM_START           ;   program's lines all live in [$0800, $8000)
-0003F7r 2  90 3E          bcc @PeEmpty
-0003F9r 2  C9 80          cmp #>MEMORY_TOP
-0003FBr 2  B0 3A          bcs @PeEmpty
-0003FDr 2  A9 00          lda #<PROGRAM_START
-0003FFr 2  85 24          sta PE_PTR
-000401r 2  A9 08          lda #>PROGRAM_START
-000403r 2  85 25          sta PE_PTR + 1
-000405r 2               @PeWalkLoop:
-000405r 2  A0 01          ldy #1
-000407r 2  B1 24          lda (PE_PTR),y                ; Next-pointer high byte
-000409r 2  F0 1F          beq @PeWalkDone               ; 0 → end marker reached
-00040Br 2  C9 80          cmp #>MEMORY_TOP              ; Out of range → not a real program
-00040Dr 2  B0 28          bcs @PeEmpty
-00040Fr 2  85 27          sta PE_NEXT + 1
-000411r 2  88             dey
-000412r 2  B1 24          lda (PE_PTR),y                ; Next-pointer low byte
-000414r 2  85 26          sta PE_NEXT
-000416r 2                 ; Lines are stored in strictly ascending address order.  If the next-pointer
-000416r 2                 ; does not advance upward we are walking random power-up RAM, which would
-000416r 2                 ; otherwise loop forever — bail out and install an empty program.
-000416r 2  A5 24          lda PE_PTR
-000418r 2  C5 26          cmp PE_NEXT
-00041Ar 2  A5 25          lda PE_PTR + 1
-00041Cr 2  E5 27          sbc PE_NEXT + 1
-00041Er 2  B0 17          bcs @PeEmpty                  ; current >= candidate → invalid chain
-000420r 2  A5 26          lda PE_NEXT                   ; Advance to the next line
-000422r 2  85 24          sta PE_PTR
-000424r 2  A5 27          lda PE_NEXT + 1
-000426r 2  85 25          sta PE_PTR + 1
-000428r 2  80 DB          bra @PeWalkLoop
-00042Ar 2               @PeWalkDone:
-00042Ar 2  18             clc                           ; PE_PTR is on the end marker; end = PE_PTR + 2
-00042Br 2  A5 24          lda PE_PTR
-00042Dr 2  69 02          adc #2
-00042Fr 2  AA             tax
-000430r 2  A5 25          lda PE_PTR + 1
-000432r 2  69 00          adc #0
-000434r 2  A8             tay
-000435r 2  8A             txa
-000436r 2  60             rts
-000437r 2               
-000437r 2                 ; --- 3. Nothing usable at $0800: install an empty program ---
-000437r 2               @PeEmpty:
-000437r 2  9C 00 08       stz PROGRAM_START             ; Write the [00][00] end marker
-00043Ar 2  9C 01 08       stz PROGRAM_START + 1
-00043Dr 2  A9 02          lda #<(PROGRAM_START + 2)
-00043Fr 2  A0 08          ldy #>(PROGRAM_START + 2)
-000441r 2  60             rts
+0003F2r 2  4C rr rr       jmp ProgramEndWalk
+0003F5r 2               
+0003F5r 2               ; The walk outgrew the bytes 1.6 gave it and moved past the vectors; this keeps
+0003F5r 2               ; everything after it where it was.
+0003F5r 2  EA EA EA EA    .res PAD_P, $EA
+0003F9r 2  EA EA EA EA  
+0003FDr 2  EA EA EA EA  
+000442r 2                 .assert Reset = $A442, lderror, "Reset moved from its 1.6 address"
 000442r 2               
 000442r 2               ; Reset — Full system startup: init hardware, beep, check boot vector, splash, boot menu
 000442r 2               Reset:
@@ -1195,10 +1157,10 @@ Current file: BIOS.asm
 000491r 2               ; CB1 and CA1 falling-edge IRQs enabled
 000491r 2               ; Modifies: Flags, A
 000491r 2               InitKBImpl:
-000491r 2  A9 00          lda #$00                      ; Port B all inputs (matrix keyboard data bus)
-000493r 2  8D 02 94       sta GPIO_DDRB
-000496r 2  A9 00          lda #$00                      ; Port A all inputs (PS/2 keyboard data bus)
-000498r 2  8D 03 94       sta GPIO_DDRA
+000491r 2  9C 02 94       stz GPIO_DDRB                 ; Port B all inputs (matrix keyboard data bus)
+000494r 2  9C 03 94       stz GPIO_DDRA                 ; Port A all inputs (PS/2 keyboard data bus)
+000497r 2  9C 9D 03       stz KB_IER                    ; KBDisable has turned nothing off
+00049Ar 2  EA             .res 1, $EA                   ; One byte shorter than 1.6: nothing after may move
 00049Br 2                 ; PCR: CB2 low + CB1 neg + CA2 low + CA1 neg
 00049Br 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
 00049Dr 2  8D 0C 94       sta GPIO_PCR
@@ -1603,31 +1565,17 @@ Current file: BIOS.asm
 000680r 2               ; comfortably above the firmware's guaranteed 100 us release ceiling.
 000680r 2               KB_SETTLE_COUNT = 80
 000680r 2               
-000680r 2               ; KBDisable — Disable both keyboard encoders and wait for them to release the ports
-000680r 2               ; Sets CB2/CA2 high, then busy-waits so the encoder firmware has time to let go of
-000680r 2               ; both ports before the caller reads them. Self-contained cycle loop — deliberately
-000680r 2               ; not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers.
-000680r 2               ; Modifies: Flags, A
+000680r 2               ; KBDisable and KBEnable moved past the vectors (see the end of the Kernal); the
+000680r 2               ; padding keeps everything after them at its 1.6 address.
 000680r 2               KBDisableImpl:
-000680r 2  A9 EE          lda #(GPIO_PCR_CB2_HI | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_HI | GPIO_PCR_CA1_NEG)
-000682r 2  8D 0C 94       sta GPIO_PCR                  ; Tell both encoders to release the ports
-000685r 2  8A             txa
-000686r 2  48             pha                           ; Preserve X so the contract stays "Modifies: Flags, A"
-000687r 2  A2 50          ldx #KB_SETTLE_COUNT
-000689r 2               @KBSettle:
-000689r 2  CA             dex
-00068Ar 2  D0 FD          bne @KBSettle                 ; Give the encoders time to go high-impedance
-00068Cr 2  68             pla
-00068Dr 2  AA             tax
-00068Er 2  60             rts
-00068Fr 2               
-00068Fr 2               ; KBEnable — Re-enable both keyboard encoders
-00068Fr 2               ; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder)
-00068Fr 2               ; Modifies: Flags, A
+000680r 2  4C rr rr       jmp KBDisableQuiet
+000683r 2  EA EA EA EA    .res PAD_K, $EA
+000687r 2  EA EA EA EA  
+00068Br 2  EA EA EA EA  
 00068Fr 2               KBEnableImpl:
-00068Fr 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
-000691r 2  8D 0C 94       sta GPIO_PCR
-000694r 2  60             rts
+00068Fr 2  4C rr rr       jmp KBEnableQuiet
+000692r 2  EA EA EA       .res 3, $EA
+000695r 2                 .assert ReadJoystick1Impl = $A695, lderror, "ReadJoystick1 moved from its 1.6 address"
 000695r 2               
 000695r 2               ; ReadJoystick1 — Read joystick 1 on Port B
 000695r 2               ; Disables both encoders, waits for release, then reads the raw port directly —
@@ -4300,7 +4248,180 @@ Current file: BIOS.asm
 00148Ar 2  68             pla
 00148Br 2  60             rts
 00148Cr 2               
-00148Cr 1               .segment "CHARS"
+00148Cr 2               ; ProgramEnd, continued: no byte count, so look for a program
+00148Cr 2                 ; --- 2. No count: walk the line chain to the $0000 end marker ---
+00148Cr 2                 ; After a power-on this is reading whatever the RAM came up holding, which is
+00148Cr 2                 ; often runs of $00 and $FF: a chain that only had to climb and end in a zero
+00148Cr 2                 ; byte was found there, and BASIC took 1 KB of it for a program (issue #7).  So
+00148Cr 2                 ; every line has to be one BASIC could have stored: some text, a $00 within
+00148Cr 2                 ; the page, and a next-pointer to the byte straight after that $00.
+00148Cr 2               ProgramEndWalk:
+00148Cr 2  A9 00          lda #<PROGRAM_START
+00148Er 2  85 24          sta PE_PTR
+001490r 2  A9 08          lda #>PROGRAM_START
+001492r 2  85 25          sta PE_PTR + 1
+001494r 2               @PeWalkLoop:
+001494r 2  A0 01          ldy #1
+001496r 2  B1 24          lda (PE_PTR),y                ; Next-pointer high byte
+001498r 2  F0 31          beq @PeMarker                 ; 0 → this should be the end marker
+00149Ar 2  A0 04          ldy #4                        ; Past the pointer and the line number
+00149Cr 2  B1 24          lda (PE_PTR),y
+00149Er 2  F0 3C          beq @PeEmpty                  ; No text: BASIC deletes such a line
+0014A0r 2               @PeText:
+0014A0r 2  C8             iny
+0014A1r 2  F0 39          beq @PeEmpty                  ; No end within the page
+0014A3r 2  B1 24          lda (PE_PTR),y
+0014A5r 2  D0 F9          bne @PeText
+0014A7r 2  98             tya                           ; The next line starts one past the $00
+0014A8r 2  38             sec
+0014A9r 2  65 24          adc PE_PTR
+0014ABr 2  85 26          sta PE_NEXT
+0014ADr 2  A5 25          lda PE_PTR + 1
+0014AFr 2  69 00          adc #0
+0014B1r 2  85 27          sta PE_NEXT + 1
+0014B3r 2  C9 80          cmp #>MEMORY_TOP              ; Runs out of RAM → not a program
+0014B5r 2  B0 25          bcs @PeEmpty
+0014B7r 2  A0 01          ldy #1
+0014B9r 2  D1 24          cmp (PE_PTR),y                ; Is that where the line says it is?
+0014BBr 2  D0 1F          bne @PeEmpty
+0014BDr 2  A5 26          lda PE_NEXT
+0014BFr 2  D2 24          cmp (PE_PTR)
+0014C1r 2  D0 19          bne @PeEmpty
+0014C3r 2  85 24          sta PE_PTR                    ; Advance to the next line
+0014C5r 2  A5 27          lda PE_NEXT + 1
+0014C7r 2  85 25          sta PE_PTR + 1
+0014C9r 2  80 C9          bra @PeWalkLoop
+0014CBr 2               @PeMarker:
+0014CBr 2  B2 24          lda (PE_PTR)                  ; The end marker is $00 $00, both bytes
+0014CDr 2  D0 0D          bne @PeEmpty
+0014CFr 2               @PeWalkDone:
+0014CFr 2  18             clc                           ; PE_PTR is on the end marker; end = PE_PTR + 2
+0014D0r 2  A5 24          lda PE_PTR
+0014D2r 2  69 02          adc #2
+0014D4r 2  AA             tax
+0014D5r 2  A5 25          lda PE_PTR + 1
+0014D7r 2  69 00          adc #0
+0014D9r 2  A8             tay
+0014DAr 2  8A             txa
+0014DBr 2  60             rts
+0014DCr 2               
+0014DCr 2                 ; --- 3. Nothing usable at $0800: install an empty program ---
+0014DCr 2               @PeEmpty:
+0014DCr 2  9C 00 08       stz PROGRAM_START             ; Write the [00][00] end marker
+0014DFr 2  9C 01 08       stz PROGRAM_START + 1
+0014E2r 2  A9 02          lda #<(PROGRAM_START + 2)
+0014E4r 2  A0 08          ldy #>(PROGRAM_START + 2)
+0014E6r 2  60             rts
+0014E7r 2               
+0014E7r 2               ; KBDisable — Disable both keyboard encoders and wait for them to release the ports
+0014E7r 2               ; Sets CB2/CA2 high, then busy-waits so the encoder firmware has time to let go of
+0014E7r 2               ; both ports before the caller reads them. Self-contained cycle loop — deliberately
+0014E7r 2               ; not SysDelay or the VIA T1 path, so it is safe to call while the caller owns the timers.
+0014E7r 2               ;
+0014E7r 2               ; With no encoder fitted, nothing drives CA1 and CB1, and they pick up edges from
+0014E7r 2               ; CA2 and CB2 moving beside them. Each edge was a keyboard interrupt, and put the
+0014E7r 2               ; port in the input buffer as a key (issue #6). So those two interrupts are off
+0014E7r 2               ; from here to KBEnable, which drops whatever was flagged in between.
+0014E7r 2               ;
+0014E7r 2               ; A real key can still be strobed in the few cycles around the request, with its
+0014E7r 2               ; interrupt now off. The encoder leaves that code on the port for 110 us, so it is
+0014E7r 2               ; picked up here instead. It is told from a stray edge by waiting: an encoder lets
+0014E7r 2               ; its code go, but with none fitted the port reads the same before and after.
+0014E7r 2               ; A caller that polls the flags with the interrupts off is left to it.
+0014E7r 2               ; Modifies: Flags, A
+0014E7r 2               KBDisableQuiet:
+0014E7r 2  DA             phx
+0014E8r 2  5A             phy
+0014E9r 2  A0 00          ldy #0                        ; Y = port the late key is on: 0 none, 1 = B, 2 = A
+0014EBr 2  AD 0D 03       lda HW_PRESENT
+0014EEr 2  29 20          and #HW_GPIO
+0014F0r 2  F0 1C          beq @KBRelease                ; No VIA: these addresses are open bus
+0014F2r 2  08             php
+0014F3r 2  78             sei
+0014F4r 2  AD 0E 94       lda GPIO_IER
+0014F7r 2  29 12          and #(GPIO_INT_CB1 | GPIO_INT_CA1)
+0014F9r 2  F0 10          beq @KBOff
+0014FBr 2  0C 9D 03       tsb KB_IER                    ; What KBEnable has to turn on again
+0014FEr 2  8D 0E 94       sta GPIO_IER                  ; Bit 7 is clear: turns the named bits off
+001501r 2  20 rr rr       jsr KBLateKey                 ; Strobed before the request: the code is still there
+001504r 2  90 05          bcc @KBOff
+001506r 2  30 03          bmi @KBOff                    ; No key code has bit 7 set
+001508r 2  20 rr rr       jsr WriteBufferImpl
+00150Br 2               @KBOff:
+00150Br 2  A0 00          ldy #0
+00150Dr 2  28             plp
+00150Er 2               @KBRelease:
+00150Er 2  A9 EE          lda #(GPIO_PCR_CB2_HI | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_HI | GPIO_PCR_CA1_NEG)
+001510r 2  8D 0C 94       sta GPIO_PCR                  ; Tell both encoders to release the ports
+001513r 2  AD 0D 03       lda HW_PRESENT
+001516r 2  29 20          and #HW_GPIO
+001518r 2  F0 09          beq @KBWait
+00151Ar 2  AD 9D 03       lda KB_IER
+00151Dr 2  F0 04          beq @KBWait                   ; The interrupts weren't on: not ours to watch
+00151Fr 2  20 rr rr       jsr KBLateKey                 ; Strobed as the request went out?
+001522r 2  AA             tax                           ; X = its code
+001523r 2               @KBWait:
+001523r 2  A9 50          lda #KB_SETTLE_COUNT
+001525r 2               @KBSettle:
+001525r 2  3A             dec a
+001526r 2  D0 FD          bne @KBSettle                 ; Give the encoders time to go high-impedance
+001528r 2  98             tya
+001529r 2  F0 0F          beq @KBDone                   ; No key
+00152Br 2  8A             txa
+00152Cr 2  30 0C          bmi @KBDone
+00152Er 2  88             dey
+00152Fr 2  D9 00 94       cmp GPIO_PORTB,y              ; Y = 0 port B, 1 port A
+001532r 2  F0 06          beq @KBDone                   ; Still there: no encoder put it there
+001534r 2  08             php
+001535r 2  78             sei
+001536r 2  20 rr rr       jsr WriteBufferImpl
+001539r 2  28             plp
+00153Ar 2               @KBDone:
+00153Ar 2  7A             ply
+00153Br 2  FA             plx
+00153Cr 2  60             rts
+00153Dr 2               
+00153Dr 2               ; KBLateKey — Take a key whose strobe is flagged but whose interrupt is off
+00153Dr 2               ; Output: carry set if there was one, A = its code (N from it), Y = 1 port B, 2 port A;
+00153Dr 2               ;   carry clear and Y = 0 if not
+00153Dr 2               ; Modifies: Flags, A, Y
+00153Dr 2               KBLateKey:
+00153Dr 2  A0 00          ldy #0
+00153Fr 2  AD 0D 94       lda GPIO_IFR
+001542r 2  89 10          bit #GPIO_INT_CB1
+001544r 2  D0 0C          bne @KBLateB
+001546r 2  29 02          and #GPIO_INT_CA1
+001548r 2  18             clc
+001549r 2  F0 0C          beq @KBLateDone
+00154Br 2  A0 02          ldy #2
+00154Dr 2  38             sec
+00154Er 2  AD 01 94       lda GPIO_PORTA                ; Also clears the flag
+001551r 2  60             rts
+001552r 2               @KBLateB:
+001552r 2  C8             iny
+001553r 2  38             sec
+001554r 2  AD 00 94       lda GPIO_PORTB
+001557r 2               @KBLateDone:
+001557r 2  60             rts
+001558r 2               
+001558r 2               ; KBEnable — Re-enable both keyboard encoders
+001558r 2               ; Sets CB2 low (enable matrix encoder) and CA2 low (enable PS/2 encoder), and turns
+001558r 2               ; the keyboard interrupts back on if KBDisable turned them off. An encoder takes
+001558r 2               ; more than 10 us to put a key out after this, so a flag up by now is a stray edge.
+001558r 2               ; Modifies: Flags, A
+001558r 2               KBEnableQuiet:
+001558r 2  A9 CC          lda #(GPIO_PCR_CB2_LO | GPIO_PCR_CB1_NEG | GPIO_PCR_CA2_LO | GPIO_PCR_CA1_NEG)
+00155Ar 2  8D 0C 94       sta GPIO_PCR
+00155Dr 2  AD 9D 03       lda KB_IER
+001560r 2  F0 0B          beq @KBEnabled
+001562r 2  8D 0D 94       sta GPIO_IFR                  ; Drop the stray edges
+001565r 2  09 80          ora #GPIO_IER_SET
+001567r 2  8D 0E 94       sta GPIO_IER
+00156Ar 2  9C 9D 03       stz KB_IER
+00156Dr 2               @KBEnabled:
+00156Dr 2  60             rts
+00156Er 2               
+00156Er 1               .segment "CHARS"
 000000r 1               .include "Chars.asm"
 000000r 2               ; =============================================================================
 000000r 2               ; CHARS  —  IBM Code Page 437 Character Set (5x8 font, 8x8 cell)
@@ -13663,7 +13784,7 @@ Current file: BIOS.asm
 002962r 2               BasCmdSetdate:
 002962r 2  A9 04                lda     #HW_RTC
 002964r 2  20 rr rr             jsr     ReqHw
-002967r 2  A9 64                lda     #100                    ; century 0-99, as two BCD digits
+002967r 2  A9 28                lda     #40                     ; century 0-39: the clock keeps six bits (issue #8)
 002969r 2  20 rr rr             jsr     GetByteLim
 00296Cr 2  8E 0B 03             stx     RTC_BUF_CENT
 00296Fr 2  A9 64                lda     #100                    ; year 0-99

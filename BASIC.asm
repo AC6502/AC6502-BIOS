@@ -8413,7 +8413,7 @@ BasCmdSettime:
 BasCmdSetdate:
         lda     #HW_RTC
         jsr     ReqHw
-        lda     #100                    ; century 0-99, as two BCD digits
+        lda     #40                     ; century 0-39: the clock keeps six bits (issue #8)
         jsr     GetByteLim
         stx     RTC_BUF_CENT
         lda     #100                    ; year 0-99

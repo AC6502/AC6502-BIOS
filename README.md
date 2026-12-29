@@ -167,14 +167,14 @@ Two rules for `.prg` files:
 
 | Command | Effect |
 |---------|--------|
-| `SOUND <voice>, <freq>, <dur>` | Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0 |
+| `SOUND <voice>, <freq>, <dur>` | Play a tone on voice 1–3 at `freq` Hz for `dur` centiseconds, then silence. `<dur>` is for a 1 MHz clock: at 2 MHz it is half as long, and the note an octave higher. Numbered from 1 as in Commodore BASIC V3.5; the `SidPlayNote` Kernal slot indexes the same three voices from 0 |
 | `VOL <n>` | Set SID master volume (0–15) |
 
 **Timing & I/O**
 
 | Command | Effect |
 |---------|--------|
-| `PAUSE <n>` | Pause for `n` centiseconds (~10 ms each) |
+| `PAUSE <n>` | Pause for `n` centiseconds (~10 ms each). That is for a 1 MHz clock: at 2 MHz it is half as long |
 | `WAIT <addr>, <mask>` | Spin until `(addr) AND mask` is non-zero; Ctrl+C aborts |
 
 **Time & Date**
@@ -184,7 +184,7 @@ Two rules for `.prg` files:
 | `TIME` | Print current RTC time as `HH:MM:SS` |
 | `DATE` | Print current RTC date as `CCYY-MM-DD` |
 | `SETTIME <hh>, <mm>, <ss>` | Set the RTC time |
-| `SETDATE <cc>, <yy>, <mm>, <dd>` | Set the RTC date |
+| `SETDATE <cc>, <yy>, <mm>, <dd>` | Set the RTC date. `<cc>` is the century, 0–39, which is all the clock holds: `SETDATE 20, 26, 12, 29` |
 | `NVRAM <addr>, <value>` | Write a byte to RTC NVRAM at address 0–255 |
 
 #### `SAVEMGR.BAS` — save slots from BASIC
@@ -352,9 +352,11 @@ Bit:  7   6   5   4   3   2   1   0
 
 The joysticks share the VIA's two ports with the keyboard encoders, so a read cannot happen until the encoders let go of the lines. Each read therefore runs a fixed sequence:
 
-1. `KBDisable` (`$A099`) raises `CB2`/`CA2` to tell both encoders to release the ports, then busy-waits ~200 µs so they have time to go high-impedance.
+1. `KBDisable` (`$A099`) turns the keyboard's two interrupts off, raises `CB2`/`CA2` to tell both encoders to release the ports, then busy-waits ~200 µs so they have time to go high-impedance.
 2. The 6502 reads the raw port directly — `GPIO_PORTB` for joystick 1, `GPIO_PORTA` for joystick 2.
-3. `KBEnable` (`$A09C`) lowers `CB2`/`CA2` to hand the ports back to the encoders.
+3. `KBEnable` (`$A09C`) lowers `CB2`/`CA2` to hand the ports back to the encoders, and turns those interrupts on again.
+
+The interrupts are off because on a machine with no encoder nothing drives `CA1` and `CB1`, and moving `CA2` and `CB2` beside them made edges that arrived as keys. A key an encoder sends just as it is asked to let go is still put in the input buffer. A program that polls the interrupt flags with these interrupts off finds them off afterwards.
 
 The keyboard is briefly offline for the duration — roughly 200 µs per read — but the encoders buffer PS/2 and matrix keystrokes across the gap and resume their scan where they left off, so nothing is dropped. Because both ports are released together, both sticks can be read in a single disable/enable window: a caller that wants both at once should bracket two raw reads with its own `KBDisable`/`KBEnable` rather than paying the settle twice. This is exactly what `JOY()` in BASIC does, one stick at a time.
 

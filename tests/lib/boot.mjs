@@ -42,9 +42,9 @@ export const MONITOR_READY =
 // Cold-reset the machine, optionally press one key at the boot menu, and wait
 // for whatever that was supposed to start. Returns the console output and the
 // emulated cycles the whole boot took.
-export async function coldBoot(m, { key = null, expect, timeoutMs = 60000 } = {}) {
+export async function coldBoot(m, { cold = true, key = null, expect, timeoutMs = 60000 } = {}) {
   const { cursor } = await m.serialRead(0)
-  await m.reset(true)
+  await m.reset(cold) // cold also zeroes RAM; false is the reset button
   const started = await m.cycles()
   await m.start()
 
